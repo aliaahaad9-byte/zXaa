@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algdyr — نماذج التصميم</title>
+<style>
+@font-face{font-family:Algdyr;font-weight:300;src:url(fonts/Montserrat-Arabic-Light.woff2)}
+@font-face{font-family:Algdyr;font-weight:400;src:url(fonts/Montserrat-Arabic-Regular.woff2)}
+@font-face{font-family:Algdyr;font-weight:500;src:url(fonts/Montserrat-Arabic-Medium.woff2)}
+@font-face{font-family:Algdyr;font-weight:700;src:url(fonts/Montserrat-Arabic-Bold.woff2)}
+@font-face{font-family:Algdyr;font-weight:800;src:url(fonts/Montserrat-Arabic-ExtraBold.woff2)}
+
+:root{
+  --ink:#0B1214;        /* أسود حبري */
+  --ink-2:#141C1F;
+  --petrol:#0E4B52;     /* بترولي عميق */
+  --petrol-2:#13646C;
+  --signal:#F5C518;     /* أصفر إشاري */
+  --signal-2:#FFD84D;
+  --paper:#F6F3EC;      /* ورقي دافئ */
+  --paper-2:#EDE8DC;
+  --line:#E3DDD0;
+  --text:#152024;
+  --muted:#5E6B6E;
+  --white:#fff;
+  --r-s:12px;--r-m:20px;--r-l:28px;--r-xl:36px;
+  --shadow:0 1px 2px rgba(11,18,20,.06),0 12px 32px -12px rgba(11,18,20,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Algdyr,system-ui,sans-serif;background:#d9d4c8;color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.container{width:min(1240px,100% - 48px);margin-inline:auto}
+.frame{background:var(--paper);margin:0 auto 48px;max-width:1440px;overflow:hidden;position:relative}
+.label{max-width:1440px;margin:40px auto 12px;font:700 14px Algdyr;color:#3b3b3b;padding-inline:8px}
+
+/* ============ أزرار ============ */
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font:700 15px Algdyr;cursor:pointer;border:0;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn--signal{background:var(--signal);color:var(--ink);box-shadow:0 10px 24px -10px rgba(245,197,24,.8)}
+.btn--signal:hover{background:var(--signal-2)}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn .i{width:18px;height:18px}
+
+/* ============ الهيدر ============ */
+.topbar{background:var(--ink);color:#C9D2D3;font-size:13px}
+.topbar .container{display:flex;align-items:center;justify-content:space-between;height:40px;gap:16px}
+.topbar__l,.topbar__r{display:flex;align-items:center;gap:22px}
+.topbar span{display:inline-flex;align-items:center;gap:7px}
+.topbar .i{width:15px;height:15px;color:var(--signal)}
+.topbar .dot{width:7px;height:7px;border-radius:50%;background:#3BD16F;box-shadow:0 0 0 4px rgba(59,209,111,.18)}
+header.site{background:var(--paper);position:relative;z-index:20;border-bottom:1px solid var(--line)}
+header.site .container{display:flex;align-items:center;height:84px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px Algdyr;color:var(--ink);letter-spacing:-.3px}
+.logo__mark{width:42px;height:42px;border-radius:12px;background:var(--petrol);display:grid;place-items:center;position:relative}
+.logo__mark::after{content:"";position:absolute;inset-inline-start:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;background:var(--signal);border:3px solid var(--paper)}
+.logo__mark svg{width:22px;height:22px;stroke:#fff}
+.logo>span:last-child{line-height:1.15}.logo small{display:block;font:500 11px Algdyr;color:var(--muted);letter-spacing:0;margin-top:2px}
+.nav{display:flex;align-items:center;gap:4px;margin-inline-start:12px}
+.nav>li>a,.nav>li>button{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;font:600 15px Algdyr;color:var(--text);background:none;border:0;cursor:pointer}
+.nav>li>a:hover,.nav>li>button:hover{background:var(--paper-2)}
+.nav>li.is-current>a{color:var(--petrol)}
+.nav>li.is-current>a::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.nav>li.has-mega>button{background:var(--ink);color:#fff}
+.nav>li.has-mega>button .i{width:16px;height:16px;transition:transform .2s}
+.mega-open .nav>li.has-mega>button .i{transform:rotate(180deg)}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.call-pill{display:flex;align-items:center;gap:12px;height:54px;padding:0 8px 0 20px;border-radius:999px;background:var(--petrol);color:#fff}
+.call-pill__ic{width:40px;height:40px;border-radius:50%;background:var(--signal);display:grid;place-items:center;color:var(--ink)}
+.call-pill b{display:block;font:800 16px Algdyr;direction:ltr;text-align:right;line-height:1.1}
+.call-pill small{display:block;font:500 11px Algdyr;opacity:.75;line-height:1.2}
+
+/* القائمة الضخمة للخدمات */
+.mega{position:absolute;top:100%;inset-inline:0;padding-top:14px;display:none}
+.mega-open .mega{display:block}
+.mega__panel{background:var(--white);border-radius:var(--r-l);box-shadow:0 40px 80px -30px rgba(11,18,20,.45),0 0 0 1px var(--line);display:grid;grid-template-columns:1fr 1fr 1fr 300px;overflow:hidden}
+.mega__col{padding:28px 26px}
+.mega__col+.mega__col{border-inline-start:1px dashed var(--line)}
+.mega__h{display:flex;align-items:center;gap:8px;font:700 12px Algdyr;color:var(--muted);letter-spacing:.2px;margin-bottom:12px}
+.mega__h::before{content:"";width:16px;height:2px;background:var(--signal)}
+.svc-link{display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;transition:background .15s}
+.svc-link:hover,.svc-link.is-hover{background:var(--paper)}
+.svc-link__ic{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;color:var(--petrol);flex-shrink:0}
+.svc-link.is-hover .svc-link__ic{background:var(--petrol);color:var(--signal)}
+.svc-link b{display:block;font:700 15px Algdyr;color:var(--ink);line-height:1.3}
+.svc-link small{display:block;font:400 12.5px Algdyr;color:var(--muted);line-height:1.4}
+.svc-link .tag{white-space:nowrap;margin-inline-start:auto;font:700 10.5px Algdyr;background:var(--signal);color:var(--ink);padding:2px 8px;border-radius:999px}
+.mega__promo{background:var(--petrol);color:#fff;padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.mega__promo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+.mega__promo>*{position:relative}
+.mega__promo .eyebrow{color:var(--signal)}
+.mega__promo h4{font:800 22px/1.35 Algdyr;margin:8px 0 10px}
+.mega__promo p{font-size:13.5px;opacity:.8;margin-bottom:auto}
+.mega__promo .btn{margin-top:20px;justify-content:center}
+.mega__foot{grid-column:1/-1;display:flex;align-items:center;gap:18px;background:var(--paper);padding:14px 26px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.mega__foot b{color:var(--ink)}
+.mega__foot a{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;color:var(--petrol);font-weight:700}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13px Algdyr;color:var(--petrol);letter-spacing:.3px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+
+/* ============ الهيرو ============ */
+.hero{padding:56px 0 40px;position:relative}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font:800 54px/1.25 Algdyr;color:var(--ink);letter-spacing:-1px;margin:18px 0 20px}
+.hero h1 .hl{position:relative;color:var(--petrol);white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;inset-inline:-4px;bottom:6px;height:16px;background:var(--signal);z-index:-1;border-radius:4px;transform:skewX(-8deg)}
+.hero h1 span{position:relative;z-index:1}
+.hero__lead{font-size:18px;color:var(--muted);max-width:520px}
+.hero__cta{display:flex;align-items:center;gap:12px;margin:32px 0 34px;flex-wrap:wrap}
+.hero__proof{display:flex;align-items:center;gap:22px;padding-top:26px;border-top:1px solid var(--line)}
+.avatars{display:flex}
+.avatars span{width:40px;height:40px;border-radius:50%;border:3px solid var(--paper);margin-inline-start:-12px;display:grid;place-items:center;font:700 13px Algdyr;color:#fff}
+.avatars span:first-child{margin-inline-start:0}
+.hero__proof b{font:800 18px Algdyr;color:var(--ink)}
+.hero__proof small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.stars{color:var(--signal);display:inline-flex;gap:2px;vertical-align:middle}
+.stars svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.vsep{width:1px;height:40px;background:var(--line)}
+
+.hero__visual{position:relative;height:560px}
+.scan{position:absolute;inset:0 0 0 40px;border-radius:var(--r-xl);background:var(--petrol);overflow:hidden}
+.scan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.scan svg.house{position:absolute;inset:60px 50px 40px 50px;width:calc(100% - 100px);height:calc(100% - 100px)}
+.scan__beam{position:absolute;inset-inline:0;top:46%;height:120px;background:linear-gradient(180deg,transparent,rgba(245,197,24,.22),transparent);border-top:1.5px solid rgba(245,197,24,.9)}
+.scan__head{position:absolute;top:22px;inset-inline:24px;display:flex;justify-content:space-between;color:#fff;font:600 12px Algdyr;opacity:.9}
+.scan__head span{display:inline-flex;align-items:center;gap:8px}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(245,197,24,.25)}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(11,18,20,.78);backdrop-filter:blur(6px);color:#fff;padding:6px 12px 6px 6px;border-radius:999px;font:600 12.5px Algdyr;white-space:nowrap}
+.pin i{width:22px;height:22px;border-radius:50%;background:var(--signal);display:grid;place-items:center;font:800 11px Algdyr;color:var(--ink);font-style:normal}
+.float{position:absolute;background:var(--white);border-radius:var(--r-m);box-shadow:var(--shadow);padding:16px 18px}
+.float--rating{top:44px;inset-inline-end:-4px;width:200px}
+.float--rating .g{display:flex;align-items:center;gap:8px;font:700 13px Algdyr;color:var(--muted)}
+.float--rating .num{font:800 34px/1 Algdyr;color:var(--ink);margin:8px 0 4px;display:flex;align-items:center;gap:8px}
+.float--rating small{font-size:12px;color:var(--muted)}
+.float--warranty{bottom:70px;inset-inline-end:-24px;background:var(--signal);display:flex;align-items:center;gap:14px;width:280px}
+.float--warranty b{white-space:nowrap}
+.float--warranty .ic{width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--signal);display:grid;place-items:center}
+.float--warranty b{font:800 20px/1.1 Algdyr;color:var(--ink);display:block}
+.float--warranty small{font:500 12.5px Algdyr;color:#3a3200}
+.float--eta{bottom:26px;inset-inline-start:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px}
+.float--eta b{font:800 30px/1 Algdyr;color:var(--signal)}
+.float--eta small{display:block;font-size:12px;opacity:.75;line-height:1.35}
+
+/* منتقي الآفة */
+.picker{margin-top:44px;background:var(--white);border-radius:var(--r-l);box-shadow:var(--shadow);display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:20px;padding:14px 14px 14px 14px}
+.picker__q{padding-inline-start:12px;font:800 17px/1.35 Algdyr;color:var(--ink)}
+.picker__q small{display:block;font:500 12.5px Algdyr;color:var(--muted)}
+.picker__list{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 14px;border-radius:999px;background:var(--paper);font:600 14px Algdyr;color:var(--ink);transition:background .15s}
+.chip .i{width:18px;height:18px;color:var(--petrol)}
+.chip:hover,.chip.is-on{background:var(--ink);color:#fff}
+.chip.is-on .i{color:var(--signal)}
+
+/* ============ عناوين الأقسام ============ */
+.sec{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:44px}
+.sec-head h2{font:800 42px/1.25 Algdyr;color:var(--ink);letter-spacing:-.5px;margin-top:12px;max-width:640px}
+.sec-head h2 em{font-style:normal;color:var(--petrol)}
+.sec-head p{color:var(--muted);max-width:420px;font-size:16px}
+
+/* المميزات — بنتو */
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.bcard{background:var(--white);border-radius:var(--r-l);padding:28px;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column}
+.bcard__n{font:800 13px Algdyr;color:var(--muted);letter-spacing:1px}
+.bcard__ic{width:60px;height:60px;border-radius:18px;background:var(--paper);display:grid;place-items:center;color:var(--petrol);margin-bottom:auto}
+.bcard__ic .i{width:28px;height:28px}
+.bcard h3{font:800 20px/1.35 Algdyr;color:var(--ink);margin:22px 0 6px}
+.bcard p{font-size:14.5px;color:var(--muted)}
+.bcard--hero{grid-row:span 2;background:var(--ink);color:#fff}
+.bcard--hero::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:56px solid var(--petrol);inset-inline-start:-150px;bottom:-170px;opacity:.9}
+.bcard--hero .bcard__ic{background:var(--signal);color:var(--ink);position:relative}
+.bcard--hero h3{color:#fff;font-size:30px;position:relative}
+.bcard--hero p{color:#AEB9BB;position:relative;font-size:16px}
+.bcard--hero ul{position:relative;margin-top:22px;display:grid;gap:10px}
+.bcard--hero li{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.bcard--hero li .i{color:var(--signal);width:18px}
+.bcard--signal{background:var(--signal)}
+.bcard--signal .bcard__ic{background:var(--ink);color:var(--signal)}
+.bcard--signal p{color:#463b05}
+.bcard .corner{position:absolute;top:24px;inset-inline-end:24px}
+
+/* الأرقام */
+.stats{background:var(--petrol);border-radius:var(--r-xl);padding:48px;color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center}
+.stats::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000)}
+.stats>*{position:relative}
+.stats .eyebrow{color:var(--signal)}
+.stats h2{font:800 32px/1.35 Algdyr;margin:12px 0 10px}
+.stats p{opacity:.75;font-size:15px}
+.stats__grid{display:grid;grid-template-columns:repeat(4,1fr);border-inline-start:1px solid rgba(255,255,255,.15)}
+.stat{padding:8px 26px;border-inline-end:1px solid rgba(255,255,255,.15)}
+.stat:last-child{border-inline-end:0}
+.stat b{display:block;font:800 52px/1 Algdyr;color:var(--signal);letter-spacing:-1px;direction:ltr;text-align:right}
+.stat span{display:block;margin-top:12px;font-size:14px;opacity:.85}
+.stats__trust{grid-column:1/-1;display:flex;gap:12px;padding-top:28px;border-top:1px solid rgba(255,255,255,.15)}
+.stats__trust li{flex:1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:16px;padding:12px 16px}
+.stats__trust .i{color:var(--signal);width:22px;height:22px}
+.stats__trust b{display:block;font-size:14px;line-height:1.3}
+.stats__trust small{font-size:12px;opacity:.7}
+
+/* الأسعار */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pcard{background:var(--white);border-radius:var(--r-l);padding:30px;display:flex;flex-direction:column;position:relative}
+.pcard__top{display:flex;align-items:center;justify-content:space-between}
+.pcard__img{width:56px;height:56px;border-radius:16px;background:var(--paper);display:grid;place-items:center;color:var(--petrol)}
+.pcard__img .i{width:28px;height:28px}
+.pcard em{font:700 12px Algdyr;font-style:normal;background:var(--paper);color:var(--ink);padding:5px 12px;border-radius:999px}
+.pcard>p{font:800 21px Algdyr;color:var(--ink);margin:22px 0 4px}
+.pcard h3{display:flex;align-items:baseline;gap:8px;font:800 54px/1.1 Algdyr;color:var(--ink);padding-bottom:22px;margin-bottom:22px;border-bottom:1px dashed var(--line);letter-spacing:-1px}
+.pcard h3 small{font:500 14px Algdyr;color:var(--muted);letter-spacing:0}
+.pcard ul{display:grid;gap:12px;margin-bottom:28px}
+.pcard li{display:flex;align-items:center;gap:10px;font-size:15px}
+.pcard li .ck{width:22px;height:22px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--petrol)}
+.pcard li .ck .i{width:13px;height:13px;stroke-width:3}
+.pcard .btn{margin-top:auto;justify-content:center;width:100%}
+.pcard--feat{background:var(--ink);color:#fff;transform:translateY(-14px);box-shadow:0 40px 60px -30px rgba(11,18,20,.6)}
+.pcard--feat::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 100% 0,rgba(19,100,108,.7),transparent 60%);pointer-events:none}
+.pcard--feat>*{position:relative;z-index:1}
+.pcard--feat>p,.pcard--feat h3{color:#fff}
+.pcard--feat h3{border-color:rgba(255,255,255,.15)}
+.pcard--feat h3 small{color:#AEB9BB}
+.pcard--feat em{background:var(--signal);color:var(--ink)}
+.pcard--feat .pcard__img{background:rgba(255,255,255,.08);color:var(--signal)}
+.pcard--feat li .ck{background:rgba(245,197,24,.15);color:var(--signal)}
+.price-extra{margin-top:18px;background:var(--white);border-radius:var(--r-l);padding:10px 28px;display:grid;grid-template-columns:repeat(4,1fr)}
+.price-extra div{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-inline-start:1px solid var(--line);font-size:14.5px}
+.price-extra div:first-child{border:0;padding-inline-start:0}
+.price-extra b{color:var(--petrol);font-weight:800}
+
+/* المدن */
+.cities{background:var(--ink);border-radius:var(--r-xl);padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;color:#fff;position:relative;overflow:hidden}
+.cities::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(19,100,108,.55),transparent 70%);inset-inline-end:-160px;top:-200px}
+.cities>*{position:relative;z-index:1}
+.cities .eyebrow{color:var(--signal)}
+.cities .big{font:800 96px/1 Algdyr;color:var(--signal);margin:22px 0 4px;letter-spacing:-2px}
+.cities .big small{font:700 24px Algdyr;color:#fff;letter-spacing:0;margin-inline-start:8px}
+.cities h2{font:800 36px/1.35 Algdyr}
+.cities p{color:#AEB9BB;margin:12px 0 28px;max-width:420px}
+.city-grid{display:flex;flex-wrap:wrap;gap:10px}
+.city-block a{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 10px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font:700 15px Algdyr;transition:all .2s}
+.city-block .ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--signal)}
+.city-block .ic .i{width:16px;height:16px}
+.city-block a:hover,.city-block.is-on a{background:var(--signal);color:var(--ink);box-shadow:none}
+.city-block.is-on .ic{background:var(--ink)}
+
+/* الأسئلة */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq__side h2{font:800 42px/1.25 Algdyr;color:var(--ink);margin:12px 0 14px}
+.faq__side p{color:var(--muted)}
+.faq__card{margin-top:28px;background:var(--petrol);color:#fff;border-radius:var(--r-l);padding:26px;display:flex;flex-direction:column;gap:14px}
+.faq__card b{font:800 19px Algdyr}
+.faq__card span{font-size:14px;opacity:.8}
+.faq__card .btn{align-self:flex-start}
+.qa{background:var(--white);border-radius:var(--r-m);margin-bottom:12px;overflow:hidden}
+.qa summary,.qa .q{display:flex;align-items:center;gap:16px;padding:22px 24px;font:700 17px Algdyr;color:var(--ink);cursor:pointer}
+.qa .q .n{font:800 13px Algdyr;color:var(--muted);width:26px}
+.qa .q .pm{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.qa.is-open{box-shadow:inset 0 0 0 2px var(--ink)}
+.qa.is-open .q .pm{background:var(--signal)}
+.qa .a{padding:0 66px 24px 24px;color:var(--muted);font-size:15px}
+
+/* الأعمال */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{background:var(--white);border-radius:var(--r-l);overflow:hidden;padding:10px}
+.work__img{height:220px;border-radius:20px;position:relative;overflow:hidden}
+.work__img .price{position:absolute;bottom:12px;inset-inline-start:12px;background:var(--signal);color:var(--ink);font:800 14px Algdyr;padding:6px 14px;border-radius:999px}
+.work__img .ba{position:absolute;top:12px;inset-inline-end:12px;display:flex;background:rgba(11,18,20,.7);border-radius:999px;color:#fff;font:700 11px Algdyr;overflow:hidden}
+.work__img .ba span{padding:4px 10px}.work__img .ba span+span{background:var(--signal);color:var(--ink)}
+.work__body{padding:18px 14px 12px}
+.work__body .svc{font:700 12px Algdyr;color:var(--petrol);display:inline-flex;align-items:center;gap:6px}
+.work__body .svc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.work__body h3{font:800 18px/1.4 Algdyr;color:var(--ink);margin:6px 0 14px}
+.work__meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.work__meta li{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--muted);line-height:1.4}
+.work__meta li span{display:block;color:var(--ink);font:700 13.5px Algdyr}
+
+/* المقالات */
+.posts{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.post-big{border-radius:var(--r-xl);overflow:hidden;position:relative;min-height:460px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.post-big::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,18,20,.92),rgba(11,18,20,.1) 70%)}
+.post-big>*{position:relative;z-index:1}
+.post-big .cat{align-self:flex-start;background:var(--signal);color:var(--ink);font:700 12px Algdyr;padding:5px 12px;border-radius:999px}
+.post-big h3{font:800 28px/1.4 Algdyr;margin:14px 0 10px}
+.post-big .meta{font-size:13px;opacity:.8;display:flex;gap:16px}
+.post-list{display:grid;gap:14px}
+.post-row{display:grid;grid-template-columns:120px 1fr;gap:16px;background:var(--white);border-radius:var(--r-m);padding:10px;align-items:center}
+.post-row .th{height:104px;border-radius:14px}
+.post-row .cat{font:700 11.5px Algdyr;color:var(--petrol)}
+.post-row h4{font:700 15.5px/1.5 Algdyr;color:var(--ink);margin:2px 0 6px}
+.post-row .meta{font-size:12px;color:var(--muted);display:flex;gap:12px}
+
+/* صور بديلة */
+.ph{background:var(--petrol);position:relative}
+.ph::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.ph svg{position:absolute;inset:0;margin:auto;width:42%;height:42%;stroke:rgba(255,255,255,.55);fill:none;stroke-width:1.2}
+.ph--2{background:#2A3A3D}.ph--3{background:#7A6A3A}.ph--4{background:#3C5A4C}
+
+/* ============ الفوتر ============ */
+footer.site{background:#070A0B;color:#AAB4B6;padding-top:0;position:relative}
+.f-cta{background:var(--signal);border-radius:var(--r-xl);padding:36px 44px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;transform:translateY(-50%);margin-bottom:-40px;position:relative;overflow:hidden}
+.f-cta::before{content:"";position:absolute;inset-inline-end:-60px;top:-80px;width:260px;height:260px;border-radius:50%;border:44px solid rgba(11,18,20,.08)}
+.f-cta h3{font:800 32px/1.3 Algdyr;color:var(--ink)}
+.f-cta p{color:#4a3f06;font-size:15px}
+.f-cta__btns{display:flex;gap:10px;position:relative}
+.f-contact{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:48px;border-bottom:1px solid #1C2427}
+.f-contact a,.f-contact div.c{display:flex;align-items:center;gap:16px;background:#0F1517;border:1px solid #1C2427;border-radius:var(--r-m);padding:18px 20px;transition:border-color .2s}
+.f-contact a:hover{border-color:var(--signal)}
+.f-contact .ic{width:48px;height:48px;border-radius:14px;background:#172124;color:var(--signal);display:grid;place-items:center}
+.f-contact span{display:block;font-size:12.5px;color:#7F8B8E}
+.f-contact b{display:block;color:#fff;font:700 16px Algdyr}
+.f-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding:56px 0}
+.f-brand .logo{color:#fff}
+.f-brand .logo__mark::after{border-color:#070A0B}
+.f-brand p{margin:18px 0 22px;font-size:14.5px;line-height:1.9;max-width:320px}
+.social{display:flex;gap:8px}
+.social a{width:42px;height:42px;border-radius:12px;background:#121A1C;display:grid;place-items:center;color:#fff;transition:background .2s}
+.social a:hover{background:var(--signal);color:var(--ink)}
+.social .i{width:18px;height:18px}
+.f-title{font:800 15px Algdyr;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.f-title::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--signal)}
+.footer-menu{display:grid;gap:12px}
+.footer-menu a{font-size:14.5px;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.footer-menu a:hover{color:var(--signal)}
+.hours li{display:flex;align-items:center;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px dashed #1C2427}
+.hours li .d{flex:1;height:1px}
+.hours li b{color:#fff;font-weight:700}
+.hours li.today b{color:var(--signal)}
+.hours .note{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#0F1517;border-radius:999px;padding:7px 14px;font-size:12.5px;color:#cfd6d7}
+.hours .note .dot{width:7px;height:7px;border-radius:50%;background:#3BD16F}
+.f-bottom{border-top:1px solid #1C2427;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:13px;color:#6E7A7D}
+.f-bottom .credits{display:flex;gap:18px}
+.f-bottom .credits a{color:#cfd6d7}
+.f-bottom .credits a b{color:var(--signal)}
+
+/* ============ موبايل ============ */
+.mob{width:390px;background:var(--paper);margin:0 auto;position:relative;overflow:hidden}
+.mob .container{width:calc(100% - 32px)}
+.mob-head{display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid var(--line)}
+.mob-head .logo{font-size:20px}.mob-head .logo__mark{width:36px;height:36px}
+.mob-head .acts{display:flex;gap:8px}
+.mob-head .icon-btn{width:44px;height:44px}
+.mob-head .icon-btn.dark{background:var(--ink);color:#fff;box-shadow:none}
+.mob .hero{padding:28px 0 24px}
+.mob .hero h1{font-size:36px;margin:14px 0}
+.mob .hero__lead{font-size:15.5px}
+.mob .hero__cta{margin:22px 0}
+.mob .hero__cta .btn{flex:1;justify-content:center;padding:0 16px}
+.mob .hero__visual{height:340px;margin-top:8px}
+.mob .scan{inset:0}
+.mob .float--rating{top:auto;bottom:-14px;inset-inline-end:12px;width:170px;padding:12px 14px}
+.mob .float--rating .num{font-size:26px}
+.mob .float--warranty,.mob .float--eta{display:none}
+.mob .pin{font-size:11px}
+.mob .picker{grid-template-columns:1fr;margin-top:34px;gap:12px}
+.mob .picker__list{flex-wrap:nowrap;overflow:hidden}
+.dock{position:absolute;bottom:14px;inset-inline:14px;background:var(--ink);border-radius:22px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.dock a{height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px Algdyr;color:#fff;background:#1A2427}
+.dock a.call{background:var(--signal);color:var(--ink)}
+/* درج الموبايل */
+.drawer{position:absolute;inset:0;background:rgba(11,18,20,.55);display:flex;align-items:flex-end}
+.drawer__sheet{background:var(--paper);width:100%;border-radius:28px 28px 0 0;padding:10px 16px 110px;max-height:92%;overflow:hidden}
+.drawer__grab{width:44px;height:5px;border-radius:9px;background:#cfc8b8;margin:2px auto 14px}
+.drawer__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.drawer__top b{font:800 20px Algdyr;color:var(--ink)}
+.drawer__search{display:flex;align-items:center;gap:10px;height:50px;border-radius:16px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;color:var(--muted);font-size:14px;margin-bottom:16px}
+.drawer__tabs{display:flex;gap:6px;margin-bottom:14px}
+.drawer__tabs span{height:38px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font:700 13px Algdyr;background:var(--white);color:var(--muted)}
+.drawer__tabs span.on{background:var(--ink);color:#fff}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-tile{background:var(--white);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:112px}
+.svc-tile .ic{width:42px;height:42px;border-radius:12px;background:var(--paper);display:grid;place-items:center;color:var(--petrol)}
+.svc-tile b{font:700 14px/1.35 Algdyr;color:var(--ink)}
+.svc-tile.hot{background:var(--petrol)}.svc-tile.hot b{color:#fff}.svc-tile.hot .ic{background:var(--signal);color:var(--ink)}
+.drawer__links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.drawer__links a{font:600 13.5px Algdyr;color:var(--ink);background:var(--white);padding:8px 14px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="bug" viewBox="0 0 24 24"><path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/></symbol>
+    <symbol id="ant" viewBox="0 0 24 24"><circle cx="5.5" cy="13" r="2.5"/><circle cx="11.5" cy="13" r="3"/><ellipse cx="18.5" cy="13" rx="3.5" ry="4"/><path d="M10 10 8 6M13 10l2-4M10 16l-2 3.5M13 16l1.5 3.5M4 11 2.5 8.5"/></symbol>
+    <symbol id="rat" viewBox="0 0 24 24"><path d="M3 16.5C3 12 6.5 9 11 9c3 0 5 1 6.5 3l2.5.5c.8.2 1 1 .5 1.6l-1.5 1.4c-1 1.4-2.7 2.5-5 2.5H6c-1.7 0-3-.9-3-1.5Z"/><circle cx="15" cy="9.5" r="2"/><path d="M3 16.5c-1 2 0 4 2.5 4.5"/><circle cx="17" cy="13" r=".6" fill="currentColor"/></symbol>
+    <symbol id="wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+    <symbol id="spray" viewBox="0 0 24 24"><path d="M3 3h.01M7 5h.01M11 7h.01M3 7h.01M7 9h.01M3 11h.01"/><rect width="4" height="4" x="15" y="5"/><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2M13 14l8-2M13 19l8-2"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 10.5c.5 2 2 3.5 4 4l1.2-1.1 2 1-.6 1.6c-3.5.2-7.2-3.5-7-7l1.6-.6 1 2z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.53l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M9 15l2 2 4-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="yt" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="tw" viewBox="0 0 24 24"><path d="M4 4l6.5 8.5L4 20h2l5.4-6.3L16 20h4l-6.8-9L19.5 4h-2l-5 5.8L8 4z"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  </defs>
+</svg>
+
+<!-- =========================================================== -->
+<div class="label">01 — الهيدر + الهيرو (ديسكتوب)</div>
+<div class="frame" id="s-hero">
+  <div class="topbar"><div class="container">
+    <div class="topbar__r">
+      <span><i class="dot"></i>فرقنا متاحة الآن في الرياض</span>
+      <span><svg class="i"><use href="#clock"/></svg>يومياً 7 ص – 12 م</span>
+    </div>
+    <div class="topbar__l">
+      <span><svg class="i"><use href="#shield"/></svg>مرخّصة من وزارة البلديات</span>
+      <span><svg class="i"><use href="#mail"/></svg>info@algdyr.com</span>
+    </div>
+  </div></div>
+
+  <header class="site"><div class="container">
+    <a class="logo" href="#"><span class="logo__mark"><svg class="i"><use href="#shield"/></svg></span><span>الجدير<small>لمكافحة الحشرات</small></span></a>
+    <ul class="nav">
+      <li class="is-current"><a href="#">الرئيسية</a></li>
+      <li class="has-mega"><button>الخدمات<svg class="i"><use href="#down"/></svg></button></li>
+      <li><a href="#">الأسعار</a></li>
+      <li><a href="#">أعمالنا</a></li>
+      <li><a href="#">المدونة</a></li>
+      <li><a href="#">من نحن</a></li>
+    </ul>
+    <div class="header-actions">
+      <a class="icon-btn" href="#" aria-label="بحث"><svg class="i"><use href="#search"/></svg></a>
+      <a class="call-pill" href="#"><span><small>اتصل الآن مجاناً</small><b>920 000 000</b></span><span class="call-pill__ic"><svg class="i"><use href="#phone"/></svg></span></a>
+    </div>
+  </div></header>
+
+  <section class="hero"><div class="container">
+    <div class="hero__grid">
+      <div>
+        <span class="eyebrow">مكافحة حشرات بنظام الفحص أولاً</span>
+        <h1>نكشف مصدر الآفة<br>ونقضي عليها <span class="hl"><span>من الجذور</span></span></h1>
+        <p class="hero__lead">فنيون معتمدون يفحصون منزلك أو منشأتك، يحددون نوع الحشرة ومكان تكاثرها، ثم يعالجونها بمواد آمنة بلا رائحة — مع ضمان مكتوب ومتابعة دورية.</p>
+        <div class="hero__cta">
+          <a class="btn btn--signal" href="#">احجز كشفاً مجانياً<svg class="i"><use href="#arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#"><svg class="i"><use href="#chat"/></svg>تواصل واتساب</a>
+        </div>
+        <div class="hero__proof">
+          <div class="avatars"><span style="background:#0E4B52">م</span><span style="background:#7A6A3A">س</span><span style="background:#2A3A3D">ع</span><span style="background:#F5C518;color:#0B1214">+</span></div>
+          <div><b>+12,000</b><small>منزل ومنشأة عالجناها</small></div>
+          <span class="vsep"></span>
+          <div><b>4.9 <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></b><small>من 1,240 تقييم على Google</small></div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="scan">
+          <div class="scan__head"><span><i class="rec"></i>تقرير الفحص — فيلا، حي الياسمين</span><span>3 بؤر نشاط</span></div>
+          <svg class="house" viewBox="0 0 400 380" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6">
+            <path d="M40 160 200 40l160 120"/><path d="M70 140v200h260V140"/>
+            <path d="M70 240h260" stroke-dasharray="5 6"/><path d="M200 240v100" stroke-dasharray="5 6"/>
+            <rect x="100" y="270" width="60" height="70" rx="3"/><rect x="240" y="170" width="60" height="45" rx="3"/><rect x="100" y="170" width="60" height="45" rx="3"/>
+            <path d="M20 340h360" stroke-width="2.5" stroke="rgba(245,197,24,.9)"/>
+            <path d="M40 352h320M60 364h280" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 7"/>
+            <circle cx="265" cy="300" r="22" stroke="#F5C518" stroke-dasharray="4 4"/><circle cx="265" cy="300" r="5" fill="#F5C518" stroke="none"/>
+            <circle cx="130" cy="192" r="18" stroke="#F5C518" stroke-dasharray="4 4"/><circle cx="130" cy="192" r="5" fill="#F5C518" stroke="none"/>
+            <circle cx="150" cy="352" r="16" stroke="#F5C518" stroke-dasharray="4 4"/><circle cx="150" cy="352" r="5" fill="#F5C518" stroke="none"/>
+          </svg>
+          <div class="scan__beam"></div>
+          <span class="pin" style="top:176px;right:300px"><i>1</i>صراصير — المطبخ</span>
+          <span class="pin" style="top:300px;right:60px"><i>2</i>بق الفراش — غرفة النوم</span>
+          <span class="pin" style="top:410px;right:40px"><i>3</i>نمل أبيض — الأساسات</span>
+        </div>
+        <div class="float float--rating">
+          <div class="g"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.4-.2-2.1H12v4h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4"/></svg>تقييمات Google</div>
+          <div class="num">4.9 <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div>
+          <small>1,240 مراجعة موثّقة</small>
+        </div>
+        <div class="float float--warranty"><span class="ic"><svg class="i"><use href="#shield"/></svg></span><div><b>ضمان حتى 5 سنوات</b><small>مكتوب ومختوم مع كل خدمة</small></div></div>
+        <div class="float float--eta"><b>30</b><div><small>دقيقة متوسط<br>وصول الفريق</small></div></div>
+      </div>
+    </div>
+
+    <div class="picker">
+      <div class="picker__q">ما الذي يزعجك اليوم؟<small>اختر وسنوجهك للعلاج المناسب</small></div>
+      <div class="picker__list">
+        <a class="chip is-on" href="#"><svg class="i"><use href="#bug"/></svg>صراصير</a>
+        <a class="chip" href="#"><svg class="i"><use href="#ant"/></svg>نمل أبيض</a>
+        <a class="chip" href="#"><svg class="i"><use href="#bed"/></svg>بق الفراش</a>
+        <a class="chip" href="#"><svg class="i"><use href="#rat"/></svg>فئران</a>
+        <a class="chip" href="#"><svg class="i"><use href="#wind"/></svg>ناموس وذباب</a>
+        <a class="chip" href="#"><svg class="i"><use href="#spark"/></svg>تعقيم</a>
+      </div>
+      <a class="btn btn--ink" href="#">كل الخدمات<svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- =========================================================== -->
+<div class="label">02 — قائمة الخدمات الضخمة (Mega Menu) مفتوحة</div>
+<div class="frame mega-open" id="s-mega" style="padding-bottom:40px;min-height:700px">
+  <div class="topbar"><div class="container">
+    <div class="topbar__r"><span><i class="dot"></i>فرقنا متاحة الآن في الرياض</span><span><svg class="i"><use href="#clock"/></svg>يومياً 7 ص – 12 م</span></div>
+    <div class="topbar__l"><span><svg class="i"><use href="#shield"/></svg>مرخّصة من وزارة البلديات</span><span><svg class="i"><use href="#mail"/></svg>info@algdyr.com</span></div>
+  </div></div>
+  <header class="site"><div class="container" style="position:relative">
+    <a class="logo" href="#"><span class="logo__mark"><svg class="i"><use href="#shield"/></svg></span><span>الجدير<small>لمكافحة الحشرات</small></span></a>
+    <ul class="nav">
+      <li><a href="#">الرئيسية</a></li>
+      <li class="has-mega"><button>الخدمات<svg class="i"><use href="#down"/></svg></button></li>
+      <li><a href="#">الأسعار</a></li><li><a href="#">أعمالنا</a></li><li><a href="#">المدونة</a></li><li><a href="#">من نحن</a></li>
+    </ul>
+    <div class="header-actions">
+      <a class="icon-btn" href="#"><svg class="i"><use href="#search"/></svg></a>
+      <a class="call-pill" href="#"><span><small>اتصل الآن مجاناً</small><b>920 000 000</b></span><span class="call-pill__ic"><svg class="i"><use href="#phone"/></svg></span></a>
+    </div>
+    <div class="mega"><div class="mega__panel">
+      <div class="mega__col">
+        <div class="mega__h">حشرات زاحفة</div>
+        <a class="svc-link is-hover" href="#"><span class="svc-link__ic"><svg class="i"><use href="#bug"/></svg></span><span><b>مكافحة الصراصير</b><small>جل ورش للمطابخ والحمامات</small></span><span class="tag">الأكثر طلباً</span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#ant"/></svg></span><span><b>مكافحة النمل الأبيض</b><small>حقن تربة وحواجز وقائية</small></span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#bed"/></svg></span><span><b>مكافحة بق الفراش</b><small>معالجة حرارية للمراتب</small></span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#bug"/></svg></span><span><b>العقارب والثعابين</b><small>طرد وحواجز للفلل والاستراحات</small></span></a>
+      </div>
+      <div class="mega__col">
+        <div class="mega__h">قوارض وحشرات طائرة</div>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#rat"/></svg></span><span><b>مكافحة الفئران</b><small>مصائد ومحطات طعوم آمنة</small></span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#wind"/></svg></span><span><b>الناموس والذباب</b><small>رش ضبابي للحدائق والمسابح</small></span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#leaf"/></svg></span><span><b>الحمام والطيور</b><small>شبك وأشواك طاردة</small></span></a>
+      </div>
+      <div class="mega__col">
+        <div class="mega__h">خدمات وقائية</div>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#spark"/></svg></span><span><b>التعقيم والتطهير</b><small>للمنازل والمنشآت الغذائية</small></span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#spray"/></svg></span><span><b>رش مبيدات شامل</b><small>كل أنواع الحشرات بزيارة واحدة</small></span></a>
+        <a class="svc-link" href="#"><span class="svc-link__ic"><svg class="i"><use href="#doc"/></svg></span><span><b>عقود صيانة سنوية</b><small>للشركات والمطاعم والمستودعات</small></span><span class="tag" style="background:var(--paper)">B2B</span></a>
+      </div>
+      <div class="mega__promo">
+        <span class="eyebrow">مش متأكد من نوع الحشرة؟</span>
+        <h4>كشف مجاني وتقرير مصوّر قبل أي علاج</h4>
+        <p>يزورك الفني، يحدد الآفة ومصدرها، ويعطيك السعر النهائي قبل البدء — بدون أي التزام.</p>
+        <a class="btn btn--signal" href="#">احجز الكشف المجاني<svg class="i"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="mega__foot"><svg class="i" style="color:var(--petrol)"><use href="#pin"/></svg><span>نخدم <b>الرياض، جدة، الدمام، مكة</b> وجميع الأحياء</span><a href="#">عرض كل الخدمات (14)<svg class="i"><use href="#arrow"/></svg></a></div>
+    </div></div>
+  </div></header>
+  <div class="container" style="opacity:.25;padding-top:40px"><div style="height:400px;border-radius:28px;background:var(--paper-2)"></div></div>
+</div>
+
+<!-- =========================================================== -->
+<div class="label">03 — الموبايل: الهيرو + قائمة الخدمات (Bottom Sheet)</div>
+<div style="display:flex;gap:40px;justify-content:center;max-width:1440px;margin:0 auto 48px" id="s-mobile">
+  <div class="mob" style="height:844px">
+    <div class="container mob-head">
+      <a class="logo" href="#"><span class="logo__mark"><svg class="i"><use href="#shield"/></svg></span><span>الجدير<small>لمكافحة الحشرات</small></span></a>
+      <div class="acts"><a class="icon-btn" href="#"><svg class="i"><use href="#search"/></svg></a><a class="icon-btn dark" href="#"><svg class="i"><use href="#menu"/></svg></a></div>
+    </div>
+    <section class="hero"><div class="container">
+      <span class="eyebrow">مكافحة بنظام الفحص أولاً</span>
+      <h1>نكشف مصدر الآفة ونقضي عليها <span class="hl"><span>من الجذور</span></span></h1>
+      <p class="hero__lead">فنيون معتمدون، مواد آمنة بلا رائحة، وضمان مكتوب حتى 5 سنوات.</p>
+      <div class="hero__cta"><a class="btn btn--signal" href="#">كشف مجاني</a><a class="btn btn--ghost" href="#"><svg class="i"><use href="#chat"/></svg>واتساب</a></div>
+      <div class="hero__visual">
+        <div class="scan">
+          <div class="scan__head"><span><i class="rec"></i>تقرير الفحص</span><span>3 بؤر</span></div>
+          <svg class="house" viewBox="0 0 400 380" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" style="inset:50px 30px 30px;width:calc(100% - 60px);height:calc(100% - 80px)">
+            <path d="M40 160 200 40l160 120"/><path d="M70 140v200h260V140"/><path d="M70 240h260" stroke-dasharray="5 6"/><path d="M200 240v100" stroke-dasharray="5 6"/>
+            <path d="M20 340h360" stroke-width="3" stroke="rgba(245,197,24,.9)"/>
+            <circle cx="265" cy="300" r="22" stroke="#F5C518" stroke-dasharray="4 4"/><circle cx="265" cy="300" r="6" fill="#F5C518" stroke="none"/>
+            <circle cx="130" cy="192" r="18" stroke="#F5C518" stroke-dasharray="4 4"/><circle cx="130" cy="192" r="6" fill="#F5C518" stroke="none"/>
+          </svg>
+          <div class="scan__beam" style="top:40%;height:80px"></div>
+          <span class="pin" style="top:120px;right:150px"><i>1</i>صراصير — المطبخ</span>
+          <span class="pin" style="top:222px;right:40px"><i>2</i>نمل أبيض</span>
+        </div>
+        <div class="float float--rating"><div class="num">4.9 <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div><small>1,240 مراجعة Google</small></div>
+      </div>
+    </div></section>
+    <div class="dock"><a class="call" href="#"><svg class="i"><use href="#phone"/></svg>اتصل الآن</a><a href="#"><svg class="i"><use href="#chat"/></svg>واتساب</a></div>
+  </div>
+
+  <div class="mob" style="height:844px">
+    <div class="container mob-head">
+      <a class="logo" href="#"><span class="logo__mark"><svg class="i"><use href="#shield"/></svg></span><span>الجدير<small>لمكافحة الحشرات</small></span></a>
+      <div class="acts"><a class="icon-btn" href="#"><svg class="i"><use href="#search"/></svg></a><a class="icon-btn dark" href="#"><svg class="i"><use href="#x"/></svg></a></div>
+    </div>
+    <div class="drawer"><div class="drawer__sheet">
+      <div class="drawer__grab"></div>
+      <div class="drawer__top"><b>خدماتنا</b><span class="icon-btn" style="width:40px;height:40px"><svg class="i"><use href="#x"/></svg></span></div>
+      <div class="drawer__search"><svg class="i"><use href="#search"/></svg>ابحث عن حشرة أو خدمة…</div>
+      <div class="drawer__tabs"><span class="on">الكل</span><span>زاحفة</span><span>طائرة وقوارض</span><span>وقائية</span></div>
+      <div class="svc-grid">
+        <a class="svc-tile hot" href="#"><span class="ic"><svg class="i"><use href="#bug"/></svg></span><b>مكافحة الصراصير</b></a>
+        <a class="svc-tile" href="#"><span class="ic"><svg class="i"><use href="#ant"/></svg></span><b>النمل الأبيض</b></a>
+        <a class="svc-tile" href="#"><span class="ic"><svg class="i"><use href="#bed"/></svg></span><b>بق الفراش</b></a>
+        <a class="svc-tile" href="#"><span class="ic"><svg class="i"><use href="#rat"/></svg></span><b>مكافحة الفئران</b></a>
+        <a class="svc-tile" href="#"><span class="ic"><svg class="i"><use href="#wind"/></svg></span><b>الناموس والذباب</b></a>
+        <a class="svc-tile" href="#"><span class="ic"><svg class="i"><use href="#spark"/></svg></span><b>التعقيم والتطهير</b></a>
+      </div>
+      <div class="drawer__links"><a href="#">الرئيسية</a><a href="#">الأسعار</a><a href="#">أعمالنا</a><a href="#">المدونة</a><a href="#">من نحن</a></div>
+    </div></div>
+    <div class="dock"><a class="call" href="#"><svg class="i"><use href="#phone"/></svg>اتصل الآن</a><a href="#"><svg class="i"><use href="#chat"/></svg>واتساب</a></div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<div class="label">04 — ويدجت المميزات (benfits) — شبكة بنتو</div>
+<div class="frame" id="s-benefits"><section class="sec"><div class="container">
+  <div class="sec-head"><div><span class="eyebrow">لماذا الجدير</span><h2>علاج يعتمد على <em>الفحص</em><br>لا على التخمين</h2></div><p>كل زيارة تبدأ بتحديد الآفة ومصدرها، ثم نختار المادة والجرعة المناسبة لمساحتك — لذلك النتائج تدوم.</p></div>
+  <div class="bento">
+    <div class="bcard bcard--hero">
+      <span class="bcard__ic"><svg class="i"><use href="#shield"/></svg></span>
+      <h3>ضمان مكتوب حتى 5 سنوات</h3>
+      <p>إذا عادت الحشرة خلال فترة الضمان نرجع لك مجاناً — بدون نقاش.</p>
+      <ul><li><svg class="i"><use href="#check"/></svg>عقد مختوم باسم المنشأة</li><li><svg class="i"><use href="#check"/></svg>زيارات متابعة مجدولة</li><li><svg class="i"><use href="#check"/></svg>تقرير مصوّر بعد كل زيارة</li></ul>
+    </div>
+    <div class="bcard"><span class="bcard__n corner">02</span><span class="bcard__ic"><svg class="i"><use href="#leaf"/></svg></span><h3>مواد آمنة بلا رائحة</h3><p>مبيدات معتمدة من هيئة الغذاء والدواء، آمنة على الأطفال والحيوانات الأليفة.</p></div>
+    <div class="bcard bcard--signal"><span class="bcard__n corner" style="color:#5a4b00">03</span><span class="bcard__ic"><svg class="i"><use href="#clock"/></svg></span><h3>وصول خلال 30 دقيقة</h3><p>فرق ميدانية منتشرة في كل الأحياء، متاحة طوال أيام الأسبوع.</p></div>
+    <div class="bcard"><span class="bcard__n corner">04</span><span class="bcard__ic"><svg class="i"><use href="#users"/></svg></span><h3>فنيون مدرّبون ومرخّصون</h3><p>كل فني يحمل رخصة مزاولة وبطاقة صحية سارية.</p></div>
+    <div class="bcard"><span class="bcard__n corner">05</span><span class="bcard__ic"><svg class="i"><use href="#doc"/></svg></span><h3>سعر واضح قبل البدء</h3><p>نعطيك السعر النهائي بعد الكشف — لا رسوم مخفية ولا مفاجآت.</p></div>
+  </div>
+</div></section></div>
+
+<!-- =========================================================== -->
+<div class="label">05 — ويدجت الأرقام (stats)</div>
+<div class="frame" id="s-stats"><section class="sec" style="padding:64px 0"><div class="container">
+  <div class="stats">
+    <div><span class="eyebrow">إنجازاتنا بالأرقام</span><h2>نتائج تتكلم عنّا</h2><p>أرقام حقيقية من سجل عملياتنا منذ التأسيس.</p></div>
+    <div class="stats__grid">
+      <div class="stat"><b>+12K</b><span>منزل ومنشأة</span></div>
+      <div class="stat"><b>98%</b><span>نسبة رضا العملاء</span></div>
+      <div class="stat"><b>15</b><span>سنة خبرة ميدانية</span></div>
+      <div class="stat"><b>40</b><span>فني معتمد</span></div>
+    </div>
+    <ul class="stats__trust">
+      <li><svg class="i"><use href="#award"/></svg><div><b>معتمدة من البلدية</b><small>ترخيص ساري</small></div></li>
+      <li><svg class="i"><use href="#leaf"/></svg><div><b>مواد صديقة للبيئة</b><small>معتمدة SFDA</small></div></li>
+      <li><svg class="i"><use href="#shield"/></svg><div><b>ضمان مكتوب</b><small>حتى 5 سنوات</small></div></li>
+      <li><svg class="i"><use href="#clock"/></svg><div><b>خدمة 7 أيام</b><small>حتى منتصف الليل</small></div></li>
+    </ul>
+  </div>
+</div></section></div>
+
+<!-- =========================================================== -->
+<div class="label">06 — ويدجت الأسعار (price)</div>
+<div class="frame" id="s-price"><section class="sec"><div class="container">
+  <div class="sec-head"><div><span class="eyebrow">الأسعار</span><h2>باقات واضحة، <em>بلا مفاجآت</em></h2></div><p>اختر الباقة المناسبة — كل الباقات تشمل الضمان وزيارة المتابعة.</p></div>
+  <div class="prices">
+    <div class="box-price pcard">
+      <div class="pcard__top"><span class="pcard__img image_price"><svg class="i"><use href="#spray"/></svg></span><em>شامل</em></div>
+      <p>رش شامل للمنزل</p><h3>299 <small>ريال / تبدأ من</small></h3>
+      <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>جميع أنواع الحشرات</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>مبيد آمن بدون رائحة</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>ضمان ومتابعة 6 أشهر</li></ul>
+      <a class="btn btn--ghost price_Alniks" href="#">طلب الخدمة</a>
+    </div>
+    <div class="box-price featuer pcard pcard--feat">
+      <div class="pcard__top"><span class="pcard__img image_price"><svg class="i"><use href="#ant"/></svg></span><em>الأكثر طلباً</em></div>
+      <p>باقة النمل الأبيض</p><h3>499 <small>ريال / تبدأ من</small></h3>
+      <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>حقن تربة وحاجز وقائي</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>ضمان 5 سنوات</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>كشف وتقرير مجاني</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>زيارات متابعة</li></ul>
+      <a class="btn btn--signal price_Alniks" href="#">طلب الخدمة<svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="box-price pcard">
+      <div class="pcard__top"><span class="pcard__img image_price"><svg class="i"><use href="#spark"/></svg></span><em>للمنشآت</em></div>
+      <p>باقة التعقيم</p><h3>149 <small>ريال / تبدأ من</small></h3>
+      <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>تعقيم شامل للأسطح</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>مواد آمنة ومعتمدة</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>للمنازل والمنشآت</li></ul>
+      <a class="btn btn--ghost price_Alniks" href="#">طلب الخدمة</a>
+    </div>
+  </div>
+  <div class="price-extra"><div>مكافحة الصراصير<b>249 ريال</b></div><div>مكافحة القوارض<b>من 199 ريال</b></div><div>مكافحة البق<b>من 299 ريال</b></div><div>عقد صيانة سنوي<b>999 ريال</b></div></div>
+</div></section></div>
+
+<!-- =========================================================== -->
+<div class="label">07 — ويدجت المدن (city)</div>
+<div class="frame" id="s-city"><section class="sec" style="padding:64px 0"><div class="container">
+  <div class="cities">
+    <div>
+      <span class="eyebrow">نطاق التغطية</span>
+      <div class="big">30<small>دقيقة</small></div>
+      <h2>نصل إلى بابك في كل أحياء الرياض</h2>
+      <p>فريق ميداني منتشر يضمن استجابة سريعة أينما كنت داخل المدينة.</p>
+      <a class="btn btn--signal" href="#"><svg class="i"><use href="#phone"/></svg>استفسر عن حيّك</a>
+    </div>
+    <div class="city-grid">
+      <div class="city-block is-on"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي العليا</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي الملقا</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي النخيل</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي الياسمين</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي النرجس</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي الملز</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي السليمانية</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي الروضة</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي المروج</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي الربوة</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي الورود</a></div>
+      <div class="city-block"><a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span>حي العقيق</a></div>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- =========================================================== -->
+<div class="label">08 — ويدجت الأسئلة الشائعة (faq)</div>
+<div class="frame" id="s-faq"><section class="sec"><div class="container">
+  <div class="faq">
+    <div class="faq__side">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>إجابات قبل أن تسأل</h2>
+      <p>جمعنا أكثر الأسئلة التي تصلنا من العملاء قبل الحجز.</p>
+      <div class="faq__card"><b>سؤالك مش موجود؟</b><span>كلّم مستشارنا مباشرة — الاستشارة مجانية.</span><a class="btn btn--signal" href="#"><svg class="i"><use href="#chat"/></svg>اسأل على واتساب</a></div>
+    </div>
+    <div>
+      <div class="qa is-open"><div class="q"><span class="n">01</span>هل المبيدات آمنة على الأطفال والحيوانات؟<span class="pm"><svg class="i"><use href="#minus"/></svg></span></div><div class="a">نعم، نستخدم مواد معتمدة من هيئة الغذاء والدواء ومنظمة الصحة العالمية، بدون رائحة. ننصح فقط بإخلاء المكان ساعتين بعد الرش في بعض الحالات ونخبرك بذلك مسبقاً.</div></div>
+      <div class="qa"><div class="q"><span class="n">02</span>كم يستمر مفعول الرش؟<span class="pm"><svg class="i"><use href="#plus"/></svg></span></div></div>
+      <div class="qa"><div class="q"><span class="n">03</span>ماذا لو عادت الحشرات بعد الخدمة؟<span class="pm"><svg class="i"><use href="#plus"/></svg></span></div></div>
+      <div class="qa"><div class="q"><span class="n">04</span>هل أحتاج لإخلاء المنزل أثناء المعالجة؟<span class="pm"><svg class="i"><use href="#plus"/></svg></span></div></div>
+      <div class="qa"><div class="q"><span class="n">05</span>هل تقدمون عقوداً للشركات والمطاعم؟<span class="pm"><svg class="i"><use href="#plus"/></svg></span></div></div>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- =========================================================== -->
+<div class="label">09 — ويدجت الأعمال السابقة (works) + المقالات (postsmodel)</div>
+<div class="frame" id="s-works"><section class="sec"><div class="container">
+  <div class="sec-head"><div><span class="eyebrow">أعمالنا</span><h2>مشاريع <em>منفّذة</em> بالصور</h2></div><a class="btn btn--ghost" href="#">كل الأعمال<svg class="i"><use href="#arrow"/></svg></a></div>
+  <div class="works">
+    <div class="work -works"><div class="work__img ph"><svg viewBox="0 0 24 24"><use href="#building"/></svg><span class="ba"><span>قبل</span><span>بعد</span></span><span class="price">1,200 ريال</span></div>
+      <div class="work__body"><span class="svc">نمل أبيض</span><h3>حقن تربة لفيلا قيد الإنشاء</h3><ul class="work__meta box-widght-data"><li class="Client">العميل<span>م. خالد</span></li><li class="site">الموقع<span>حي الملقا</span></li></ul></div></div>
+    <div class="work -works"><div class="work__img ph ph--2"><svg viewBox="0 0 24 24"><use href="#home"/></svg><span class="ba"><span>قبل</span><span>بعد</span></span><span class="price">450 ريال</span></div>
+      <div class="work__body"><span class="svc">صراصير</span><h3>معالجة مطبخ مطعم بالجل</h3><ul class="work__meta box-widght-data"><li class="Client">العميل<span>مطعم السنبلة</span></li><li class="site">الموقع<span>حي العليا</span></li></ul></div></div>
+    <div class="work -works"><div class="work__img ph ph--3"><svg viewBox="0 0 24 24"><use href="#building"/></svg><span class="ba"><span>قبل</span><span>بعد</span></span><span class="price">عقد سنوي</span></div>
+      <div class="work__body"><span class="svc">تعقيم</span><h3>عقد صيانة لمستودع أغذية</h3><ul class="work__meta box-widght-data"><li class="Client">العميل<span>شركة النخبة</span></li><li class="site">الموقع<span>السلي</span></li></ul></div></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:96px"><div><span class="eyebrow">المدونة</span><h2>نصائح من <em>الميدان</em></h2></div><a class="btn btn--ghost" href="#">كل المقالات<svg class="i"><use href="#arrow"/></svg></a></div>
+  <div class="posts">
+    <a class="post-big ph ph--4" href="#"><svg viewBox="0 0 24 24" style="z-index:0"><use href="#ant"/></svg><span class="cat">النمل الأبيض</span><h3>7 علامات تخبرك أن منزلك مصاب بالنمل الأبيض قبل فوات الأوان</h3><div class="meta"><span>12 نوفمبر 2026</span><span>6 دقائق قراءة</span></div></a>
+    <div class="post-list">
+      <a class="post-row" href="#"><span class="th ph"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span><div><span class="cat">صراصير</span><h4>لماذا تعود الصراصير بعد الرش؟ وكيف تمنعها نهائياً</h4><div class="meta"><span>8 نوفمبر</span><span>4 د</span></div></div></a>
+      <a class="post-row" href="#"><span class="th ph ph--2"><svg viewBox="0 0 24 24"><use href="#bed"/></svg></span><div><span class="cat">بق الفراش</span><h4>دليل التعامل مع بق الفراش بعد السفر</h4><div class="meta"><span>2 نوفمبر</span><span>5 د</span></div></div></a>
+      <a class="post-row" href="#"><span class="th ph ph--3"><svg viewBox="0 0 24 24"><use href="#rat"/></svg></span><div><span class="cat">قوارض</span><h4>مصائد أم طعوم؟ أفضل طريقة للتخلص من الفئران</h4><div class="meta"><span>28 أكتوبر</span><span>3 د</span></div></div></a>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- =========================================================== -->
+<div class="label">10 — الفوتر الأسود (بدون أيقونة Google Play)</div>
+<div class="frame" id="s-footer" style="background:var(--paper);padding-top:110px">
+  <footer class="site"><div class="container">
+    <div class="f-cta">
+      <div><h3>عندك مشكلة حشرات الآن؟</h3><p>فريقنا يصل خلال 30 دقيقة — والكشف مجاني.</p></div>
+      <div class="f-cta__btns"><a class="btn btn--ink" href="#"><svg class="i"><use href="#phone"/></svg><bdi dir="ltr">920 000 000</bdi></a><a class="btn btn--ghost" href="#"><svg class="i"><use href="#chat"/></svg>واتساب</a></div>
+    </div>
+    <div class="f-contact contact-info">
+      <a href="#"><span class="ic"><svg class="i"><use href="#phone"/></svg></span><div><span>رقم الهاتف</span><b style="direction:ltr;text-align:right">920 000 000</b></div></a>
+      <a href="#"><span class="ic"><svg class="i"><use href="#mail"/></svg></span><div><span>راسلنا عبر البريد</span><b>info@algdyr.com</b></div></a>
+      <a href="#"><span class="ic"><svg class="i"><use href="#pin"/></svg></span><div><span>العنوان</span><b>الرياض، طريق الملك فهد</b></div></a>
+    </div>
+    <div class="f-cols blocks-footer">
+      <div class="f-brand footer-brand">
+        <a class="logo" href="#"><span class="logo__mark"><svg class="i"><use href="#shield"/></svg></span><span>الجدير<small style="color:#7F8B8E">لمكافحة الحشرات</small></span></a>
+        <p class="footer-brand__about">شركة سعودية متخصصة في مكافحة الحشرات والقوارض والتعقيم للمنازل والمنشآت، بفنيين معتمدين وضمان مكتوب.</p>
+        <div class="social"><a href="#"><svg class="i"><use href="#tw"/></svg></a><a href="#"><svg class="i"><use href="#ig"/></svg></a><a href="#"><svg class="i"><use href="#fb"/></svg></a><a href="#"><svg class="i"><use href="#yt"/></svg></a></div>
+      </div>
+      <div class="footer_menu"><span class="f-title text-footer-menu">روابط هامة</span>
+        <ul class="footer-menu"><li><a href="#">الرئيسية</a></li><li><a href="#">من نحن</a></li><li><a href="#">الأسعار</a></li><li><a href="#">أعمالنا</a></li><li><a href="#">المدونة</a></li><li><a href="#">اتصل بنا</a></li></ul>
+      </div>
+      <div class="footer_menu"><span class="f-title">خدماتنا</span>
+        <ul class="footer-menu"><li><a href="#">مكافحة الصراصير</a></li><li><a href="#">مكافحة النمل الأبيض</a></li><li><a href="#">مكافحة بق الفراش</a></li><li><a href="#">مكافحة الفئران</a></li><li><a href="#">التعقيم والتطهير</a></li><li><a href="#">عقود الصيانة</a></li></ul>
+      </div>
+      <div class="footer-hours hours"><span class="f-title">مواعيد العمل</span>
+        <ul class="footer-hours__list"><li class="today"><span>السبت – الخميس</span><span class="d"></span><b>7 ص – 12 م</b></li><li><span>الجمعة</span><span class="d"></span><b>2 م – 12 م</b></li><li><span>الطوارئ</span><span class="d"></span><b>24 ساعة</b></li></ul>
+        <span class="note"><i class="dot"></i>مفتوح الآن — نرد خلال دقائق</span>
+      </div>
+    </div>
+    <div class="f-bottom"><span>© 2026 الجدير لمكافحة الحشرات. جميع الحقوق محفوظة.</span><div class="credits"><a href="#">ارشفه: <b>Teko</b></a><a href="#">برمجه: <b>Algdyr</b></a></div></div>
+  </div></footer>
+</div>
+
+</body>
+</html>
