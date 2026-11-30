@@ -99,6 +99,9 @@
 .yc-prc__media{position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#eaf1fb,#dbe7f8);box-shadow:0 2px 10px #0c0c0c14}
 .yc-prc__media img,.yc-prc__media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .yc-prc__media:hover img,.yc-prc__media:hover video{transform:scale(1.04)}
+/* YouTube Shorts: الصورة الافتراضية 4:3 والفيديو العمودي في وسطها — تكبير يخفي الحواف السوداء */
+.yc-prc.is-ytshort .yc-prc__media img{transform:scale(1.36)}
+.yc-prc.is-ytshort .yc-prc__media:hover img{transform:scale(1.41)}
 .yc-prc__ph{display:block;width:100%;height:100%}
 .yc-prc__badge{position:absolute;top:10px;inset-inline-start:10px;background:#0b1220cc;color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:4px 11px;direction:rtl}
 .yc-prc__play{width:46px;height:46px;margin:-23px 0 0 -23px}
@@ -150,7 +153,7 @@
   .yc-prj__btns,.yc-prj__btn{width:100%;justify-content:center}
   .yc-prc__title{font-size:14px}
 }
-@media (prefers-reduced-motion:reduce){.yc-prc__media img,.yc-prc__media video,.yc-vid__lite img{transition:none;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.yc-prc__media img,.yc-prc__media video,.yc-vid__lite img{transition:none;transform:none!important}.yc-prc.is-ytshort .yc-prc__media img,.yc-prc.is-ytshort .yc-prc__media:hover img{transform:scale(1.36)!important}}
 
 /* ===== النافذة المنبثقة للصور ===== */
 .yc-prj__gal a{display:block;position:relative;cursor:zoom-in}

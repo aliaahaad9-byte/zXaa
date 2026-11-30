@@ -259,6 +259,8 @@ function yc_pr_media_summary( $post_id ) {
         'is_video' => $nv > 0,
         'badge'    => $badge,
         'thumb'    => $thumb,
+        // صورة YouTube Shorts الافتراضية أفقية بحواف سوداء: تُقصّ في البطاقة لتملأ العرض
+        'yt_short' => $nv && 'youtube' === $videos[0]['type'] && $videos[0]['portrait'] && false !== strpos( $thumb, 'i.ytimg.com/' ),
         // فيديو مرفوع بلا أي صورة: نعرض أول إطار منه
         'frame'    => ( $nv && ! $thumb && $videos[0]['src'] ) ? $videos[0]['src'] : '',
     );
@@ -284,13 +286,9 @@ function yc_pr_player( $v, $eager = false ) {
             break;
         case 'youtube':
         case 'vimeo':
-            // واجهة خفيفة: صورة + زر تشغيل، ويُحمَّل المشغّل عند الضغط فقط
-            $src = $v['embed'] . ( false === strpos( $v['embed'], '?' ) ? '?' : '&' ) . 'autoplay=1&rel=0&playsinline=1';
-            $h  .= '<button type="button" class="yc-vid__lite" data-src="' . esc_url( $src ) . '" aria-label="تشغيل الفيديو: ' . esc_attr( $v['caption'] ) . '">';
-            if ( $v['thumb'] ) {
-                $h .= '<img src="' . esc_url( $v['thumb'] ) . '" alt="" loading="' . ( $eager ? 'eager' : 'lazy' ) . '">';
-            }
-            $h .= '<span class="yc-vid__play" aria-hidden="true"></span></button>';
+            // المشغّل يظهر مباشرة (ضغطة واحدة للتشغيل)؛ الفيديو الرئيسي يُحمَّل فورًا والباقي عند الوصول إليه
+            $src = $v['embed'] . ( false === strpos( $v['embed'], '?' ) ? '?' : '&' ) . 'rel=0&playsinline=1';
+            $h  .= '<iframe src="' . esc_url( $src ) . '" title="' . esc_attr( $v['caption'] ) . '" loading="' . ( $eager ? 'eager' : 'lazy' ) . '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
             break;
         case 'tiktok':
         case 'instagram':

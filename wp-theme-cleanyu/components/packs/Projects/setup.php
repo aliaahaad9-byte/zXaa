@@ -373,7 +373,7 @@ function yc_pr_card( $p, $heading = 'h3' ) {
     $link = get_permalink( $id );
     $ttl  = get_the_title( $id );
 
-    $h  = '<article class="yc-prc' . ( $m['is_video'] ? ' is-video' : '' ) . '" data-fam="' . esc_attr( $svc ? $svc->term_id : 0 ) . '" data-sub="' . esc_attr( $subkey ) . '">';
+    $h  = '<article class="yc-prc' . ( $m['is_video'] ? ' is-video' : '' ) . ( ! empty( $m['yt_short'] ) ? ' is-ytshort' : '' ) . '" data-fam="' . esc_attr( $svc ? $svc->term_id : 0 ) . '" data-sub="' . esc_attr( $subkey ) . '">';
     $h .= '<a class="yc-prc__media" href="' . esc_url( $link ) . '" aria-label="' . esc_attr( ( $m['is_video'] ? 'شاهد فيديو: ' : '' ) . $ttl ) . '">';
     if ( $m['thumb'] ) {
         $h .= '<img src="' . esc_url( $m['thumb'] ) . '" alt="" loading="lazy" width="400" height="530">';
