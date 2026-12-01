@@ -1,0 +1,68 @@
+/* آراء العملاء الصوتية — شريط مدمج يُشغَّل داخله (يُضمَّن في المقال فقط عند ظهوره) */
+.yc-vr{--vr:#2764c3;--vr-d:#033673;--vr-g:#f5a524;box-sizing:border-box;width:100%;display:flex;align-items:stretch;height:58px;margin:0 0 20px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(100deg,var(--vr-d) 0%,#164a9a 60%,var(--vr) 100%);color:#fff;box-shadow:0 6px 18px #0336732b;font-family:var(--ffamily)}
+.yc-vr *{box-sizing:border-box}
+.yc-vr button{font:inherit;cursor:pointer;border:0}
+.yc-vr__main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 10px 0 14px}
+.yc-vr__pp{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--vr);display:grid;place-items:center;box-shadow:0 0 0 4px #ffffff26}
+.yc-vr__pp svg{width:17px;height:17px}
+.yc-vr__pp .i-pause{display:none}
+.yc-vr__title{flex:1;min-width:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc-vr__ts{display:none}
+.yc-vr__cnt{flex-shrink:0;font-size:12.5px;font-weight:700;background:#ffffff26;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.yc-vr__share{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 18px;background:var(--vr-g);color:#14213d;font-size:14.5px!important;font-weight:700;white-space:nowrap}
+.yc-vr__share svg{width:17px;height:17px}
+/* حالة التشغيل (داخل نفس الشريط) */
+.yc-vr__now{display:none;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:5px}
+.yc-vr__who{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.yc-vr__who span{font-weight:400;color:#cfe0fb;font-size:12.5px}
+.yc-vr__bar{display:flex;align-items:center;gap:8px}
+.yc-vr__track{flex:1;height:5px;border-radius:99px;background:#ffffff33;position:relative;overflow:hidden;cursor:pointer}
+.yc-vr__track:before{content:"";position:absolute;inset:-8px 0}
+.yc-vr__track i{position:absolute;top:0;bottom:0;right:0;width:0;background:#fff;border-radius:99px;transition:width .25s linear}
+.yc-vr__t{font-size:11.5px;color:#d7e4fb;direction:ltr;white-space:nowrap}
+.yc-vr__nav{display:none;align-items:center;gap:4px;flex-shrink:0}
+.yc-vr__nav button{width:30px;height:30px;border-radius:50%;background:#ffffff1f;color:#fff;display:grid;place-items:center}
+.yc-vr__nav button svg{width:15px;height:15px}
+.yc-vr.is-on .yc-vr__pp{background:var(--vr-g);color:#14213d}
+.yc-vr.is-playing .yc-vr__pp .i-play{display:none}
+.yc-vr.is-playing .yc-vr__pp .i-pause{display:block}
+.yc-vr.is-on .yc-vr__title,.yc-vr.is-on .yc-vr__cnt{display:none}
+.yc-vr.is-on .yc-vr__now{display:flex}
+.yc-vr.is-on .yc-vr__nav{display:flex}
+.yc-vr.is-single .yc-vr__nav{display:none!important}
+.yc-vr button:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+.yc-vs[hidden]{display:none}
+
+/* نافذة شارك تجربتك */
+.yc-vs{position:fixed;inset:0;z-index:40;background:#06122699;display:grid;place-items:center;padding:16px;font-family:var(--ffamily)}
+.yc-vs__box{width:min(400px,100%);background:#fff;border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 24px 60px #0008;position:relative}
+.yc-vs__ic{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:#eaf1fd;color:#2764c3}
+.yc-vs__ic svg{width:26px;height:26px}
+.yc-vs__box h3{margin:0 0 6px;font-size:19px;color:#0f1d33}
+.yc-vs__box p{margin:0 0 14px;font-size:14px;line-height:1.85;color:#4f6074}
+.yc-vs__wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:#0b6e57;color:#fff;font-weight:700;font-size:15.5px;text-decoration:none}
+.yc-vs__wa svg{width:20px;height:20px;fill:#fff}
+.yc-vs__x{font-size:15px;position:absolute;top:10px;left:10px;border:0;background:#f1f5fc;width:32px;height:32px;border-radius:50%;cursor:pointer;color:#5b6b7f}
+
+@media (max-width:780px){
+ .yc-vr{height:52px;border-radius:12px;margin-bottom:16px}
+ .yc-vr__main{gap:9px;padding:0 8px 0 8px}
+ .yc-vr__pp{flex-basis:36px;width:36px;height:36px;box-shadow:0 0 0 3px #ffffff26}
+ .yc-vr__pp svg{width:15px;height:15px}
+ .yc-vr__title{font-size:14.5px}
+ .yc-vr__tl{display:none}
+ .yc-vr__ts{display:inline}
+ .yc-vr__cnt{display:none}
+ .yc-vr__share{padding:0 12px;font-size:13.5px!important;gap:5px}
+ .yc-vr__share svg{width:14px;height:14px}
+ .yc-vr.is-on .yc-vr__share b{display:none}
+ .yc-vr.is-on .yc-vr__share{padding:0 13px}
+ .yc-vr__who{font-size:13px}
+ .yc-vr__who span{display:none}
+ .yc-vr__nav button{width:27px;height:27px}
+ .yc-vr__nav button svg{width:13px;height:13px}
+ .yc-vr__t{font-size:10.5px}
+}
+@media (max-width:380px){.yc-vr__title{font-size:13.5px}.yc-vr__main{gap:7px;padding:0 7px}.yc-vr__share{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.yc-vr__track i{transition:none}}

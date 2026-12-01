@@ -173,3 +173,5 @@ echo'<header>';
         echo '</div>';
 	echo '</div>';
 echo'</header>';
+// القوائم الفرعية القريبة من حافة الشاشة تُفتح للجهة الأخرى حتى لا تُحدث تمريرًا أفقيًا (مثل «فروعنا» على شاشات اللابتوب)
+echo '<script>(function(){function f(){var w=document.documentElement.clientWidth;[].forEach.call(document.querySelectorAll(".menu-nav>ul>li>ul"),function(u){u.style.left="";u.style.right="";var r=u.getBoundingClientRect();if(r.left<0||r.right>w){u.style.right="auto";u.style.left="0";r=u.getBoundingClientRect();if(r.right>w){u.style.left="";u.style.right="";}}});}if(document.readyState!=="loading"){f();}else{document.addEventListener("DOMContentLoaded",f);}window.addEventListener("load",f);var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(f,150);});})();</script>';

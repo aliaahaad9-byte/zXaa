@@ -240,6 +240,10 @@ echo '<div class="single-post">';
                                 echo '</div>';*/
                             echo '</div>';
                         }
+                        // آراء العملاء الصوتية — بعد أول صورة في المقال (حسب إعدادات «الآراء الصوتية»)
+                        if( function_exists('yc_vr_render') ) {
+                            echo yc_vr_render($post);
+                        }
                         
                         echo '<div class="Contain--Content--Context">';
                             echo '<div class="-single-parent-flexes--content-inner-content">';
