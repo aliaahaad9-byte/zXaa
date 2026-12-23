@@ -169,7 +169,7 @@ class APBFieldsTypes extends APBFields {
 			if ($value != '') {
 
 				preg_match('/src="([^"]+)"/', $value, $match);
-				$url = $match[1];
+				$url = isset( $match[1] ) ? $match[1] : '';
 
 				if (strpos($url, 'youtube') !== false) {
 
@@ -191,14 +191,14 @@ class APBFieldsTypes extends APBFields {
 		}
 
 		echo '<textarea style="display:none" name="'.$name.'" class="youtube-link"  id="'.$id.'">';
-			echo $value;
+			echo yc_area( $value );
 		echo '</textarea>';
 
-		echo '<input type="text" value="'.$oembed_link.'" name="'.$name.'_yc" class="add-youtube-link" '.$field_att.'  />';
+		echo '<input type="text" value="'.yc_attr( $oembed_link ).'" name="'.$name.'_yc" class="add-youtube-link" '.$field_att.'  />';
 		if ($value != '') {
 			echo '<youtube--code>';
 				echo '<remove--youtube class="fa-solid fa-xmark"></remove--youtube>';
-				echo $value;
+				echo wp_kses( (string) $value, array( 'iframe' => array( 'src' => true, 'width' => true, 'height' => true, 'title' => true, 'allow' => true, 'allowfullscreen' => true, 'frameborder' => true, 'loading' => true ), 'blockquote' => array( 'class' => true ), 'a' => array( 'href' => true ), 'p' => array() ) );
 			echo '</youtube--code>';
 		}
 		echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
@@ -216,11 +216,11 @@ class APBFieldsTypes extends APBFields {
 
 				echo '<div class="all-fields">';
 					if (empty($value)) {
-						echo '<input type="text" class="repeatable first-element" value="'.$value.'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_0" />';
+						echo '<input type="text" class="repeatable first-element" value="'.yc_attr($value).'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_0" />';
 					}else {
 						foreach ($value as $i =>  $v) {
 							echo $i > 0 ? '<div class="el-field">' : '';
-								echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="text" value="'.$v.'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_'.$i.'" />';
+								echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="text" value="'.yc_attr($v).'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_'.$i.'" />';
 							echo $i > 0 ? '<i class="fa fa-times"></i></div>' : '';
 						}
 					}
@@ -231,7 +231,7 @@ class APBFieldsTypes extends APBFields {
 			echo '</div>';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}else{
-			echo '<input type="text" value="'.$value.'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
+			echo '<input type="text" value="'.yc_attr($value).'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}
 	}	
@@ -247,11 +247,11 @@ class APBFieldsTypes extends APBFields {
 
 				echo '<div class="all-fields">';
 					if (empty($value)) {
-						echo '<input type="email" class="repeatable first-element" value="'.$value.'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_0" />';
+						echo '<input type="email" class="repeatable first-element" value="'.yc_attr($value).'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_0" />';
 					}else {
 						foreach ($value as $i =>  $v) {
 							echo $i > 0 ? '<div class="el-field">' : '';
-								echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="email" value="'.$v.'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_'.$i.'" />';
+								echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="email" value="'.yc_attr($v).'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_'.$i.'" />';
 							echo $i > 0 ? '<i class="fa fa-times"></i></div>' : '';
 						}
 					}
@@ -262,7 +262,7 @@ class APBFieldsTypes extends APBFields {
 			echo '</div>';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}else{
-			echo '<input type="email" value="'.$value.'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
+			echo '<input type="email" value="'.yc_attr($value).'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}
 	}	
@@ -278,11 +278,11 @@ class APBFieldsTypes extends APBFields {
 
 				echo '<div class="all-fields">';
 					if (empty($value)) {
-						echo '<input type="number" class="repeatable first-element" value="'.$value.'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_0" />';
+						echo '<input type="number" class="repeatable first-element" value="'.yc_attr($value).'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_0" />';
 					}else {
 						foreach ($value as $i =>  $v) {
 							echo $i > 0 ? '<div class="el-field">' : '';
-								echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="number" value="'.$v.'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_'.$i.'" />';
+								echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="number" value="'.yc_attr($v).'" name="'.$name.'[]" '.$field_att.' id="'.$id.'_yc_'.$i.'" />';
 							echo $i > 0 ? '<i class="fa fa-times"></i></div>' : '';
 						}
 					}
@@ -293,7 +293,7 @@ class APBFieldsTypes extends APBFields {
 			echo '</div>';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}else{
-			echo '<input type="number" value="'.$value.'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
+			echo '<input type="number" value="'.yc_attr($value).'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}
 	}
@@ -313,11 +313,11 @@ class APBFieldsTypes extends APBFields {
 
 				echo '<div class="all-fields">';
 					if (empty($value)) {
-						echo '<textarea  class="repeatable first-element" '.$height.' name="'.$name.'[]" id="'.$id.'_yc_0" '.$field_att.'>'.$value.'</textarea>';
+						echo '<textarea  class="repeatable first-element" '.$height.' name="'.$name.'[]" id="'.$id.'_yc_0" '.$field_att.'>'.yc_area($value).'</textarea>';
 					}else {
 						foreach ($value as $i =>  $v) {
 							echo $i > 0 ? '<div class="el-field">' : '';
-								echo '<textarea  class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  '.$height.' name="'.$name.'[]" id="'.$id.'_yc_0" '.$field_att.'>'.$v.'</textarea>';
+								echo '<textarea  class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  '.$height.' name="'.$name.'[]" id="'.$id.'_yc_0" '.$field_att.'>'.yc_area($v).'</textarea>';
 							echo $i > 0 ? '<i class="fa fa-times"></i></div>' : '';
 						}
 					}
@@ -328,7 +328,7 @@ class APBFieldsTypes extends APBFields {
 			echo '</div>';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}else{
-			echo '<textarea '.$height.' name="'.$name.'" id="'.$id.'" '.$field_att.'>'.$value.'</textarea>';
+			echo '<textarea '.$height.' name="'.$name.'" id="'.$id.'" '.$field_att.'>'.yc_area($value).'</textarea>';
 			echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		}
 
@@ -343,7 +343,7 @@ class APBFieldsTypes extends APBFields {
 		if (isset( $field['library'] )) {	
 			$library = $field['library'];
 			echo '<font--icons>';
-				echo '<input type="text" data-url="'.admin_url('admin-ajax.php' ).'" data-font="'.$library.'" value="'.$value.'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
+				echo '<input type="text" data-url="'.admin_url('admin-ajax.php' ).'" data-font="'.$library.'" value="'.yc_attr($value).'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
 
 					echo '<fonts--box>';
 						echo '<div class="remove-font-icons fa fa-times"></div>';
@@ -446,7 +446,7 @@ class APBFieldsTypes extends APBFields {
 				$field_att.=' '.$key.'="'.$v.'" ';
 			}
 		}
-		echo '<textarea class="CodePreview" name="'.$name.'" id="'.$id.'" '.$field_att.'>'.$value.'</textarea>';
+		echo '<textarea class="CodePreview" name="'.$name.'" id="'.$id.'" '.$field_att.'>'.yc_area($value).'</textarea>';
 		echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 	}
 	public function Select($value, $field, $name, $id) {
@@ -520,7 +520,7 @@ class APBFieldsTypes extends APBFields {
 			}
 		}
 
-		echo '<input type="text" value="'.$value.'" class="show-time" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
+		echo '<input type="text" value="'.yc_attr($value).'" class="show-time" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
 			echo '<time--box>';
 				echo '<time--box--title>'.(is_rtl() ? 'اختار الوقت' : 'Choose Time' ).'</time--box--title>';
 				echo '<div class="dflex">';
@@ -559,8 +559,8 @@ class APBFieldsTypes extends APBFields {
 				$field_att.=' '.$key.'="'.$v.'" ';
 			}
 		}
-		//echo '<input type="text" value="'.$value.'"  '.$field_att.' data-language="en" class="DatePreview" data-time="'.(($field['time'] == true) ? 'true' : 'false').'" data-format="'.((isset($field['format'])) ? $field['format'] : 'd-m-Y H:i:s').'" name="'.$name.'" id="'.$id.'" />';
-		echo '<input type="date" value="'.$value.'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
+		//echo '<input type="text" value="'.yc_attr($value).'"  '.$field_att.' data-language="en" class="DatePreview" data-time="'.(($field['time'] == true) ? 'true' : 'false').'" data-format="'.((isset($field['format'])) ? $field['format'] : 'd-m-Y H:i:s').'" name="'.$name.'" id="'.$id.'" />';
+		echo '<input type="date" value="'.yc_attr($value).'" name="'.$name.'" '.$field_att.' id="'.$id.'" />';
 		echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 	}
 	public function ColorPicker($value, $field, $name, $id) {
@@ -570,7 +570,7 @@ class APBFieldsTypes extends APBFields {
 				$field_att.=' '.$key.'="'.$v.'" ';
 			}
 		}
-		echo '<input type="text" value="'.$value.'"  '.$field_att.' class="ColorViewer" name="'.$name.'" id="'.$id.'" />';
+		echo '<input type="text" value="'.yc_attr($value).'"  '.$field_att.' class="ColorViewer" name="'.$name.'" id="'.$id.'" />';
 		echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
 		
 	}
@@ -627,7 +627,7 @@ class APBFieldsTypes extends APBFields {
 
 		if (isset($field['searchbox']) && $field['searchbox'] == true ) {
 			echo '<taxonomy--search--box>';
-				echo '<input type="text"  name="'.$name.'" id="'.$id.'" value="'.$value.'" '.$field_att.'>';
+				echo '<input type="text"  name="'.$name.'" id="'.$id.'" value="'.yc_attr($value).'" '.$field_att.'>';
 				echo '<all-terms>';
 					foreach ($this->TaxonomyList($args) as $v => $option) {
 					echo '<term>'.$option.'</term>';
@@ -835,7 +835,7 @@ class APBFieldsTypes extends APBFields {
 		$id = str_replace('__', '_', $id);
 		$button = ((is_rtl()) ? 'رفع ملف' : 'Upload file');
 		echo '<input type="hidden" id="'.$id.'_id" />';
-		echo '<input type="text" value="'.$value.'"  '.$field_att.' name="'.$name.'" id="'.$id.'" />';
+		echo '<input type="text" value="'.yc_attr($value).'"  '.$field_att.' name="'.$name.'" id="'.$id.'" />';
 		echo '<a href="javascript:void(0);" data-multiple="false" data-type="'.((isset($field['mime'])) ? $field['mime'] : 'image').'" data-field="#'.$id.'" data-name="'.$name.'" data-rlname="'.$field['name'].'" class="APBUploadButton">'.((isset($field['button'])) ? $field['button'] : $button).'</a>';
 		$style='';
 		if( empty($value) ) {$style='display:none;';}
@@ -870,7 +870,7 @@ class APBFieldsTypes extends APBFields {
 		echo '<a href="javascript:void(0);" data-multiple="true" data-type="'.((isset($field['mime'])) ? $field['mime'] : 'image').'" data-field="#'.$id.'" data-name="'.$name.'" data-rlname="'.$field['name'].'" class="APBUploadButton">'.((isset($field['button'])) ? $field['button'] : $button).'</a>';
 		echo '<div class="previewList" id="'.$id.'_preview">';
 		foreach ((is_array($value)) ? $value : array() as $k => $url) {
-			echo '<span><input type="hidden" name="'.$name.'['.$k.']" value="'.$url.'" /><em onClick="this.parentNode.remove();"><span></span><span></span></em>';
+			echo '<span><input type="hidden" name="'.$name.'['.$k.']" value="'.esc_url($url).'" /><em onClick="this.parentNode.remove();"><span></span><span></span></em>';
 			if (strpos($url,'pdf') !== false ) {
 				echo '<div class="sm-preveiew"><i class="fa-solid fa-file-pdf"></i><span>'.end(explode('/', $url)).'</span></div>';
 			}else if(strpos($url,'docx') !== false ){

@@ -200,6 +200,56 @@ $metaboxes['contactus'] = array(
 				
 	)
 );
+$metaboxes['AmsetSections'] = array(
+	'name'    => 'الهيدر والنماذج',
+	'nameEN'  => 'Header and forms',
+	'type'    => 'fields',
+	'icon'    => '<i class="fa-regular fa-bars"></i>',
+	'fields'  => array(
+		array(
+			'name'  => 'إيقاف القائمة الموسعة والعودة إلى قائمة ووردبريس',
+			'nameEN'=> 'mega_off',
+			'type'  => 'checkbox',
+			'id'    => 'mega_off',
+		),
+		array(
+			'name'  => 'إخفاء الشريط العلوي (الهاتف والبريد والعنوان)',
+			'nameEN'=> 'topbar_off',
+			'type'  => 'checkbox',
+			'id'    => 'topbar_off',
+		),
+		array(
+			'name'  => 'نص زر الهيدر. اكتب no للإخفاء',
+			'nameEN'=> 'header_cta',
+			'type'  => 'text',
+			'id'    => 'header_cta',
+		),
+		array(
+			'name'  => 'محتوى القائمة الموسعة. قسم رئيسي: # الاسم | الرابط. عمود: ## الاسم | الأيقونة. رابط: الاسم | رقم المقال أو الصفحة، أو term:رقم التصنيف، أو رابط كامل. الفارغ يستخدم القائمة الجاهزة',
+			'nameEN'=> 'mega_menu',
+			'type'  => 'textarea',
+			'id'    => 'mega_menu',
+		),
+		array(
+			'name'  => 'البريد الذي تصل إليه إشعارات الطلبات (الفارغ يستخدم بريد معلومات الاتصال)',
+			'nameEN'=> 'orders_email',
+			'type'  => 'text',
+			'id'    => 'orders_email',
+		),
+		array(
+			'name'  => 'خدمات نماذج الطلب، كل خدمة في سطر: الاسم | الأيقونة',
+			'nameEN'=> 'form_services',
+			'type'  => 'textarea',
+			'id'    => 'form_services',
+		),
+		array(
+			'name'  => 'مدن نماذج الطلب، كل مدينة في سطر',
+			'nameEN'=> 'form_cities',
+			'type'  => 'textarea',
+			'id'    => 'form_cities',
+		),
+	)
+);
 $metaboxes['Footer'] = array(
 	'name'    => 'نص الفوتر',
 	'nameEN'  => 'footer settings',
@@ -238,6 +288,31 @@ $metaboxes['Footer'] = array(
 			'name'  => 'عنوان القائمه معلومات الاتصال ',
 			'type'  => 'text',
 			'id'    => 'title_mune_3',
+		),
+
+		array(
+			'name'  => 'عنوان عمود الروابط',
+			'nameEN'=> 'footer_links_title',
+			'type'  => 'text',
+			'id'    => 'footer_links_title',
+		),
+		array(
+			'name'  => 'روابط الفوتر، كل رابط في سطر: الاسم | الرابط. الفارغ يستخدم الصفحات الرسمية',
+			'nameEN'=> 'footer_links',
+			'type'  => 'textarea',
+			'id'    => 'footer_links',
+		),
+		array(
+			'name'  => 'ساعات العمل، كل سطر: اليوم | الوقت. اكتب no للإخفاء',
+			'nameEN'=> 'work_hours',
+			'type'  => 'textarea',
+			'id'    => 'work_hours',
+		),
+		array(
+			'name'  => 'وسائل الدفع، كل وسيلة في سطر. اكتب no للإخفاء',
+			'nameEN'=> 'pay_methods',
+			'type'  => 'textarea',
+			'id'    => 'pay_methods',
 		),
 
 		# سطر الحقوق

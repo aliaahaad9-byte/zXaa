@@ -75,12 +75,12 @@ class ServiceLanding_Frontend {
 	protected static function form( $term, $variant ) {
 		$tid    = $term->term_id;
 		$cities = ServiceLanding::cities( $tid );
-		$l_name = ServiceLanding::get( $tid, 'sl_label_name' );
-		$l_tel  = ServiceLanding::get( $tid, 'sl_label_phone' );
+		$l_name = ServiceLanding::get( $tid, 'sl_label_name', 'الاسم' );
+		$l_tel  = ServiceLanding::get( $tid, 'sl_label_phone', 'رقم الجوال' );
 		$l_city = ServiceLanding::get( $tid, 'sl_label_city' );
 		$l_srv  = ServiceLanding::get( $tid, 'sl_label_service' );
 		$l_det  = ServiceLanding::get( $tid, 'sl_label_details' );
-		$submit = ServiceLanding::get( $tid, 'sl_form_submit' );
+		$submit = ServiceLanding::get( $tid, 'sl_form_submit', 'أرسل الطلب' );
 		$note   = ServiceLanding::get( $tid, 'sl_form_note' );
 
 		if ( $l_name === '' || $l_tel === '' || $submit === '' ) return;
@@ -305,6 +305,12 @@ class ServiceLanding_Frontend {
 			self::form( $term, 'full' );
 			echo '</div>';
 			echo '</div></section>';
+		}
+
+		/* وصف التصنيف: نص موجود ومفهرس في جوجل، فلا يختفي عند تفعيل صفحة الهبوط */
+		$about = trim( (string) term_description( $tid ) );
+		if ( $about !== '' ) {
+			echo '<section class="sl-sec sl-sec--about"><div class="sl-wrap"><div class="y-txt">' . wp_kses_post( $about ) . '</div></div></section>';
 		}
 
 		/* ---------- 8 · المقالات — نفس الاستعلام ونفس البطاقة بلا تغيير ---------- */

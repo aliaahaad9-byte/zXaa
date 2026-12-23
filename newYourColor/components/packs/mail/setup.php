@@ -52,7 +52,7 @@ class YC_Orders {
 	public static function labels() {
 		return array(
 			'phone' => 'الجوال', 'email' => 'البريد', 'service' => 'الخدمة', 'sector' => 'الخدمة لـ', 'city' => 'المدينة',
-			'property' => 'نوع العقار', 'area' => 'المساحة', 'when' => 'الوقت المناسب', 'address' => 'العنوان',
+			'property' => 'نوع العقار', 'area' => 'المساحة', 'when' => 'الوقت المناسب', 'reply' => 'طريقة الرد', 'address' => 'العنوان',
 			'invoice' => 'رقم الفاتورة', 'message' => 'التفاصيل', 'source' => 'الصفحة',
 		);
 	}

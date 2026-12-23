@@ -44,7 +44,7 @@ function WidgetInput($args=array()) {
 									$field['name'] = $args['name'].'['.$k.']['.$field['singleID'].']';
 									$field['id'] = $args['id'].'_'.$k.'_'.$field['id'];
 								}
-								$currentValue = $row[$field['singleID']];
+								$currentValue = isset($row[$field['singleID']]) ? $row[$field['singleID']] : '';
 								$field['currentValue'] = $currentValue;
 								WidgetInput__Element($args, $field);
 							}
@@ -136,7 +136,7 @@ function WidgetInput__Element($parent, $field) {
 				}
 
 		
-				echo '<textarea style="display:none"  name="'.$field['name'].'" id="'.$field['id'].'">'.$field['currentValue'].'</textarea>';
+				echo '<textarea style="display:none"  name="'.$field['name'].'" id="'.$field['id'].'">'.yc_area($field['currentValue']).'</textarea>';
 
 				echo '<input type="text" value="'.$oembed_link.'" name="'.$name.'_yc" class="add-youtube-link" '.$field_att.'  />';
 				echo isset($field['desc']) ? '<description>'.$field['desc'].'</description>' : '';
@@ -155,7 +155,7 @@ function WidgetInput__Element($parent, $field) {
 					}
 				}
 
-				echo '<input type="text" '.$field_att.' class="show-time"  name="'.$field['name'].'" id="'.$field['id'].'" value="'.$field['currentValue'].'"/>';
+				echo '<input type="text" '.$field_att.' class="show-time"  name="'.$field['name'].'" id="'.$field['id'].'" value="'.yc_attr($field['currentValue']).'"/>';
 				echo '<time--box>';
 					echo '<time--box--title>'.(is_rtl() ? 'اختار الوقت' : 'Choose Time' ).'</time--box--title>';
 					echo '<div class="dflex">';
@@ -198,11 +198,11 @@ function WidgetInput__Element($parent, $field) {
 
 						echo '<div class="all-fields">';
 							if (empty($field['currentValue'])) {
-								echo '<input type="text" class="repeatable first-element" value="'.$field['currentValue'].'" name="'.$field['name'].'[]" '.$field_att.' id="'.$field['id'].'_yc_0" />';
+								echo '<input type="text" class="repeatable first-element" value="'.yc_attr($field['currentValue']).'" name="'.$field['name'].'[]" '.$field_att.' id="'.$field['id'].'_yc_0" />';
 							}else {
 								foreach ($field['currentValue'] as $i =>  $v) {
 									echo $i > 0 ? '<div class="el-field">' : '';
-										echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="text" value="'.$v.'" name="'.$field['name'].'[]" '.$field_att.' id="'.$field['id'].'_yc_'.$i.'" />';
+										echo '<input class="repeatable '.($i == 0 ? 'first-element' : '' ).'"  type="text" value="'.yc_attr($v).'" name="'.$field['name'].'[]" '.$field_att.' id="'.$field['id'].'_yc_'.$i.'" />';
 									echo $i > 0 ? '<i class="fa fa-times"></i></div>' : '';
 								}
 							}
@@ -212,7 +212,7 @@ function WidgetInput__Element($parent, $field) {
 
 					echo '</div>';
 				}else{
-					echo '<input type="text" value="'.$field['currentValue'].'" name="'.$field['name'].'" '.$field_att.' id="'.$field['id'].'" />';
+					echo '<input type="text" value="'.yc_attr($field['currentValue']).'" name="'.$field['name'].'" '.$field_att.' id="'.$field['id'].'" />';
 				}
 			break;
 			case 'number':
@@ -222,7 +222,7 @@ function WidgetInput__Element($parent, $field) {
 						$field_att.=' '.$key.'="'.$v.'" ';
 					}
 				}
-				echo '<input type="number" '.$field_att.' name="'.$field['name'].'" id="'.$field['id'].'" value="'.$field['currentValue'].'" />';
+				echo '<input type="number" '.$field_att.' name="'.$field['name'].'" id="'.$field['id'].'" value="'.yc_attr($field['currentValue']).'" />';
 			break;
 			case 'email':
 				$field_att = '';
@@ -231,7 +231,7 @@ function WidgetInput__Element($parent, $field) {
 						$field_att.=' '.$key.'="'.$v.'" ';
 					}
 				}
-				echo '<input type="email" '.$field_att.' name="'.$field['name'].'" id="'.$field['id'].'" value="'.$field['currentValue'].'" />';
+				echo '<input type="email" '.$field_att.' name="'.$field['name'].'" id="'.$field['id'].'" value="'.yc_attr($field['currentValue']).'" />';
 			break;
 			case 'checkbox':
 				if (isset($field['tabs'])) {
@@ -337,7 +337,7 @@ function WidgetInput__Element($parent, $field) {
 				if (isset( $field['library'] )) {	
 					$library = $field['library'];
 					echo '<font--icons>';
-						echo '<input type="hidden" data-url="'.admin_url('admin-ajax.php' ).'"  value="'.$field['currentValue'].'" name="'.$field['name'].'"  />';
+						echo '<input type="hidden" data-url="'.admin_url('admin-ajax.php' ).'"  value="'.yc_attr($field['currentValue']).'" name="'.$field['name'].'"  />';
 						echo '<input type="text" class="choose-fonts"  value="'.str_replace(['fa-','fa ','ion-ios-'],'',$field['currentValue']).'" data-name="'.$field['name'].'"  id="'.$field['id'].'" />';
 							echo '<fonts--box>';
 								echo '<div class="remove-font-icons fa fa-times"></div>';
@@ -468,7 +468,7 @@ function WidgetInput__Element($parent, $field) {
 						$field_att.=' '.$key.'="'.$v.'" ';
 					}
 				}
-				echo '<textarea '.$field_att.' name="'.$field['name'].'" id="'.$field['id'].'">'.$field['currentValue'].'</textarea>';
+				echo '<textarea '.$field_att.' name="'.$field['name'].'" id="'.$field['id'].'">'.yc_area($field['currentValue']).'</textarea>';
 			break;
 			case 'colorpicker':
 				$field_att = '';
@@ -477,7 +477,7 @@ function WidgetInput__Element($parent, $field) {
 						$field_att.=' '.$key.'="'.$v.'" ';
 					}
 				}
-				echo '<input type="text" '.$field_att.' value="'.$field['currentValue'].'" class="ColorViewer" name="'.$field['name'].'" id="'.$field['id'].'" />';
+				echo '<input type="text" '.$field_att.' value="'.yc_attr($field['currentValue']).'" class="ColorViewer" name="'.$field['name'].'" id="'.$field['id'].'" />';
 			break;
 			case 'date':
 				$field_att = '';
@@ -486,15 +486,15 @@ function WidgetInput__Element($parent, $field) {
 						$field_att.=' '.$key.'="'.$v.'" ';
 					}
 				}
-				echo '<input type="date" '.$field_att.' value="'.$field['currentValue'].'" name="'.$field['name'].'" id="'.$field['id'].'" />';
+				echo '<input type="date" '.$field_att.' value="'.yc_attr($field['currentValue']).'" name="'.$field['name'].'" id="'.$field['id'].'" />';
 			break;
 			case 'file':
 				echo '<file-list-upload>';
 					echo '<input type="hidden" value="'.((isset($field['id'])) ? $field['id'] : '').'" name="'.$field['name'].'[id]" id="'.$field['id'].'_id" />';
-					echo '<input type="text" value="'.((isset($field['currentValue']['url'])) ? $field['currentValue']['url'] : '').'" name="'.$field['name'].'[url]" id="'.$field['id'].'" />';
+					echo '<input type="text" value="'.((isset($field['currentValue']['url'])) ? esc_url($field['currentValue']['url']) : '').'" name="'.$field['name'].'[url]" id="'.$field['id'].'" />';
 					echo '<a href="javascript:void(0);" data-multiple="false" data-type="image" data-field="#'.$field['id'].'" data-name="'.$field['name'].'" data-rlname="'.$field['name'].'" class="YTSUploadButton hoverable">رفع صور</a>';
 					if( empty($field['currentValue']) ) {$style='display:none;';}
-					echo '<img class="YTSPreviewFile" id="'.$field['id'].'_preview"  src="'.((isset($field['currentValue']['url'])) ? $field['currentValue']['url'] : '').'" />';
+					echo '<img class="YTSPreviewFile" id="'.$field['id'].'_preview"  src="'.((isset($field['currentValue']['url'])) ? esc_url($field['currentValue']['url']) : '').'" />';
 					echo '<a  href="javascript:void(0);" class="YTSRemoveButton" data-multiple="false" id="'.$field['id'].'_remove">'.((is_rtl()) ? 'حذف الكل' : 'Remove all').'</a>';
 				echo '</file-list-upload>';
 			break;

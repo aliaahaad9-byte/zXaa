@@ -251,3 +251,13 @@ function yc_admin_fontawesome() {
 function yc_print_jquery_ui() {
 	wp_print_scripts( array( 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-resizable', 'jquery-ui-datepicker', 'jquery-ui-slider', 'jquery-ui-tabs', 'jquery-ui-accordion' ) );
 }
+
+/* ---------------- قيم حقول لوحة التحكم ---------------- */
+
+function yc_attr( $value ) {
+	return is_scalar( $value ) ? htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' ) : '';
+}
+
+function yc_area( $value ) {
+	return is_scalar( $value ) ? esc_textarea( (string) $value ) : '';
+}

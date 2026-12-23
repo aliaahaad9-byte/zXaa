@@ -44,7 +44,8 @@ $meta = array(
 	'city'     => yc_post_text( 'city', 60 ),
 	'property' => yc_post_text( 'property', 80 ),
 	'area'     => yc_post_text( 'area', 60 ),
-	'when'     => yc_post_text( 'when', 80 ),
+	'when'     => trim( ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', yc_post_text( 'day', 10 ) ) ? yc_post_text( 'day', 10 ) : '' ) . ' ' . yc_post_text( 'time', 30 ) ),
+	'reply'    => yc_post_text( 'reply', 30 ),
 	'invoice'  => yc_post_text( 'invoice', 60 ),
 );
 $source = esc_url_raw( yc_post_text( 'source', 600 ) );

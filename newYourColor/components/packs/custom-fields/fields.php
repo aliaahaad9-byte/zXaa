@@ -11,7 +11,8 @@ foreach( glob($ModelsPath.'/*.php') as $model ) {
 	$modelname = explode('.php', $modelname)[0];
 	$model_ID = $modelname;
 	$modelname = str_replace(array('-', '_'), ' ', $modelname);
-	$models[$model_ID] = ucfirst($modelname);
+	$model_labels = array( 'yc-policy' => 'سياسة أو صفحة نصية', 'yc-about' => 'نبذة عنا', 'yc-business' => 'قطاع الأعمال', 'yc-order' => 'طلب خدمة', 'yc-complaints' => 'الشكاوى والاقتراحات', 'yc-works' => 'سابقة الأعمال', 'yc-faq' => 'الأسئلة الشائعة' );
+	$models[$model_ID] = isset( $model_labels[ $model_ID ] ) ? $model_labels[ $model_ID ] : ucfirst($modelname);
 }
 $metaboxes['PageOptions'] = array(
 	'context' => 'normal', // normal - side

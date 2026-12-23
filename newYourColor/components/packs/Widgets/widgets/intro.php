@@ -51,6 +51,9 @@ class Theme__WidgetModel__intro extends WP_Widget {
         if( isset($instance['intro']) ) {
             $intro = $instance['intro'];
         }
+        $intro = is_array($intro) ? array_values(array_filter($intro, function($slide){ return is_array($slide) && ( !empty($slide['title']) || !empty($slide['images']['url']) ); })) : array();
+        if( empty($intro) ) return;
+        $has_form = empty($instance['hide_form']);
         $clients = '';
         if( isset($instance['clients']) ) {
             $clients = $instance['clients'];
@@ -61,11 +64,12 @@ class Theme__WidgetModel__intro extends WP_Widget {
         }
         $Whatsapp = get_option('Whatsapp');
         $Phone = get_option('Phone');
-        echo '<div  class="page-concept">';
+        echo '<div class="page-concept'.($has_form ? ' has-form' : '').'">';
             echo '<div class="container-page-intro">';
-                foreach($intro as $intropost ){
+                foreach($intro as $i => $intropost ){
+                    $intropost = array_merge(array('title'=>'','description'=>'','contactlink'=>'','contactus'=>'','images'=>array()), $intropost);
                     echo'<div class="YC-intro-yu">';
-                        $text = $intropost['title'];
+                        $text = esc_html($intropost['title']);
                         $words = explode(" ", $text); // تقسيم الجملة إلى كلمات
                         $result = "";
                             
@@ -78,27 +82,32 @@ class Theme__WidgetModel__intro extends WP_Widget {
                         }
                         echo'<div class="slider-intro">';
                             echo'<div class="info-cover">';
-                                echo'<div class="title-intro">'.$result.'</div>';
+                                $tag = $i === 0 ? 'h1' : 'div';
+                                echo '<'.$tag.' class="title-intro">'.$result.'</'.$tag.'>';
                                 
-                               echo '<p>'.$intropost['description'].'</p>';  
+                               echo '<p>'.wp_kses_post($intropost['description']).'</p>';  
                                 echo '<div class="intro_buttun">';
 
-                                    echo'<a class="content-btn" href="'.$intropost['contactlink'].'">'.$intropost['contactus'].'</a>';
+                                    if( $intropost['contactus'] !== '' ) echo'<a class="content-btn" href="'.esc_url($intropost['contactlink']).'">'.esc_html($intropost['contactus']).'</a>';
                                     
                                 echo'</div>';
                                 if( !empty(trim($url)) ) {
-                                    echo'<a class="contact-us-btn" href="'.$url.'">'.$button_name.'</a>'; 
+                                    echo'<a class="contact-us-btn" href="'.esc_url($url).'">'.esc_html($button_name).'</a>'; 
                                 }
                             echo'</div>';
                         echo'</div>';
                         if(IsSpeed() == false){
                             
                         
-                            echo '<div class="img_back-yu" data-loader-style="--bg-intro:url('.$intropost['images']['url'].')"></div>';   
+                            echo '<div class="img_back-yu" data-loader-style="--bg-intro:url('.esc_url(isset($intropost['images']['url']) ? $intropost['images']['url'] : '').')"></div>';   
                         }
                     echo'</div>';
                 }
             echo '</div>';
+            if( $has_form ) {
+                $form_title = empty($instance['form_title']) ? 'اطلب عرض سعر' : $instance['form_title'];
+                echo '<div class="y y-qw"><div class="y-w">'.yc_quote_form($form_title).'</div></div>';
+            }
             /*echo '<div class="YC-container-lest">';
                 echo '<div class="container">';
                     echo '<div class="YC-container-lest-boxed">';
@@ -125,6 +134,20 @@ class Theme__WidgetModel__intro extends WP_Widget {
     }
     public function form( $instance ) {
 
+         WidgetInput(
+            array(
+                "instance" => $instance,
+                "title"  => "نموذج عرض السعر فوق الصورة",
+                "singleID" => "quote_form",
+                "id"    => $this->get_field_id('quote_form'),
+                "name"  => $this->get_field_name('quote_form'),
+                "stack" => array(
+                    array("title" => "عنوان النموذج", "type" => "text", "id" => $this->get_field_id("form_title"), "singleID" => "form_title", "name" => $this->get_field_name("form_title")),
+                    array("title" => "إخفاء النموذج", "type" => "checkbox", "id" => $this->get_field_id("hide_form"), "singleID" => "hide_form", "name" => $this->get_field_name("hide_form")),
+                ),
+                "repeat"=> false,
+            )
+        );
          WidgetInput(
             array(
                 "instance" => $instance,
