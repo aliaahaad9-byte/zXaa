@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 
 $comment_num = get_comments_number($post->ID);
 

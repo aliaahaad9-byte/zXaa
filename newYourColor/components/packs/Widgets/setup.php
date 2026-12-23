@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $CurrentURL = explode(get_template_directory(), trailingslashit( dirname( __FILE__ ) ))[1];
 $CurrentURL = get_template_directory_uri().$CurrentURL;
 define("WidgetURL", $CurrentURL);
@@ -57,9 +59,9 @@ require(WidgetDir.'/FieldsBuilder/setup.php');
 	function Widget__Header() {
 		echo '<link href="'.WidgetURL.'assets/css/widgets-admin.css?'.rand().'" rel="stylesheet">';
 		echo '<script type="text/javascript" src="'.YTS_URL.'UI/js/UploadAction.js"></script>';
-		echo '<script type="text/javascript" src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>';
+		yc_print_jquery_ui();
 		echo '<script src="'.WidgetURL.'assets/js/widgets-admin.js?'.rand().'" type="text/javascript"></script>';
-		echo '<link href="https://kit-pro.fontawesome.com/releases/v5.13.0/css/pro.min.css" rel="stylesheet">';
+		echo yc_admin_fontawesome();
 		echo '<link href="'.(new ThemeStatic)->StylesURL.'Font.css?'.rand().'" rel="stylesheet">';
 	}
 	add_action('admin_footer', 'Widget__Header');

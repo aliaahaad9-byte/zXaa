@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 
 	$title = get_the_title($post->ID);
 

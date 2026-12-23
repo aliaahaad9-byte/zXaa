@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 
 add_action( 'load-options-permalink.php', 'wpse30021_load_permalinks' );
 
@@ -6,12 +8,9 @@ function wpse30021_load_permalinks()
 
 {
 
-	if( isset( $_POST['cities_url'] ) ) {
-
-		$value = trim($_POST['cities_url']);
-
-		update_option( 'cities_url', sanitize_title($_POST['cities_url']) );
-
+	if( isset( $_POST['cities_url'] ) && is_string( $_POST['cities_url'] ) && current_user_can( 'manage_options' ) ) {
+		check_admin_referer( 'update-permalink' );
+		update_option( 'cities_url', sanitize_title( wp_unslash( $_POST['cities_url'] ) ) );
 	}
 
 	

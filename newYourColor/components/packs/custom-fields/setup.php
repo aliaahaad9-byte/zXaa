@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 
 define('APB_Path', trailingslashit( dirname( __FILE__ ) ));
 
@@ -40,7 +42,7 @@ class APB {
 
 			$this->type = 'edit';
 
-			$this->post = $_GET['post'];
+			$this->post = absint( $_GET['post'] );
 
 		}else {
 
@@ -86,16 +88,14 @@ class APB {
 
 		//echo '<script type="text/javascript" src="'.APB_URL.'UI/js/DatePicker.js"></script>';
 
-		echo '<script type="text/javascript" src="'.APB_URL.'UI/js/jquery.richtext.min.js"></script>';		  
+		echo '<script type="text/javascript" src="'.APB_URL.'UI/js/jquery.richtext.min.js"></script>';
 
-		echo '<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>';
-
-		echo '<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js"></script>';
+		echo '<script src="'.get_template_directory_uri().'/components/vendor/datetimepicker/jquery.datetimepicker.full.min.js"></script>';
 
 
 		(new APBFields)->PinnedJQuery();
 
-		echo '<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>';
+		yc_print_jquery_ui();
 
 		if( !isset($_GET['tag_ID']) ) {
 
@@ -133,21 +133,17 @@ class APB {
 
 		}
 
-		echo '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />';
+		echo '<link rel="stylesheet" href="'.get_template_directory_uri().'/components/vendor/datetimepicker/jquery.datetimepicker.min.css" />';
 
 		echo '<link rel="stylesheet" type="text/css" media="all" href="'.APB_URL.'UI/css/codemirror.css" />';
 
 		echo '<link rel="stylesheet" type="text/css" media="all" href="'.APB_URL.'UI/css/richtext.min.css" />';
 
-		echo '<link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.12.0/css/pro.min.css">';
+		echo yc_admin_fontawesome();
 
 		//echo '<link href="'.APB_URL.'UI/css/datepicker.css" rel="stylesheet">';
 
 		echo '<link href="'.APB_URL.'UI/css/colorpicker.css" rel="stylesheet">';
-
-		//echo '<link href="http://netdna.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">';
-
-		echo '<link rel="stylesheet" media="all" type="text/css" href="https://site-assets.fontawesome.com/releases/v6.0.0/css/all.css" />';
 
 	}
 
@@ -170,6 +166,7 @@ class APB {
 	public function GetMetaBox($post, $extra) {
 
 		echo '<input type="hidden" name="apbupdate" value="1" />';
+		wp_nonce_field( 'apb_save', 'apb_nonce', false );
 
 		$args      = $extra['args'];
 
@@ -226,6 +223,7 @@ class APB {
 		    echo '<div class="inside" style="padding:15px;">';
 
 				echo '<input type="hidden" name="apbupdate" value="1" />';
+		wp_nonce_field( 'apb_save', 'apb_nonce', false );
 
 				if( isset($args['callback']) ) {
 
@@ -243,7 +241,13 @@ class APB {
 
 	}
 
+	private function Verified() {
+		return isset($_POST['apb_nonce']) && is_string($_POST['apb_nonce']) && wp_verify_nonce( $_POST['apb_nonce'], 'apb_save' );
+	}
+
 	public function SaveMetaTaxonomy($tagID) {	
+
+		if( isset($_POST['apbupdate']) && ( !$this->Verified() || !current_user_can('edit_term', $tagID) ) ) return;
 		#print_r($this->Methods());die;
 		if( $this->CanSave() and isset($this->Methods()['apbupdate']) ) {
 
@@ -296,7 +300,7 @@ class APB {
 
 			if(isset($_POST['Certificate'])){
 
-				$this->UpdateTerm($tagID,'Certificate',$_POST['Certificate']);
+				$this->UpdateTerm($tagID,'Certificate', map_deep( wp_unslash( $_POST['Certificate'] ), 'wp_kses_post' ));
 
 				//print_r($_POST['Certificate']);die;
 
@@ -369,6 +373,9 @@ class APB {
 	}
 
 	public function SavePost($postID) {
+
+		if( wp_is_post_revision($postID) || ( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) ) return;
+		if( isset($_POST['apbupdate']) && ( !$this->Verified() || !current_user_can('edit_post', $postID) || ( isset($_POST['post_ID']) && (int) $_POST['post_ID'] !== (int) $postID ) ) ) return;
 
 		global $post;
 
@@ -445,15 +452,15 @@ class APB {
 			}
 		}
 
-		if( isset($_POST['parent_page']) ) {
+		if( isset($_POST['parent_page']) && is_scalar($_POST['parent_page']) && $this->Verified() && current_user_can('edit_post', $postID) ) {
 
-			update_post_meta($postID, 'parent_page', $_POST['parent_page']);
+			update_post_meta($postID, 'parent_page', sanitize_text_field( wp_unslash( $_POST['parent_page'] ) ));
 
 		}
 
-		if( isset($_POST['language']) ) {
+		if( isset($_POST['language']) && is_scalar($_POST['language']) && $this->Verified() && current_user_can('edit_post', $postID) ) {
 
-			update_post_meta($postID, 'language', $_POST['language']);
+			update_post_meta($postID, 'language', sanitize_text_field( wp_unslash( $_POST['language'] ) ));
 
 		}
 

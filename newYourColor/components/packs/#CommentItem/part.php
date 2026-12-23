@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $class = ''; 
 $status = 'زائر';
 $user = ($comment->user_id > 0) ? get_userdata($comment->user_id) : null;

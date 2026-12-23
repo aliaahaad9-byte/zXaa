@@ -1,4 +1,6 @@
-<?php  function ExtractValues($data){
+<?php
+defined( 'ABSPATH' ) || exit;
+function ExtractValues($data){
   $TaxonomyesObject = array();
   foreach (TaxonomyesObject() as $tkey => $tmeky) {
     $TaxonomyesObject[$tkey] = $tmeky->label;

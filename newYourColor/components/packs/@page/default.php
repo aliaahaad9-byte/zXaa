@@ -1,10 +1,12 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 ob_start();
 the_content();
 $Content = ob_get_clean();
 $url = get_the_permalink($post->ID);
 $img = get_the_post_thumbnail_url($post->ID, 'medium-large');
-$category = get_the_terms($post->ID, 'category', '');
+$category = get_the_terms($post->ID, 'category'); if( !is_array($category) ) $category = array();
 $time = 'منذ '.human_time_diff( date_i18n('U', strtotime($post->post_date)), current_time('timestamp') );
 $PostAuthor = get_user_by('id',$post->post_author);
 $AvatarAuthor = get_avatar_url($PostAuthor);
@@ -74,29 +76,18 @@ $post_tag = ((is_array(get_the_terms($post->ID,'post_tag',true)))) ? get_the_ter
         }
     }
     if( !empty($questions)  && $questions[0]['question'] != '' ){
-        echo '<script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [ ';
-                    foreach( $questions as $i => $faq ){
-                        $i++;
-                        echo '{
-                        "@type": "Question",
-                        "name": "'.$faq['question'].'",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "'.$faq['answer'].'"
-                            }
-                        }';
-                        if( $i < count($questions) ){
-                            echo ',';
-                        }
-                    }
-                 
-                echo ']
-            }
-        </script>';
+        $faq_items = array();
+        foreach( $questions as $faq ){
+            if( empty($faq['question']) || empty($faq['answer']) ) continue;
+            $faq_items[] = array(
+                '@type' => 'Question',
+                'name' => wp_strip_all_tags($faq['question']),
+                'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags($faq['answer']) ),
+            );
+        }
+        if( $faq_items ){
+            echo '<script type="application/ld+json">'.wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq_items ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ).'</script>';
+        }
         }
         
         $item_list_element = [];

@@ -1,75 +1,49 @@
-<?php 
-header("Content-Type: application/json");
-$json = array();
-ob_start();
-$tabs = $_POST['tabs'];
-$cats = $_POST['cats'];
-$number = $_POST['number'];
-$type = $_POST['type'];
-$category = get_term_by('term_id', $cats, 'category');
+<?php
+defined( 'ABSPATH' ) || exit;
 
-$arguments = array(
-    "post_type"     => 'post',
-    "posts_per_page"=> $number,
-    "cat"   =>$cats,
-);
-if( $tabs == 'trending' ) {
-    $arguments['meta_key'] = 'trending';
-    $arguments['orderby'] = 'meta_value_num';
-}else if( $tabs == 'last_update' ) {
-    $arguments['order'] = 'DESC';
-}else if( $tabs == 'rand' ) {
-    $arguments['orderby'] = 'rand';
+/* تبويبات المقالات في الصفحة الرئيسية */
+$tabs   = isset( $_POST['tabs'] ) && is_scalar( $_POST['tabs'] ) ? sanitize_key( $_POST['tabs'] ) : '';
+$cats   = isset( $_POST['cats'] ) && is_scalar( $_POST['cats'] ) ? absint( $_POST['cats'] ) : 0;
+$number = isset( $_POST['number'] ) && is_scalar( $_POST['number'] ) ? (int) $_POST['number'] : 8;
+$type   = isset( $_POST['type'] ) && is_scalar( $_POST['type'] ) ? absint( $_POST['type'] ) : 1;
+$number = ( $number < 1 || $number > 24 ) ? 12 : $number;
+
+$arguments = array( 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => $number );
+if ( $cats ) {
+	$arguments['cat'] = $cats;
+}
+if ( $tabs === 'trending' ) {
+	$arguments['meta_key'] = 'trending';
+	$arguments['orderby']  = 'meta_value_num';
+} elseif ( $tabs === 'rand' ) {
+	$arguments['orderby'] = 'rand';
 }
 
-if( $type == 1 ) { 
-    echo  '<div class="postmodel model-'.$type.'">';
-        foreach( get_posts($arguments) as $posts ) {$i++;
-            $this->ThemeStatic->Part("Griditem", array("post"=>$posts,'model'=>2));
-        }
-    echo  '</div>';
-}else if( $type == 2 ) { 
-    $arguments['posts_per_page'] = 8;
-    echo  '<div class="postmodel-model-'.$type.'">';
-        foreach( get_posts($arguments) as $post ) { 
-            $i++;
-            if($i <= 2){
-                if($i == 1 ){
-                    echo'<div class="Griditem-posts-left">';
-                }
-                $this->ThemeStatic->Part("Griditem", array("post"=>$post,'model'=>1));
-                if($i == 2){
-                    echo'</div>';
-                }
-            }else if($i <= 6){
-                if($i == 3 ){
-                    echo'<div class="Griditem-posts-midden">';
-                }
-                    $this->ThemeStatic->Part("Griditem", array("post"=>$post,'model'=>4));
-                if($i == 6){
-                    echo'</div>';
-                }
-            }else if ($i <= 8){
-                if ($i == 7){
-                    echo'<div class="Griditem-posts-right">';
-                }
-                $this->ThemeStatic->Part("Griditem", array("post"=>$post,'model'=>1));
-                if ($i == 8){
-                    echo'</div>';
-                }
-            }
-        }
-    echo  '</div>';
-}else if( $type == 3 ) {
-    echo '<div class="postmodel model-'.$type.'">';
-        foreach( get_posts($args) as $posts ) {$i++;
-            $this->ThemeStatic->Part("Griditem", array("post"=>$posts,'model'=>2));
-        }
-    echo'</div>';
-        
+$static = new ThemeStatic;
+ob_start();
+if ( $type === 2 ) {
+	$arguments['posts_per_page'] = 8;
+	$chunks = get_posts( $arguments );
+	echo '<div class="postmodel-model-2">';
+	foreach ( array( array( 'left', 0, 2, 1 ), array( 'midden', 2, 4, 4 ), array( 'right', 6, 2, 1 ) ) as $col ) {
+		$items = array_slice( $chunks, $col[1], $col[2] );
+		if ( ! $items ) {
+			continue;
+		}
+		echo '<div class="Griditem-posts-' . $col[0] . '">';
+		foreach ( $items as $item ) {
+			$static->Part( 'Griditem', array( 'post' => $item, 'model' => $col[3] ) );
+		}
+		echo '</div>';
+	}
+	echo '</div>';
+} else {
+	echo '<div class="postmodel model-' . ( $type === 3 ? 3 : 1 ) . '">';
+	foreach ( get_posts( $arguments ) as $item ) {
+		$static->Part( 'Griditem', array( 'post' => $item, 'model' => 2 ) );
+	}
+	echo '</div>';
 }
 $html = ob_get_clean();
-
-
-$json['output'] = $html;
-echo json_encode($json, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
+header( 'Content-Type: application/json; charset=utf-8' );
+echo wp_json_encode( array( 'output' => $html ) );

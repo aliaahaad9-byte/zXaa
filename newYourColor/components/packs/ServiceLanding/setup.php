@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 /**
  * ServiceLanding — تحويل تصنيف الخدمة من أرشيف عادي إلى صفحة هبوط.
  *

@@ -1,7 +1,10 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 add_action( 'wp_ajax_APBLayoutsBuilder', 'APBLayoutsBuilder' );
 
 function APBLayoutsBuilder() {
+	yc_admin_ajax_check( 'edit_posts' );
 	$APB = new APB();
 	//
 	(new APBFields)->AjaxFields($_POST['layout'], $_POST['fields'], $_POST['numb']);
@@ -10,6 +13,7 @@ function APBLayoutsBuilder() {
 add_action( 'wp_ajax_APBAddLayoutBuilder', 'APBAddLayoutBuilder' );
 
 function APBAddLayoutBuilder() {
+	yc_admin_ajax_check( 'edit_posts' );
 	$APB = new APB();
 	//
 	(new APBFields)->APBAddLayoutBuilder($_POST['metabox'], $_POST['numb']);
@@ -18,6 +22,7 @@ function APBAddLayoutBuilder() {
 add_action( 'wp_ajax_APBAddGroupFields', 'APBAddGroupFields' );
 
 function APBAddGroupFields() {
+	yc_admin_ajax_check( 'edit_posts' );
 	$APB = new APB();
 	//
 	(new APBFields)->APBAddGroupFields($_POST['metabox'], $_POST['group'], $_POST['numb']);
@@ -25,43 +30,8 @@ function APBAddGroupFields() {
 }
 add_action( 'wp_ajax_pinned', 'pinned' );
 function pinned() {
-    $id = $_POST['id'];
-    $pin = $_POST['pin'];
-    if(get_post_meta($id,'pin',1)=='on'){
-    	update_post_meta($id,'pin','');
-    }else{
-    	update_post_meta($id,'pin','on');
-    }
-    wp_die(); 
-}
-add_action( 'wp_ajax_removepost', 'removepost' );
-function removepost() {
-    header("Content-Type: application/json");
-	ob_start();
-	$json = array();
-	if( isset( $_POST['removedID'] ) ){
-		$RemoveList = array();
-		if( strpos($_POST['removedID'],',') !== FALSE ){
-			$RemoveList = explode(',', $_POST['removedID']);
-		}else{
-			$RemoveList[] = $_POST['removedID'];
-		}
-		foreach ($RemoveList as $post_id) {
-			$post = get_post($post_id);
-			if( isset( $post->ID ) ){
-				wp_delete_post($post->ID);
-				$json['type'] = 'sucsses';
-			}		
-		}
-
-		if( isset( $Ajax__data['location'] ) && $Ajax__data['location'] != 'stay' ){
-			$json['reload__page'] = $Ajax__data['location'];
-		}
-
-
-	}else{
-		$json['type'] = 'error';
-	}
-	echo json_encode($json);
-    wp_die(); 
+	$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+	yc_admin_ajax_check( 'edit_post', $id ? $id : -1 );
+	update_post_meta( $id, 'pin', get_post_meta( $id, 'pin', true ) === 'on' ? '' : 'on' );
+	wp_die();
 }

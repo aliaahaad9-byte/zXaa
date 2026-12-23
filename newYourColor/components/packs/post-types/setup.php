@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 function PostTypes() {
     global $ThemeTree;
     $ThemeTree->AddPType('الأسئله', 'سؤال', 'ة', 'faq', true, false, array('title', "editor"), 8);

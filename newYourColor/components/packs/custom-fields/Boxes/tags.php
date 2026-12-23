@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 if (isset($_GET['post'])) {
 	$post_id = $_GET['post'];
 	if(!empty(get_the_terms($post_id,'post_tag',1))){

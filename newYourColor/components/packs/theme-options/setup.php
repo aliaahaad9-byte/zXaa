@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 define('YTS_Path', trailingslashit( dirname( __FILE__ ) ));
 $YTSURL = explode(get_template_directory(), trailingslashit( dirname( __FILE__ ) ))[1];
 $YTSURL = get_template_directory_uri().$YTSURL;
@@ -30,7 +32,7 @@ class YTS {
 	}
 	public function CanSave() {
 		$return = false;
-		if( current_user_can('edit_posts') and current_user_can('edit_published_posts') ) {
+		if( current_user_can('manage_options') ) {
 			$return = true;
 		}
 		return $return;
@@ -85,7 +87,7 @@ class YTS {
 		}
 	}
 	public function ImportExportPanel() {
-		echo '<link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.9.0/css/pro.min.css">';
+		echo yc_admin_fontawesome();
 		echo '<div style="height:20px;"></div>';
 		echo '<form action="" method="POST" enctype="multipart/form-data">';
 			echo '<div class="YTSData">';
@@ -123,9 +125,20 @@ class YTS {
 				echo '</div>';
 				echo '<div id="YTSTabInner">';
 					if( isset($this->Methods()['YTSSubmit']) ) {
-						$json = stripslashes($this->Methods()['ImportData']);
-						$json = json_decode($json, 1);
-						foreach ($json as $k => $v) {
+							check_admin_referer( 'yts_save', 'yts_nonce' );
+						$json = json_decode( (string) $this->Methods()['ImportData'], true );
+						if( !is_array($json) ) $json = json_decode( stripslashes( (string) $this->Methods()['ImportData'] ), true );
+						/* تُستورد حقول القالب المعروفة فقط، فلا يمكن تغيير إعدادات ووردبريس نفسها من هنا */
+						$known = array();
+						foreach( $this->boxes as $bk => $bv ) {
+							if( $bv['type'] == 'layouts' ) { $known[$bk] = true; continue; }
+							foreach( $bv['fields'] as $bf ) {
+								if( empty($bf['id']) ) continue;
+								$known[$bf['id']] = true;
+								$known[$bf['id'].'_switch'] = true;
+							}
+						}
+						foreach( array_intersect_key( is_array($json) ? $json : array(), $known ) as $k => $v ) {
 							$this->UpdateOption($k, $v);
 						}
 						echo '<div class="alert alert-success">'.((is_rtl()) ? 'تم إستيراد الإعدادات !!' : 'Settings imported !!').'</div>';
@@ -139,6 +152,7 @@ class YTS {
 				echo '</div>';
 			echo '</div>';
 			echo '<input type="hidden" name="YTSSubmit" value="1" />';
+				wp_nonce_field( 'yts_save', 'yts_nonce' );
 			echo '<div class="YTSBottomBar">';
 				$text = (is_rtl()) ? 'إستيراد الإعدادات' : 'Import settings';
 				echo '<button type="submit"><i class="fa fa-check"></i> '.$text.'</button>';
@@ -149,11 +163,10 @@ class YTS {
 		// CSS
 		echo '<link rel="stylesheet" type="text/css" media="all" href="'.YTS_URL.'UI/css/codemirror.css" />';
 		echo '<link rel="stylesheet" type="text/css" media="all" href="'.YTS_URL.'UI/css/richtext.min.css" />';
-		echo '<link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v5.9.0/css/pro.min.css">';
-		echo '<link id="bsdp-css" href="https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker3.min.css" rel="stylesheet">';
+		echo yc_admin_fontawesome();
+		echo '<link id="bsdp-css" href="'.get_template_directory_uri().'/components/vendor/bootstrap-datepicker/bootstrap-datepicker3.min.css" rel="stylesheet">';
 		echo '<link href="'.APB_URL.'UI/css/datepicker.css?'.rand().'" rel="stylesheet">';
 		echo '<link href="'.APB_URL.'UI/css/colorpicker.css?'.rand().'" rel="stylesheet">';
-		echo '<link href="https://kit-pro.fontawesome.com/releases/v5.13.0/css/pro.min.css" rel="stylesheet">';
 
 		echo '<script type="text/javascript">$ = jQuery;</script>';
 		echo '<script type="text/javascript" src="'.YTS_URL.'UI/js/owl.carousel.min.js"></script>';
@@ -213,6 +226,7 @@ class YTS {
 					echo '</div>';
 					echo '<div id="YTSTabInner">';
 						if( isset($this->Methods()['YTSSubmit']) ) {
+							check_admin_referer( 'yts_save', 'yts_nonce' );
 							#print_r($this->Methods());die;
 							$this->SaveOptions($fieldsID);
 							echo '<div class="alert alert-success">'.((is_rtl()) ? 'تم حفظ الإعدادات بنجاح !!' : 'Settings saved !!').'</div>';
@@ -221,6 +235,7 @@ class YTS {
 					echo '</div>';
 				echo '</div>';
 				echo '<input type="hidden" name="YTSSubmit" value="1" />';
+				wp_nonce_field( 'yts_save', 'yts_nonce' );
 				echo '<div class="YTSBottomBar">';
 					$text = (is_rtl()) ? 'حفظ الإعدادات' : 'Save settings';
 					echo '<button type="submit"><i class="fa fa-check"></i> '.$text.'</button>';

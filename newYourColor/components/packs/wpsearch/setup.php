@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 /*function wpse_11826_search_by_title( $search, $wp_query ) {
   if ( ! empty( $search ) && ! empty( $wp_query->query_vars['search_terms'] ) ) {
     global $wpdb;

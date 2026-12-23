@@ -1,12 +1,17 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 global $wpdb;
-$search_term = $_GET['s'];
-$results = $wpdb->get_results(
-    $wpdb->prepare(
-        "SELECT ID FROM $wpdb->posts WHERE post_title LIKE '%%%s%%' AND post_type = 'post' AND post_status = 'publish'",
-        $search_term
-    )
-);
+$results = array();
+$search_term = trim( (string) get_search_query( false ) );
+if( $search_term !== '' ) {
+    $results = $wpdb->get_results(
+        $wpdb->prepare(
+            "SELECT ID FROM $wpdb->posts WHERE post_title LIKE %s AND post_type = 'post' AND post_status = 'publish' AND post_password = '' ORDER BY post_date DESC LIMIT 60",
+            '%' . $wpdb->esc_like( $search_term ) . '%'
+        )
+    );
+}
 
 $UniqId = uniqid();
 $search_query = get_search_query();
@@ -20,7 +25,7 @@ $search_query = get_search_query();
                             Breadcrumb();
                         echo '</div>';
                         echo '<div class="category-title">';
-                            echo '<h1>تائج البحث عن  : '.$search_query.'</h1>';
+                            echo '<h1>نتائج البحث عن: '.$search_query.'</h1>';
                             
                         echo '</div>';
                         
@@ -30,7 +35,7 @@ $search_query = get_search_query();
                     foreach ($results as $post ) {
                         $PostID  = $post->ID;
                         $url = get_the_permalink($post->ID);
-                        $category = get_the_terms($post->ID, 'category', '');
+                        $category = get_the_terms($post->ID, 'category'); if( !is_array($category) ) $category = array();
                         $img = get_the_post_thumbnail_url($post->ID, 'default');
                         
 

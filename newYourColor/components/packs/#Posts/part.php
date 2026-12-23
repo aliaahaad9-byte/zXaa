@@ -1,4 +1,6 @@
-<?php $posts_per = (INT) get_option('posts_per');
+<?php
+defined( 'ABSPATH' ) || exit;
+$posts_per = (INT) get_option('posts_per');
 if(empty($posts_per) || $posts_per == 0) $posts_per = 25;
 if(!isset($orderby)) $orderby = '';
 if(!isset($AutoLoadmore)) $AutoLoadmore = true;
@@ -65,7 +67,7 @@ $CountQuery = $Founder->found_posts;
 //
 
 $ScrollLoader = (($ScrollLoader == true && $CountQuery < $per || $per == -1)) ? false : true;
-$LoaMoreAttr = (($ScrollLoader != false)) ? 'data-loadmore="'.base64_encode(json_encode($arguments)).'" data-finish="false"' : ' data-finish="true"';
+$LoaMoreAttr = (($ScrollLoader != false)) ? 'data-loadmore="'.esc_attr(yc_sign_query($arguments)).'" data-finish="false"' : ' data-finish="true"';
 
 echo (($ajax != true)) ? '<div class="-Posts-grid -ScrollerCenter" '.$LoaMoreAttr.' data-autoloaded="'.$AutoLoadmore.'" data-uniqid="'.$UniqId.'">': '';
 	$i=0;

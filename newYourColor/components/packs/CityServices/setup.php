@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 class CityServices {
 	function __construct() {
 		$this->ThemeStatic = new ThemeStatic;

@@ -1,6 +1,10 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $url = get_the_permalink($post->ID);
-$category = get_the_terms($post->ID, 'category', '');
+$category = get_the_terms($post->ID, 'category');
+/* مقال بلا تصنيف كان يوقف الصفحة كلها */
+$category = is_array($category) ? $category : array();
 $img = get_the_post_thumbnail_url($post->ID, 'default');
 $time = 'منذ '.human_time_diff( date('U', strtotime($post->post_date)), current_time('timestamp') );
 $title = $post->post_title;

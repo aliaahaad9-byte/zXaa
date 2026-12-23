@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 class Theme__WidgetModel__city extends WP_Widget {
     function __construct() {
         $widget_ops = array( 

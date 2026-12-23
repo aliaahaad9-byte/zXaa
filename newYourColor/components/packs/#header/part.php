@@ -1,4 +1,6 @@
-<?php echo '<!DOCTYPE html>';
+<?php
+defined( 'ABSPATH' ) || exit;
+echo '<!DOCTYPE html>';
 echo '<html lang="ar" dir="rtl">';
 echo '<head>';
 echo '<meta name="viewport" content="width=device-width, initial-scale=1">';

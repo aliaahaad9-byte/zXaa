@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 // Project
   $posts = get_posts($args);
    $q=0; 

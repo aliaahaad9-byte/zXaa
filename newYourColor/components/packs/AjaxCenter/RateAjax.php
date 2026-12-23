@@ -1,123 +1,55 @@
 <?php
-ob_start();
-header("Content-Type: application/json");
-$json = array();
+defined( 'ABSPATH' ) || exit;
 
-if( $_POST['Type'] == 'taxonomy' ){
+/* تقييم مقال أو تصنيف: قيمة من 1 إلى 5 فقط، وصوت واحد لكل زائر يمكنه تعديله. */
+yc_ajax_guard( 'rate', 20, 10 * MINUTE_IN_SECONDS );
 
-	$RatingValue_v1 = (INT) get_term_meta( $_POST['id'],'RatingValue_v1',true );
-	$RateUserCount_v1 = (INT) get_term_meta($_POST['id'], 'RateUserCount_v1', true);
+$id     = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+$value  = isset( $_POST['RateValue'] ) ? (int) $_POST['RateValue'] : 0;
+$object = ( isset( $_POST['Type'] ) && $_POST['Type'] === 'taxonomy' ) ? 'term' : 'post';
 
-	$RatingData = ( is_array( get_term_meta( $_POST['id'], 'RateUsersData_v1', true) ) ) ? get_term_meta($_POST['id'], 'RateUsersData_v1', true) : array();
-
-	for ($i=1; $i < 6; $i++) { 
-		if( !isset( $RatingData[$i] ) ) $RatingData[$i] = 0;
-	}
-
-	if( isset( $_POST[ 'LastValueRate' ] ) ){
-		if( $RatingData[ $_POST[ 'LastValueRate' ] ] > 0 ) $RatingData[ $_POST[ 'LastValueRate' ] ] = $RatingData[ $_POST[ 'LastValueRate' ] ] - 1;
-	}
-
-	$RatingData[ $_POST[ 'RateValue' ] ] = $RatingData[ $_POST[ 'RateValue' ] ] + 1;
-
-	update_term_meta(  $_POST['id'], 'RateUsersData_v1',$RatingData );
-	#
-
-	if( !isset( $_POST[ 'LastValueRate' ] ) ){
-		$RateUserCount_v1 = $RateUserCount_v1 + 1;
-		update_term_meta($_POST['id'], 'RateUserCount_v1', $RateUserCount_v1);
-	}
-	$RatingValue_v1 = ( ( $RatingValue_v1 > $_POST[ 'LastValueRate' ] ) ) ? $RatingValue_v1 - $_POST[ 'LastValueRate' ] : 0;
-	#
-	$RatingValue_v1 = $RatingValue_v1 + $_POST[ 'RateValue' ];
-	update_term_meta($_POST['id'], 'RatingValue_v1', $RatingValue_v1);
-
-
-	# OUTPUT.
-	for ($q=5; $q >= 1; $q--) { 
-		if( isset( $RatingData[ $q ] ) ){
-			$AverageCalc = $RatingData[ $q ] * 100 / $RateUserCount_v1;
-			echo '<div class="-Rate-Average-element">';
-				echo '<em>'.$q.'</em>';
-				echo '<div class="-Rate-Average-Label"><div class="-Average--progress" data-progressload="'.$AverageCalc.'"></div></div>';
-				echo '<span>'.$RatingData[ $q ].'</span>';
-			echo '</div>';
-		}
-	}
-
-	$HTML = ob_get_clean();
-	$json['output'] = $HTML;	
-
-	#
-	$json['RateUserCount_v1'] = $RateUserCount_v1;
-	$json['RatingValue_v1'] = $RatingValue_v1;
-
-
-	$UsersTotalRate = $RateUserCount_v1 * 5;
-	$TotalValue = $RatingValue_v1 * 5 / $UsersTotalRate;
-
-	update_term_meta($_POST['id'],'TotalRate_v1',$TotalValue);
-
-	$json['TotalValue'] = $TotalValue;
-
-}else{
-	$post = get_post($_POST['id']);
-
-	if( $post->post_status == 'publish' ) {
-
-		$RatingValue_v1 = (INT) get_post_meta( $_POST['id'],'RatingValue_v1',true );
-		$RateUserCount_v1 = (INT) get_post_meta($_POST['id'], 'RateUserCount_v1', true);
-
-		$RatingData = ( is_array( get_post_meta( $_POST['id'], 'RateUsersData_v1', true) ) ) ? get_post_meta($_POST['id'], 'RateUsersData_v1', true) : array();
-
-		for ($i=1; $i < 6; $i++) { 
-			if( !isset( $RatingData[$i] ) ) $RatingData[$i] = 0;
-		}
-
-		if( isset( $_POST[ 'LastValueRate' ] ) ){
-			if( $RatingData[ $_POST[ 'LastValueRate' ] ] > 0 ) $RatingData[ $_POST[ 'LastValueRate' ] ] = $RatingData[ $_POST[ 'LastValueRate' ] ] - 1;
-		}
-
-		$RatingData[ $_POST[ 'RateValue' ] ] = $RatingData[ $_POST[ 'RateValue' ] ] + 1;
-
-		update_post_meta(  $_POST['id'], 'RateUsersData_v1',$RatingData );
-		#
-
-		if( !isset( $_POST[ 'LastValueRate' ] ) ){
-			$RateUserCount_v1 = $RateUserCount_v1 + 1;
-			update_post_meta($_POST['id'], 'RateUserCount_v1', $RateUserCount_v1);
-		}
-		$RatingValue_v1 = ( ( $RatingValue_v1 > $_POST[ 'LastValueRate' ] ) ) ? $RatingValue_v1 - $_POST[ 'LastValueRate' ] : 0;
-		#
-		$RatingValue_v1 = $RatingValue_v1 + $_POST[ 'RateValue' ];
-		update_post_meta($_POST['id'], 'RatingValue_v1', $RatingValue_v1 );
-
-		# OUTPUT.
-		for ($q=5; $q >= 1; $q--) { 
-			if( isset( $RatingData[ $q ] ) ){
-				$AverageCalc = $RatingData[ $q ] * 100 / $RateUserCount_v1;
-				$AverageCalc = round($AverageCalc,1);
-				echo '<div class="-Rate-Average-element">';
-					echo '<em>'.$q.'</em>';
-					echo '<div class="-Rate-Average-Label"><div class="-Average--progress" data-progressload="'.$AverageCalc.'"></div></div>';
-					echo '<span>'.$AverageCalc.'%</span>';
-				echo '</div>';
-			}
-		}
-
-		$HTML = ob_get_clean();
-		$json['output'] = $HTML;
-		#
-		$json['RateUserCount_v1'] = $RateUserCount_v1;
-		$json['RatingValue_v1'] = $RatingValue_v1;
-
-
-		$UsersTotalRate = $RateUserCount_v1 * 5;
-		$TotalValue = $RatingValue_v1 * 5 / $UsersTotalRate;
-		$TotalValue = round($TotalValue,1);
-		update_post_meta($_POST['id'],'TotalRate_v1',$TotalValue);
-
-		$json['TotalValue'] = $TotalValue;
-	}
+if ( $value < 1 || $value > 5 || ! $id ) {
+	yc_ajax_reject( 'قيمة التقييم غير صحيحة.', 400 );
 }
-echo json_encode($json);
+if ( $object === 'term' ) {
+	$term = get_term( $id );
+	if ( ! $term || is_wp_error( $term ) || ! is_taxonomy_viewable( $term->taxonomy ) ) {
+		yc_ajax_reject( 'العنصر غير موجود.', 404 );
+	}
+} elseif ( ! is_post_publicly_viewable( $id ) ) {
+	yc_ajax_reject( 'العنصر غير موجود.', 404 );
+}
+
+$total = (int) get_metadata( $object, $id, 'RatingValue_v1', true );
+$count = (int) get_metadata( $object, $id, 'RateUserCount_v1', true );
+$saved = get_metadata( $object, $id, 'RateUsersData_v1', true );
+$data  = array();
+for ( $i = 1; $i <= 5; $i++ ) {
+	$data[ $i ] = isset( $saved[ $i ] ) ? max( 0, (int) $saved[ $i ] ) : 0;
+}
+
+$lock     = 'yc_rate_' . substr( wp_hash( $object . $id . '|' . yc_client_ip() ), 0, 24 );
+$previous = (int) get_transient( $lock );
+if ( $previous >= 1 && $previous <= 5 && $count > 0 ) {
+	$data[ $previous ] = max( 0, $data[ $previous ] - 1 );
+	$total             = max( 0, $total - $previous );
+} else {
+	$count++;
+}
+$data[ $value ]++;
+$total += $value;
+set_transient( $lock, $value, MONTH_IN_SECONDS );
+
+$average = round( min( 5, $total / max( 1, $count ) ), 1 );
+update_metadata( $object, $id, 'RateUsersData_v1', $data );
+update_metadata( $object, $id, 'RateUserCount_v1', $count );
+update_metadata( $object, $id, 'RatingValue_v1', $total );
+update_metadata( $object, $id, 'TotalRate_v1', $average );
+
+$html = '';
+for ( $q = 5; $q >= 1; $q-- ) {
+	$percent = round( $data[ $q ] * 100 / max( 1, $count ), 1 );
+	$html   .= '<div class="-Rate-Average-element"><em>' . $q . '</em><div class="-Rate-Average-Label"><div class="-Average--progress" data-progressload="' . $percent . '"></div></div><span>' . ( $object === 'term' ? $data[ $q ] : $percent . '%' ) . '</span></div>';
+}
+header( 'Content-Type: application/json; charset=utf-8' );
+echo wp_json_encode( array( 'output' => $html, 'RateUserCount_v1' => $count, 'RatingValue_v1' => $total, 'TotalValue' => $average ) );

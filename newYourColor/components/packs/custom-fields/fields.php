@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 $ModelsPath = (new ThemeStatic)->packsPath.'@models';
 $models = array(
 	""	=> 'بدون'

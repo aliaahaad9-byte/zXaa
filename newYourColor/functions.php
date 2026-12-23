@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 ob_start();
 #[\AllowDynamicProperties]
 class ThemeTree {
@@ -110,16 +112,6 @@ add_action('init', 'end_points');
 function end_points() {
    add_rewrite_endpoint('services', EP_ROOT);
 }
-function get_alt_text_from_image_url($image_url) {
-    // الحصول على المعلومات المتعلقة بالصورة
-    $image_info = getimagesize($image_url);
-
-    // الحصول على النص البديل "alt"
-    $image_alt = isset($image_info['APP13']) ? $image_info['APP13'] : '';
-
-    return $image_alt;
-}
-
 add_action( 'init', 'wpdocs_add_custom_shortcode' );
 
 function wpdocs_add_custom_shortcode() {
@@ -346,16 +338,6 @@ function update_protocol_links($html) {
   $html = preg_replace_callback('/(src|href)=[\"\']\/\/(.*?)[\"\']/', function($match) {
     return $match[1] . '="https://' . $match[2] . '"';
   }, $html);
-  $html = preg_replace_callback('/Permissions-Policy: (.*)\r\n/', function($match) {
-    $policies = explode(',', $match[1]);
-    $supported_policies = array('geolocation', 'midi', 'notifications', 'push', 'sync-xhr', 'microphone', 'camera', 'magnetometer', 'gyroscope', 'speaker', 'vibrate', 'fullscreen', 'payment', 'usb', 'accelerometer', 'vr', 'xr-spatial-tracking');
-    $filtered_policies = array_filter($policies, function($policy) use ($supported_policies) {
-      return in_array(trim($policy), $supported_policies);
-    });
-    $filtered_policies = implode(',', $filtered_policies);
-    return 'Permissions-Policy: ' . $filtered_policies . "\r\n";
-  }, $html);
-  $html = str_replace(array('ch-ua-form-factor', 'ch-ua-mobile'), '', $html);
   return $html;
 }
 function orderHeader($test) {
@@ -363,12 +345,11 @@ function orderHeader($test) {
 }
 function orderFooter($test) {
     $html = ob_get_clean();
-    $dom = new DOMDocument();
-    libxml_use_internal_errors(true);
-    $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
-    $xpath = new DOMXpath($dom);
     $html = update_protocol_links($html);
-    $html = str_replace('target="_blank"', 'target="_blank" rel="nofollow noopener noreferrer"', $html);
+    /* حماية النافذة الأصلية من الروابط الخارجية، مع احترام rel الموجود بدل تكراره */
+    $html = (string) preg_replace_callback( '/<a\b[^>]*target="_blank"[^>]*>/i', function ( $m ) {
+        return preg_match( '/\srel=/i', $m[0] ) ? $m[0] : str_replace( 'target="_blank"', 'target="_blank" rel="nofollow noopener noreferrer"', $m[0] );
+    }, $html );
 
     echo $html;
 }
@@ -407,13 +388,6 @@ add_filter( 'rank_math/frontend/disable_adjacent_rel_links', '__return_true' );
 
 
 
-function custom_comment_status($commentdata) {
-    if (!is_user_logged_in() && isset($_POST['approve_comment']) && $_POST['approve_comment'] != '1') {
-        $commentdata['comment_approved'] = 0;
-    }
-    return $commentdata;
-}
-add_filter('preprocess_comment', 'custom_comment_status');
 
 function disable_unnecessary_scripts() {
     wp_dequeue_script( 'jquery' ); // إزالة ملف jQuery

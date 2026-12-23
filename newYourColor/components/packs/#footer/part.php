@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $logo_footer = get_option('logo_footer');
 
 $Whatsapp = get_option('Whatsapp');
@@ -406,7 +408,6 @@ $TempDIR = $this->TempURL;
 
         echo "var WPAdminAjax = '".admin_url('admin-ajax.php')."';";
 
-        echo "var LoginURL = '".home_url('/sign-in/')."';";
 
         echo "var AdminAjax = '".home_url('/ajaxcenter/')."';";
 
@@ -414,7 +415,6 @@ $TempDIR = $this->TempURL;
 
         echo "var TmpDIR = '".get_template_directory_uri()."';";
 
-        echo "var href__login = '".home_url('/sign-in/')."';";
 
         echo "var ISMobile = ".((wp_is_mobile()) ? 'true' : 'false').";";
 
@@ -424,16 +424,9 @@ $TempDIR = $this->TempURL;
 
             global $current_user;
 
-            echo "var Currentuser_ID = '".$current_user->ID."';";
-
-            echo "var Currentuser_first_name = '".$current_user->first_name."';";
-
-            echo "var Currentuser_last_name = '".$current_user->last_name."';";
-
-            echo "var Currentuser_email = '".$current_user->user_email."';";
-
-            echo "var Currentuser_display_name = '".$current_user->display_name."';";
-
+            echo "var Currentuser_ID = ".(int) $current_user->ID.";";
+            echo "var Currentuser_email = false;";
+            echo "var Currentuser_display_name = ".wp_json_encode( $current_user->display_name, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ).";";
             echo "var Currentuser_Logged = true;";
 
         }else {
@@ -462,7 +455,8 @@ $TempDIR = $this->TempURL;
 
     if( IsSpeed() == false && ( is_single() || is_page() || is_home() ) ) {
 
-        echo "<script id='rendered-js' type='module'>function loadCSSOnce(href){if(!document.querySelector('link[href=\"'+href+'\"]')){const link=document.createElement('link');link.rel='stylesheet';link.href=href;document.head.appendChild(link);}}function loadJSOnce(src){if(!document.querySelector('script[src=\"'+src+'\"]')){const script=document.createElement('script');script.src=src;script.type='module';document.head.appendChild(script);}}function initPhotoSwipeLightbox(gallerySelector){import('https://unpkg.com/photoswipe/dist/photoswipe-lightbox.esm.js').then(({default:PhotoSwipeLightbox})=>{const lightbox=new PhotoSwipeLightbox({gallery:gallerySelector,children:'a',initialZoomLevel:'fit',secondaryZoomLevel:1,maxZoomLevel:5,pswpModule:()=>import('https://unpkg.com/photoswipe')});lightbox.init();});}function lazyLoadPhotoSwipe(selector,cssHref,jsSrc){const observer=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);loadCSSOnce(cssHref);loadJSOnce(jsSrc);initPhotoSwipeLightbox(selector);}});},{threshold:0.1});document.querySelectorAll(selector).forEach(element=>{observer.observe(element);});}if(document.querySelectorAll('[pswp]').length){lazyLoadPhotoSwipe('[pswp]','https://unpkg.com/photoswipe/dist/photoswipe.css','https://unpkg.com/photoswipe/dist/photoswipe-lightbox.esm.js');}</script>";
+        $yc_pswp = esc_url( get_template_directory_uri() . '/components/vendor/photoswipe/' );
+        echo "<script id='rendered-js' type='module'>function loadCSSOnce(href){if(!document.querySelector('link[href=\"'+href+'\"]')){const link=document.createElement('link');link.rel='stylesheet';link.href=href;document.head.appendChild(link);}}function loadJSOnce(src){if(!document.querySelector('script[src=\"'+src+'\"]')){const script=document.createElement('script');script.src=src;script.type='module';document.head.appendChild(script);}}function initPhotoSwipeLightbox(gallerySelector){import('".$yc_pswp."photoswipe-lightbox.esm.min.js').then(({default:PhotoSwipeLightbox})=>{const lightbox=new PhotoSwipeLightbox({gallery:gallerySelector,children:'a',initialZoomLevel:'fit',secondaryZoomLevel:1,maxZoomLevel:5,pswpModule:()=>import('".$yc_pswp."photoswipe.esm.min.js')});lightbox.init();});}function lazyLoadPhotoSwipe(selector,cssHref,jsSrc){const observer=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);loadCSSOnce(cssHref);loadJSOnce(jsSrc);initPhotoSwipeLightbox(selector);}});},{threshold:0.1});document.querySelectorAll(selector).forEach(element=>{observer.observe(element);});}if(document.querySelectorAll('[pswp]').length){lazyLoadPhotoSwipe('[pswp]','".$yc_pswp."photoswipe.css','".$yc_pswp."photoswipe-lightbox.esm.min.js');}</script>";
 
     }
 

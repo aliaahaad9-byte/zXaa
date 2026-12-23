@@ -1,27 +1,20 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 class ThemeStatic extends ThemeTree {
 	public function Locate() {
-		/*if( isset($_GET['openlink_']) ) {
-	       $ips = (is_array(get_option("openlink___ips"))) ? get_option("openlink___ips") : array();
-	       $ips[$_SERVER['HTTP_CF_CONNECTING_IP']] = true;
-	       update_option("openlink___ips", $ips);
-		}
-		$ips = (is_array(get_option("openlink___ips"))) ? get_option("openlink___ips") : array();
-		if( !isset($ips[$_SERVER['HTTP_CF_CONNECTING_IP']]) ) {
-	       die();
-		}*/
 		if( is_feed() ) return ;
 		if( !is_admin() ) {
 			$currentURL = $this->GetCurrentURL();
 
 			if( isset($_GET['page']) ) {
 				$currentURL = str_replace(array('/?page=', '?page='), '/page/', $currentURL);
-				wp_redirect($currentURL);
+				wp_safe_redirect($currentURL);
 				die();
 			}
 			if( isset($_GET['s']) ) {
-				echo $currentURL = str_replace(array('/?s=', '?s='), '/search/', $currentURL);
-				wp_redirect($currentURL);
+				$currentURL = str_replace(array('/?s=', '?s='), '/search/', $currentURL);
+				wp_safe_redirect($currentURL);
 				die();
 			}
 
@@ -145,66 +138,6 @@ class ThemeStatic extends ThemeTree {
 	}
 
 	// A little bit Hooks
-	public function CompareUSort($a, $b) {   
-		if ($a == $b) {
-			return 0;
-		}   
-		return ($a > $b) ? -1 : 1; 
-	}
-	public function TryToLogin($userlogin, $password, $remember=true) {
-		$user_login     = esc_attr($userlogin);
-		$user_password     = $password;
-
-		$creds = array();
-		$creds['user_login'] = $user_login;
-		$creds['user_password'] = $user_password;
-		$creds['remember'] = $remember;
-
-		$user = wp_signon( $creds, false );
-		if( !is_wp_error($user) ) {
-			$userID = $user->ID;
-			wp_set_current_user( $userID, $user_login );
-			wp_set_auth_cookie( $userID, true, false );
-		}
-
-		return $user;
-	}
-	public function GetFileSize( $url ) {
-	  // Assume failure.
-	  $result = -1;
-
-	  $curl = curl_init( $url );
-
-	  // Issue a HEAD request and follow any redirects.
-	  curl_setopt( $curl, CURLOPT_NOBODY, true );
-	  curl_setopt( $curl, CURLOPT_HEADER, true );
-	  curl_setopt( $curl, CURLOPT_RETURNTRANSFER, true );
-	  curl_setopt( $curl, CURLOPT_FOLLOWLOCATION, true );
-	  curl_setopt( $curl, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' );
-
-	  $data = curl_exec( $curl );
-	  curl_close( $curl );
-
-	  if( $data ) {
-	    $content_length = "unknown";
-	    $status = "unknown";
-
-	    if( preg_match( "/^HTTP\/1\.[01] (\d\d\d)/", $data, $matches ) ) {
-	      $status = (int)$matches[1];
-	    }
-
-	    if( preg_match( "/Content-Length: (\d+)/", $data, $matches ) ) {
-	      $content_length = (int)$matches[1];
-	    }
-
-	    // http://en.wikipedia.org/wiki/List_of_HTTP_status_codes
-	    if( $status == 200 || ($status > 300 && $status <= 308) ) {
-	      $result = $content_length;
-	    }
-	  }
-
-	  return $result;
-	}
 	public function get_terms($args) {
 		$terms = get_terms($args);
 		return $terms;
@@ -213,128 +146,16 @@ class ThemeStatic extends ThemeTree {
 		$posts = get_posts($args);
 		return $posts;
 	}
-	public function file_get_contents($url, $find=false, $times=0) {
-		$ch = curl_init($url);
-		curl_setopt($ch, CURLOPT_ENCODING,"");
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_HEADER, true);
-		curl_setopt($ch, CURLINFO_HEADER_OUT, true);
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-		curl_setopt($ch, CURLOPT_FILETIME, true);
-		curl_setopt($ch, CURLOPT_USERAGENT,"Mozilla/5.0 (Windows NT 5.1; rv:32.0) Gecko/20100101 Firefox/32.0");
-		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 100);
-		curl_setopt($ch, CURLOPT_VERBOSE, true);
-		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
-		curl_setopt($ch, CURLOPT_TIMEOUT,100);
-		curl_setopt($ch, CURLOPT_FAILONERROR,true);
-		$data = curl_exec($ch);
-		if (curl_errno($ch)){
-		return $this->file_get_contents($url);
-		}
-		else {
-		$skip = intval(curl_getinfo($ch, CURLINFO_HEADER_SIZE)); 
-		$responseHeader = substr($data,0,$skip);
-		$data= substr($data,$skip);
-		$info = curl_getinfo($ch);
-		if ($info['http_code'] != '200')
-		$info = var_export($info,true);
-		}
-		if( $find == false ) return $data;
-		if( strpos($data, $find) !== false ) return $data;
-		if( $times == 6 ) return false;
-		$times++;
-		return $this->file_get_contents($url, $find, $times);
-	}
+	/** الرابط الحالي مبنيًا على دومين الموقع المحفوظ، لا على ترويسة Host التي يستطيع الزائر تزويرها. */
 	public function GetCurrentURL() {
-		$pageURL = 'http';
-		if (isset($_SERVER["HTTPS"]) and $_SERVER["HTTPS"] == "on") {
-			$pageURL .= "s";
-		}
-		$pageURL .= "://";
-		$pageURL .= $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-		return $pageURL;
-	}
-	public function prepareFilename($str) {
-		$str = strip_tags($str); 
-	    $str = preg_replace('/[\r\n\t ]+/', ' ', $str);
-	    $str = preg_replace('/[\"\*\/\:\<\>\?\'\|]+/', ' ', $str);
-	    $str = strtolower($str);
-	    $str = html_entity_decode( $str, ENT_QUOTES, "utf-8" );
-	    $str = htmlentities($str, ENT_QUOTES, "utf-8");
-	    $str = preg_replace("/(&)([a-z])([a-z]+;)/i", '$2', $str);
-	    $str = str_replace(' ', '-', $str);
-	    $str = rawurlencode($str);
-	    $str = str_replace('%', '-', $str);
-	    return $str;
-	}
-	public function get_home_path() {
-	    $home    = set_url_scheme( get_option( 'home' ), 'http' );
-	    $siteurl = set_url_scheme( get_option( 'siteurl' ), 'http' );
-	    if ( ! empty( $home ) && 0 !== strcasecmp( $home, $siteurl ) ) {
-	        $wp_path_rel_to_home = str_ireplace( $home, '', $siteurl ); /* $siteurl - $home */
-	        $pos                 = strripos( str_replace( '\\', '/', $_SERVER['SCRIPT_FILENAME'] ), trailingslashit( $wp_path_rel_to_home ) );
-	        $home_path           = substr( $_SERVER['SCRIPT_FILENAME'], 0, $pos );
-	        $home_path           = trailingslashit( $home_path );
-	    } else {
-	        $home_path = ABSPATH;
-	    }
-	 
-	    return str_replace( '\\', '/', $home_path );
+		$home = wp_parse_url( home_url() );
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
+		$uri  = '/' . ltrim( preg_replace( '#^https?://[^/]+#i', '', $uri ), '/' );
+		return esc_url_raw( $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . $uri );
 	}
 	public function Paged() {
 		if ( get_query_var('paged') ) { $paged = get_query_var('paged'); } else if ( get_query_var('page') ) {$paged = get_query_var('page'); } else {$paged = 1; }
 		return $paged;
-	}
-	public function cleanURL($url) {
-		$url = preg_replace('/([^:])(\/{2,})/', '$1/', $url);
-		return $url;
-	}
-	public function UploadPhoto($image_url, $filename = false) {
-		$attach_id = 0;
-		if( !empty($image_url) ) {
-		    $post_id = '';
-		    $upload_dir = wp_upload_dir();
-		    $image_data = $this->file_get_contents($image_url);
-		    if( $filename == false ) {
-		    	$filename = str_replace('.jpg', rand().'.jpg', basename($image_url));
-		    }
-		    if(wp_mkdir_p($upload_dir['path']))
-		        $file = $upload_dir['path'] . '/' . $filename;
-		    else
-		        $file = $upload_dir['basedir'] . '/' . $filename;
-		    file_put_contents($file, $image_data);
-		    $wp_filetype = wp_check_filetype($filename, null );
-		    $attachment = array(
-		        'post_mime_type' => $wp_filetype['type'],
-		        'post_title' => sanitize_file_name($filename),
-		        'post_content' => '',
-		        'post_status' => 'inherit'
-		    );
-		    $attach_id = wp_insert_attachment( $attachment, $file, $post_id );
-		    require_once(ABSPATH . 'wp-admin/includes/image.php');
-		    $attach_data = wp_generate_attachment_metadata( $attach_id, $file );
-		    wp_update_attachment_metadata( $attach_id, $attach_data );
-		}
-		return $attach_id;
-	}
-	public function Slugify($text) {
-		// replace non letter or digits by -
-		$text = preg_replace('~[^\pL\d]+~u', '-', $text);
-
-		// trim
-		$text = trim($text, '-');
-
-		// remove duplicate -
-		$text = preg_replace('~-+~', '-', $text);
-
-		// lowercase
-		$text = strtolower($text);
-
-		if (empty($text)) {
-		return 'n-a';
-		}
-
-		return $text;
 	}
 	public function Pagination($wp_query, $wp_rewrite){
 		echo '<div class="pagination">';

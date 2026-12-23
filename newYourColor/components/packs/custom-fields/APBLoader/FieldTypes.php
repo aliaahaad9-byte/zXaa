@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 class APBFieldsTypes extends APBFields {
 	private $field;
 	private $id;
@@ -419,38 +421,6 @@ class APBFieldsTypes extends APBFields {
 							echo '</all-icons>';	
 						}else {
 							echo '<all-icons>';	
-								echo '<lord-icon src="https://cdn.lordicon.com/lupuorrc.json" data-id="lupuorrc" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/hrqwmuhr.json" data-id="hrqwmuhr" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/wxnxiano.json" data-id="wxnxiano" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/yalwfksd.json" data-id="yalwfksd" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/jvucoldz.json" data-id="jvucoldz" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/iltqorsz.json" data-id="iltqorsz" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/slkvcfos.json" data-id="slkvcfos" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/gqdnbnwt.json" data-id="gqdnbnwt" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/dxjqoygy.json" data-id="dxjqoygy" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/nkmsrxys.json" data-id="nkmsrxys" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/qhgmphtg.json" data-id="qhgmphtg" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/nocovwne.json" data-id="nocovwne" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/vixtkkbk.json" data-id="vixtkkbk" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/gmzxduhd.json" data-id="gmzxduhd" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/tyounuzx.json" data-id="tyounuzx" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/krmfspeu.json" data-id="krmfspeu" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/dzydjxom.json" data-id="dzydjxom" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/iiueiwdd.json" data-id="iiueiwdd" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/wnkegycl.json" data-id="wnkegycl" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/rvuqcvqy.json" data-id="rvuqcvqy" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/qvzrpodt.json" data-id="qvzrpodt" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/xgeyogar.json" data-id="xgeyogar" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/koyivthb.json" data-id="koyivthb" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/pithnlch.json" data-id="pithnlch" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/dzllstvg.json" data-id="dzllstvg" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/eszyyflr.json" data-id="eszyyflr" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/bwnhdkha.json" data-id="bwnhdkha" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/raayvuis.json" data-id="raayvuis" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/nobciafz.json" data-id="nobciafz" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/xnfkhcfn.json" data-id="xnfkhcfn" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/smeqxwcv.json" data-id="smeqxwcv" trigger="loop"></lord-icon>';
-								echo '<lord-icon src="https://cdn.lordicon.com/bgwzirmj.json" data-id="bgwzirmj" trigger="loop"></lord-icon>';
 							echo '</all-icons>';	
 						}
 

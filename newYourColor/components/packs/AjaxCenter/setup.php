@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 class AjaxCenter {
 	function __construct() {
 		$this->ThemeStatic = new ThemeStatic;
@@ -15,6 +17,12 @@ class AjaxCenter {
 				$Params = '';
 			}
 			$Action = sanitize_file_name(basename($Action));
+			/* الملفات المسموح بها فقط */
+			$Allowed = array( 'AddComment', 'Loadmore', 'RateAjax', 'RelatedPosts', 'callupdate', 'sendinfo', 'singletabs' );
+			if( !in_array($Action, $Allowed, true) ) {
+				yc_ajax_reject('الإجراء غير موجود.', 404);
+			}
+			nocache_headers();
 			$AjaxCenterPath = get_template_directory().'/components/packs/AjaxCenter/';
 			$AjaxCenterURL = get_template_directory_uri().'/components/packs/AjaxCenter/';
 			if( $Action != '' && file_exists($AjaxCenterPath.$Action.'.php') ) {

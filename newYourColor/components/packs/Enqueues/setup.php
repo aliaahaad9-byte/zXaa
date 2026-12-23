@@ -1,17 +1,11 @@
-<?php 
-add_action( 'wp_enqueue_scripts', function(){
+<?php
+defined( 'ABSPATH' ) || exit;
 
-	#
-	
-		//wp_enqueue_style( 'main--css', (new ThemeStatic)->StylesURL.'main.css?'.rand() );
-		//wp_enqueue_style( 'responsive--css', (new ThemeStatic)->StylesURL.'responsive.css?'.rand() );
-	
-	
+/* سكربتات الواجهة: رقم الإصدار ثابت حتى يعمل كاش المتصفح، ويتغير وحده عند تعديل الملف. */
+add_action( 'wp_footer', function () {
+	$dir = get_template_directory() . '/components/packs/#footer/js/';
+	$url = get_template_directory_uri() . '/components/packs/' . rawurlencode( '#footer' ) . '/js/';
+	wp_enqueue_script( 'news-script', $url . 'jquery-3.7.1.min.js', array(), null, true );
+	wp_enqueue_script( 'news-owlcarousel', $url . 'owl.carousel.min.js', array( 'news-script' ), null, true );
+	wp_enqueue_script( 'news-init', $url . 'setup.js?' . filemtime( $dir . 'setup.js' ), array( 'news-owlcarousel' ), null, true );
 } );
-add_action( 'wp_footer', function(){
-	wp_enqueue_script ( 'news-script', get_template_directory_uri() . '/components/packs/'.urlencode('#footer').'/js/jquery-3.4.1.min.js' );
-	wp_enqueue_script ( 'news-owlcarousel', get_template_directory_uri() . '/components/packs/'.urlencode('#footer').'/js/owl.carousel.min.js' );
-
-	wp_enqueue_script ( 'news-init', get_template_directory_uri() . '/components/packs/'.urlencode('#footer').'/js/setup.js?'.rand() );
-});
-

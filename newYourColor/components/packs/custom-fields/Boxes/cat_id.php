@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 if (isset($_GET['post'])) {
 	$post_id = $_GET['post'];
 	$categories = get_post_meta($post_id,'categories',1);

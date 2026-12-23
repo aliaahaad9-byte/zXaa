@@ -1,7 +1,9 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $url = get_the_permalink($post->ID);
 $img = get_the_post_thumbnail_url($post->ID, 'medium-large');
-$category = get_the_terms($post->ID, 'category', '');
+$category = get_the_terms($post->ID, 'category'); if( !is_array($category) ) $category = array();
 $time = 'منذ '.human_time_diff( date_i18n('U', strtotime($post->post_date)), current_time('timestamp') );
 $PostAuthor = get_user_by('id',$post->post_author);
 $AvatarAuthor = get_avatar_url($PostAuthor);
@@ -16,6 +18,9 @@ $service = get_post_meta($post->ID, 'service', true);
 $Client = get_post_meta($post->ID, 'Client', true);
 $imageservice = get_post_meta($post->ID, 'imageservice', true);
 $termIDs = array();
+$color = false;
+$works_steps = get_post_meta($post->ID, 'works_steps', true);
+$works_steps = is_array($works_steps) ? $works_steps : array();
 
 $termTerm = array();
 $CategoryTitle = '';
@@ -60,21 +65,23 @@ echo '<div class="works-single">';
 	      	echo '<div class="ArticleDetails details">';
 	            the_content();
 	        echo '</div>';
+	        if( $works_steps ) {
 	        echo '<div class="box-user">';
 	        	echo '<div class="user-data-title-">';
 		        	echo '<h3>نظرة عامة</h3>';
 		      	echo '</div>';
 	             echo '<ul class="box-widght-data">';
-                    foreach( $works_steps as $post ) {
+                    foreach( $works_steps as $step ) {
                       echo '<li class="Client">';
-                          echo '<p>'.$post['title_right'].':</p>';
-                          echo '<span>'.$post['title_left'].'</span>';
+                          echo '<p>'.esc_html($step['title_right']).':</p>';
+                          echo '<span>'.esc_html($step['title_left']).'</span>';
                       echo '</li>';
                       
                       
                 }
                 echo '</ul>';
 	        echo '</div>';
+	        }
 	    echo '</div>';
 	    echo '<div class="-single-parent-post--sidebar">';
             $similars = get_posts(

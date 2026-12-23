@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 class YTSFieldsTypes extends YTSFields {
 	private $field;
 	private $id;

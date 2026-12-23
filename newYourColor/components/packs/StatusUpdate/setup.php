@@ -1,15 +1,21 @@
-<?php // ## SETUPCRON ## //
+<?php
+defined( 'ABSPATH' ) || exit;
+// ## SETUPCRON ## //
 add_filter( 'cron_schedules', 'ps_upd' );
 function ps_upd( $schedules ) {
-	$schedules['supdateposydate'] = array(
-		'interval' => 3,
+	$schedules['yc_ten_minutes'] = array(
+		'interval' => 600,
 		'display'  => __( 'Updata post date' ),
 	); 
 	return $schedules;
 }
 // Schedule an action if it's not already scheduled
+/* كانت المهمة تعمل كل 3 ثوانٍ وترهق الخادم: ننقل الجدولة القديمة إلى كل 10 دقائق */
+if ( wp_get_schedule( 'Cronps_upd' ) === 'supdateposydate' ) {
+	wp_clear_scheduled_hook( 'Cronps_upd' );
+}
 if ( ! wp_next_scheduled( 'Cronps_upd' ) ) {
-	wp_schedule_event( time(), 'supdateposydate', 'Cronps_upd' );
+	wp_schedule_event( time(), 'yc_ten_minutes', 'Cronps_upd' );
 }
 add_action( 'Cronps_upd', 'supdateposydate', 10, 0 );
 function supdateposydate() {

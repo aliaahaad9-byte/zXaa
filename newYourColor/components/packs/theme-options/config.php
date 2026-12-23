@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $Config['name'] = 'إعدادات القالب';
 $Config['nameEN'] = 'Theme settings';
 $Config['roles'] = 'administrator';

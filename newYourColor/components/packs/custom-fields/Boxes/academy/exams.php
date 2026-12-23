@@ -1,4 +1,6 @@
-<?php global $ThemeStatic;
+<?php
+defined( 'ABSPATH' ) || exit;
+global $ThemeStatic;
 $QuestionExams = new QuestionExams;
 if(isset(($_GET['post']))){
 	$postID = $_GET['post'];

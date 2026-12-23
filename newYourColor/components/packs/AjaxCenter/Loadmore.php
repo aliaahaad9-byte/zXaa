@@ -1,31 +1,24 @@
-<?php 
-header("Content-Type: application/json");
-ob_start();
-$arguments = json_decode(base64_decode($Params), true);
-if( !isset($arguments["paged"]) ) $arguments["paged"] = 1;
-$arguments["paged"] = $arguments["paged"] + 1;
-$query = new WP_Query($arguments);
+<?php
+defined( 'ABSPATH' ) || exit;
 
-$i = 0;
-while( $query->have_posts() ) {
-    $query->the_post();
-    global $post;
-    $i++;
-    
-    (new ThemeStatic)->Part("blog-three", array("post"=>$post,"hidecat"=>true,"strlen"=>50,"i"=>$i,"model"=>6));
-    
+/* تحميل المزيد: لا يُقبل إلا استعلام وقّعه القالب نفسه. */
+$arguments = yc_verify_query( $Params );
+if ( ! $arguments ) {
+	yc_ajax_reject( 'طلب غير صالح.', 400 );
 }
+$arguments = yc_clean_query_args( $arguments );
+$arguments['paged']++;
 
-$json['end'] = false;
-if($i == 0 || $i < $arguments['posts_per_page'] ) $json['end'] = true;
-
-
-
-
+header( 'Content-Type: application/json; charset=utf-8' );
+ob_start();
+$yc_posts = get_posts( array_merge( $arguments, array( 'suppress_filters' => false ) ) );
+foreach ( $yc_posts as $i => $yc_post ) {
+	( new ThemeStatic )->Part( 'Griditem', array( 'post' => $yc_post, 'i' => $i + 1, 'model' => 1 ) );
+}
 $html = ob_get_clean();
 
-
-$json['output'] = $html;
-$json['arguments'] = base64_encode(json_encode($arguments));
-
-echo json_encode($json, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
+echo wp_json_encode( array(
+	'end'       => count( $yc_posts ) < $arguments['posts_per_page'],
+	'output'    => $html,
+	'arguments' => yc_sign_query( $arguments ),
+) );

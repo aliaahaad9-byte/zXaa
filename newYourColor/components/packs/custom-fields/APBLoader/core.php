@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 class APBFields extends APB {
 	private $args;
 	private $boxes;

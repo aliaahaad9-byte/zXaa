@@ -1,21 +1,24 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 /**
  * تسجيل نقرة اتصال / واتساب قادمة من واجهة الموقع.
  * يستقبل: page (عنوان الصفحة) , call_type (call|whatsapp) , page_url (رابط الصفحة)
  */
+yc_ajax_guard( 'call', 20, 10 * MINUTE_IN_SECONDS );
 header("Content-Type: application/json; charset=utf-8");
 
 $json = array();
 
-$page_name = isset($_POST['page']) ? sanitize_text_field( wp_unslash( $_POST['page'] ) ) : '';
-$call_type = isset($_POST['call_type']) ? sanitize_key( wp_unslash( $_POST['call_type'] ) ) : '';
-$page_url  = isset($_POST['page_url']) ? esc_url_raw( wp_unslash( $_POST['page_url'] ) ) : '';
+$page_name = isset($_POST['page']) ? yc_post_text( 'page', 200 ) : '';
+$call_type = isset($_POST['call_type']) ? sanitize_key( yc_post_text( 'call_type', 20 ) ) : '';
+$page_url  = isset($_POST['page_url']) ? esc_url_raw( yc_post_text( 'page_url', 1000 ) ) : '';
 
 if ( ! in_array( $call_type, array( 'call', 'whatsapp' ), true ) ) {
     $call_type = '';
 }
 // نقبل فقط الروابط التابعة لنفس الموقع
-if ( $page_url !== '' && strpos( $page_url, untrailingslashit( home_url() ) ) !== 0 ) {
+if ( $page_url !== '' && strtolower( (string) wp_parse_url( $page_url, PHP_URL_HOST ) ) !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
     $page_url = '';
 }
 

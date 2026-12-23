@@ -1,4 +1,6 @@
-<?php 
+<?php
+defined( 'ABSPATH' ) || exit;
+
 $obj = get_queried_object();
 # Parents
 $UniqId = uniqid();
