@@ -2,14 +2,14 @@
 header.yx-hd{position:sticky;top:0;z-index:999;padding:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:none}
 .yx-navw{display:flex;height:100%;margin-inline-end:auto}
 .yx-hd .yx-w{height:var(--hh);display:flex;align-items:center;gap:26px}
-.yx-hd__logo{display:inline-flex;align-items:center;min-height:44px}.yx-hd__logo img{width:190px;height:auto}
+.yx-hd__logo{flex-shrink:0;display:inline-flex;align-items:center;min-height:44px}.yx-hd__logo img{width:190px;height:auto}
 .yx-nav{display:flex;align-items:stretch;height:100%;gap:2px}
 .yx-nav>li{display:flex}
 .yx-nav>li>a,.yx-nav>li>button{display:flex;align-items:center;gap:6px;padding:0 13px;font-weight:600;font-size:16px;color:var(--navy);position:relative;white-space:nowrap}
 .yx-nav>li>a:after,.yx-nav>li>button:after{content:"";position:absolute;inset:auto 13px -1px;height:3px;background:var(--coral);transform:scaleX(0);transition:transform .18s}
 .yx-nav>li>a:hover:after,.yx-nav [aria-expanded=true]:after{transform:scaleX(1)}
 .yx-nav .yx-ch{width:14px;height:14px;transition:transform .18s}.yx-nav [aria-expanded=true] .yx-ch{transform:rotate(180deg)}
-.yx-hd__act{display:flex;align-items:center;gap:8px}
+.yx-hd__act{flex-shrink:0;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .yx-hd__tel{direction:ltr;font-weight:700;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px}
 .yx-hd__tel .yx-ic{color:var(--blue)}
 .yx-hd .yx-btn{min-height:46px;padding:0 20px;font-size:16px}
@@ -56,8 +56,10 @@ header.yx-hd{position:sticky;top:0;z-index:999;padding:0;background:#fff;border-
 .yx-dl .yx-ic{color:var(--mut);width:18px}
 .yx-dg h3 a{display:inline-flex;min-height:44px;border:0;font-weight:600;color:var(--blue)}.yx-dg h3{font-size:14px;color:var(--mut);font-weight:600;margin:20px 0 2px}.yx-dg a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);color:var(--navy);font-size:16.5px;font-weight:500}
 .yx-dr__f{flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.yx-dr__f .yx-btn{padding:0 8px;font-size:16px}
-@media (max-width:1240px){.yx-hd .yx-btn{white-space:nowrap;padding:0 16px;font-size:15.5px}.yx-hd__tel span{display:none}.yx-nav>li>a,.yx-nav>li>button{padding:0 9px;font-size:15px}.yx-hd .yx-w{gap:14px}.yx-hd__logo img{width:160px}.yx-mp__g{columns:3}}
+/* مراحل الضغط: كل مرحلة تبدأ قبل أن يضيق السطر، فلا ينكسر الرقم ولا الزر */
+@media (max-width:1420px){.yx-hd .yx-w{gap:18px}.yx-nav{gap:0}.yx-nav>li>a,.yx-nav>li>button{padding:0 10px;font-size:15.5px}.yx-nav>li>a:after,.yx-nav>li>button:after{inset-inline:10px}.yx-hd__logo img{width:176px}.yx-hd__tel{font-size:17px}.yx-hd .yx-btn{padding:0 17px;font-size:15.5px}}
+@media (max-width:1240px){.yx-hd__tel span{display:none}.yx-hd__tel{width:44px;justify-content:center;padding:0}.yx-nav>li>a,.yx-nav>li>button{padding:0 9px;font-size:15px}.yx-hd .yx-w{gap:14px}.yx-hd__logo img{width:160px}.yx-mp__g{columns:3}}
 @media (min-width:1021px) and (max-width:1100px){.yx-hd .yx-w{gap:8px}.yx-nav>li>a,.yx-nav>li>button{padding:0 7px;font-size:14.5px}.yx-hd__logo img{width:146px}}
 @media (max-width:1020px){
-.yx-navw,.yx-hd__act .yx-btn,.yx-hd__act .s{display:none}.yx-hd__logo img{width:146px}.yx-hd .yx-w{justify-content:space-between}.yx-bur{display:grid}.yx-hd__tel{width:44px;height:44px;justify-content:center;padding:0;border-radius:var(--r);background:var(--sky)}.yx-ib.yx-bur{background:var(--navy);color:#fff}
+.yx-navw,.yx-hd__act .yx-btn,.yx-hd__act .s{display:none}.yx-hd__logo img{width:min(218px,100vw - 150px)}.yx-hd .yx-w{justify-content:space-between;gap:10px}.yx-bur{display:grid}.yx-hd__tel{width:44px;height:44px;justify-content:center;padding:0;border-radius:var(--r);background:var(--sky)}.yx-ib.yx-bur{background:var(--navy);color:#fff}
 }

@@ -18,6 +18,14 @@ function yx_admin_find( $k ) {
         }
         return $id;
     }
+    if ( 'team' === $k ) {
+        $id = yx_page_by_template( 'team' );
+        if ( ! $id ) {
+            $p  = get_page_by_path( 'work-team' );
+            $id = $p && 'trash' !== $p->post_status ? (int) $p->ID : 0;
+        }
+        return $id;
+    }
     $p = get_posts( array( 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 1, 'fields' => 'ids', 'meta_key' => 'yx_policy', 'meta_value' => $k ) );
     if ( $p ) {
         return (int) $p[0];
@@ -41,6 +49,9 @@ add_action( 'admin_post_yx_ui', function () {
             $o[ $f ] = isset( $_POST[ $f ] ) ? preg_replace( '/[^\d+]/', '', (string) wp_unslash( $_POST[ $f ] ) ) : '';
         }
         update_option( 'yx_options', $o );
+    } elseif ( 'team_save' === $do ) {
+        $v = isset( $_POST['team'] ) && is_string( $_POST['team'] ) ? sanitize_textarea_field( wp_unslash( $_POST['team'] ) ) : '';
+        update_option( 'yx_team', trim( str_replace( "\r", '', $v ) ) === trim( yx_team_default() ) ? '' : $v, false );
     } elseif ( 'home' === $do || 'home_undo' === $do ) {
         $sb = get_option( 'sidebars_widgets', array() );
         if ( 'home_undo' === $do ) {
@@ -99,7 +110,7 @@ add_action( 'admin_post_yx_ui', function () {
             $msg = 'home';
         }
     } elseif ( 'page' === $do || 'page_undo' === $do ) {
-        $t  = 'about' === $k ? yx_about_text() : ( isset( yx_policy_texts()[ $k ] ) ? yx_policy_texts()[ $k ] : null );
+        $t  = 'about' === $k ? yx_about_text() : ( 'team' === $k ? yx_team_text() : ( isset( yx_policy_texts()[ $k ] ) ? yx_policy_texts()[ $k ] : null ) );
         $id = yx_admin_find( $k );
         if ( $t && 'page_undo' === $do && $id ) {
             $b = get_post_meta( $id, '_yx_backup', true );
@@ -111,7 +122,7 @@ add_action( 'admin_post_yx_ui', function () {
             }
             $msg = 'undone';
         } elseif ( $t ) {
-            $tpl = 'about' === $k ? 'about' : 'policy';
+            $tpl = in_array( $k, array( 'about', 'team' ), true ) ? $k : 'policy';
             if ( $id ) {
                 $p = get_post( $id );
                 if ( ! get_post_meta( $id, '_yx_backup', true ) ) {
@@ -120,7 +131,7 @@ add_action( 'admin_post_yx_ui', function () {
                 wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $t['content'], 'post_excerpt' => $t['excerpt'] ) ) );
                 $msg = 'applied';
             } else {
-                $id  = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => $t['title'], 'post_name' => sanitize_title( $t['title'] ), 'post_content' => $t['content'], 'post_excerpt' => $t['excerpt'] ) ) );
+                $id  = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => $t['title'], 'post_name' => 'team' === $k ? 'work-team' : sanitize_title( $t['title'] ), 'post_content' => $t['content'], 'post_excerpt' => $t['excerpt'] ) ) );
                 $msg = 'draft';
             }
             if ( $id && ! is_wp_error( $id ) ) {
@@ -163,12 +174,12 @@ function yx_admin_page() {
         yx_admin_btn( 'home_undo', 'الرجوع للقديم', '', 'button', 'الرجوع إلى ودجات الرئيسية السابقة؟' );
     }
 
-    echo '<h2 style="margin-top:32px">2. صفحات السياسات ومن نحن</h2><p>«إنشاء مسودة» لا ينشر شيئًا. و«تطبيق على الصفحة الحالية» يستبدل نصها ويحفظ النسخة السابقة، والرابط لا يتغير. راجع النصوص قبل النشر.</p>';
+    echo '<h2 style="margin-top:32px">2. صفحات السياسات ومن نحن وفريق العمل</h2><p>«إنشاء مسودة» لا ينشر شيئًا. و«تطبيق على الصفحة الحالية» يستبدل نصها ويحفظ النسخة السابقة، والرابط لا يتغير. راجع النصوص قبل النشر.</p>';
     echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>الصفحة</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>';
     $st = array( 'publish' => 'منشورة', 'draft' => 'مسودة', 'pending' => 'بانتظار المراجعة', 'private' => 'خاصة' );
-    foreach ( array( 'terms' => 'الشروط والأحكام', 'warranty' => 'سياسة الضمان', 'refund' => 'سياسة الإلغاء والاسترجاع', 'payment' => 'سياسة الدفع والفواتير', 'privacy' => 'سياسة الخصوصية', 'safety' => 'السلامة المهنية', 'cookies' => 'ملفات تعريف الارتباط', 'about' => 'من نحن' ) as $k => $l ) {
+    foreach ( array( 'terms' => 'الشروط والأحكام', 'warranty' => 'سياسة الضمان', 'refund' => 'سياسة الإلغاء والاسترجاع', 'payment' => 'سياسة الدفع والفواتير', 'privacy' => 'سياسة الخصوصية', 'safety' => 'السلامة المهنية', 'cookies' => 'ملفات تعريف الارتباط', 'about' => 'من نحن', 'team' => 'فريق العمل' ) as $k => $l ) {
         $id  = yx_admin_find( $k );
-        $new = $id && in_array( get_post_meta( $id, 'template', true ), array( 'policy', 'about' ), true );
+        $new = $id && in_array( get_post_meta( $id, 'template', true ), array( 'policy', 'about', 'team' ), true );
         echo '<tr><td><strong>' . esc_html( $l ) . '</strong></td><td>';
         if ( $id ) {
             $s = get_post_status( $id );
@@ -189,11 +200,16 @@ function yx_admin_page() {
     }
     echo '</tbody></table>';
 
+    $tm = trim( (string) get_option( 'yx_team' ) );
+    echo '<h2 style="margin-top:32px">أسماء فريق العمل</h2><p>سطر يبدأ بـ <code>#</code> لاسم القسم، وتحته كل شخص في سطر: الاسم | الدور | الوصف | رابط الصورة (اختياري).</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+    wp_nonce_field( 'yx_ui' );
+    echo '<input type="hidden" name="action" value="yx_ui"><input type="hidden" name="do" value="team_save"><textarea name="team" rows="14" class="large-text" style="max-width:900px" aria-label="أسماء فريق العمل">' . esc_textarea( '' !== $tm ? $tm : yx_team_default() ) . '</textarea><p><button class="button button-primary">حفظ الفريق</button></p></form>';
+
     echo '<h2 style="margin-top:32px">3. الهيدر والأرقام</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
     wp_nonce_field( 'yx_ui' );
     echo '<input type="hidden" name="action" value="yx_ui"><input type="hidden" name="do" value="save"><table class="form-table"><tbody>';
     echo '<tr><th>الهيدر الجديد</th><td><label><input type="checkbox" name="header" value="1"' . checked( (bool) yx_opt( 'header' ), true, false ) . '> تشغيل الهيدر الجديد (إلغاء العلامة يرجع القديم)</label></td></tr>';
-    foreach ( array( 'phone_e' => array( 'هاتف المنطقة الشرقية', '' ), 'phone_w' => array( 'هاتف المنطقة الغربية', '' ), 'wa_e' => array( 'واتساب المنطقة الشرقية', 'اتركه فارغًا لتصل الطلبات على واتساب الرياض' ), 'wa_w' => array( 'واتساب المنطقة الغربية', 'اتركه فارغًا لتصل الطلبات على واتساب الرياض' ) ) as $f => $x ) {
+    foreach ( array( 'phone_e' => array( 'هاتف المنطقة الشرقية', '' ), 'phone_w' => array( 'هاتف المنطقة الغربية', '' ), 'wa_e' => array( 'واتساب المنطقة الشرقية', 'الطلبات من مدن المنطقة تصل إلى هذا الرقم. اتركه فارغًا لاستخدام هاتف الفرع نفسه، واكتب رقم الرياض إن لم يكن على رقم الفرع واتساب.' ), 'wa_w' => array( 'واتساب المنطقة الغربية', 'الطلبات من مدن المنطقة تصل إلى هذا الرقم. اتركه فارغًا لاستخدام هاتف الفرع نفسه، واكتب رقم الرياض إن لم يكن على رقم الفرع واتساب.' ) ) as $f => $x ) {
         echo '<tr><th><label for="yx_' . esc_attr( $f ) . '">' . esc_html( $x[0] ) . '</label></th><td><input class="regular-text" dir="ltr" id="yx_' . esc_attr( $f ) . '" name="' . esc_attr( $f ) . '" value="' . esc_attr( yx_opt( $f ) ) . '">' . ( $x[1] ? '<p class="description">' . esc_html( $x[1] ) . '</p>' : '' ) . '</td></tr>';
     }
     echo '</tbody></table><p><button class="button button-primary">حفظ</button></p></form></div>';

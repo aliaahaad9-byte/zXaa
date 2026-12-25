@@ -158,7 +158,8 @@
         msg += '\nالإجمالي التقديري: ' + fmt(total) + ' ' + cur + (vat ? ' (شامل الضريبة)' : '');
         if (citySel && citySel.value) { msg += '\nالمدينة: ' + citySel.value; }
         msg += '\n\n' + pageUrl;
-        waBtn.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+        var co = citySel && citySel.options[citySel.selectedIndex]; // رقم فرع المدينة المختارة
+        waBtn.href = 'https://wa.me/' + ((co && co.getAttribute('data-wa')) || wa) + '?text=' + encodeURIComponent(msg);
       }
     }
 

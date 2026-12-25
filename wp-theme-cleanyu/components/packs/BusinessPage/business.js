@@ -46,7 +46,8 @@
     if (services().length) { L.push('الخدمات: ' + services().join('، ')); }
     if (val('notes')) { L.push('ملاحظات: ' + val('notes')); }
     L.push('', pageUrl);
-    btn.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(L.join('\n'));
+    var c = el('city'), o = c && c.options[c.selectedIndex]; // رقم فرع المدينة المختارة
+    btn.href = 'https://wa.me/' + ((o && o.getAttribute('data-wa')) || wa) + '?text=' + encodeURIComponent(L.join('\n'));
   }
 
   function validate() {

@@ -73,6 +73,42 @@ function yx_wa( $raw = '' ) {
     return 0 === strpos( $n, '0' ) ? '966' . substr( $n, 1 ) : $n;
 }
 
+/** واتساب المنطقة: رقم الواتساب المحفوظ لها، وإلا هاتف الفرع نفسه */
+function yx_zone_wa( $z ) {
+    if ( 'e' !== $z && 'w' !== $z ) {
+        return yx_wa();
+    }
+    $n = yx_opt( 'wa_' . $z );
+    return yx_wa( $n ? $n : yx_opt( 'phone_' . $z ) );
+}
+
+/** منطقة المدينة: e الشرقية، w الغربية، r الرياض وما عداها */
+function yx_city_zone( $name ) {
+    static $m = null;
+    if ( null === $m ) {
+        $m = array();
+        foreach ( yx_cities() as $n => $c ) {
+            foreach ( array_merge( array( $n ), $c['terms'] ) as $t ) {
+                $m[ yx_norm( $t ) ] = $c['zone'];
+            }
+        }
+        foreach ( array( 'الظهران', 'الجبيل', 'رأس تنورة', 'صفوى', 'عنك', 'بقيق', 'الخفجي', 'حفر الباطن', 'الهفوف', 'المبرز' ) as $t ) {
+            $m[ yx_norm( $t ) ] = 'e';
+        }
+        foreach ( array( 'الطائف', 'ينبع', 'رابغ', 'المدينة', 'مكه' ) as $t ) {
+            $m[ yx_norm( $t ) ] = 'w';
+        }
+    }
+    $k = yx_norm( $name );
+    return isset( $m[ $k ] ) ? $m[ $k ] : 'r';
+}
+
+/** سمة data-wa لاختيار المدينة في النماذج؛ فارغة عندما يبقى الطلب على رقم النموذج الأساسي */
+function yx_city_attr( $name ) {
+    $z = yx_city_zone( $name );
+    return 'r' === $z ? '' : ' data-wa="' . esc_attr( yx_zone_wa( $z ) ) . '"';
+}
+
 /** رابط أول صفحة منشورة تستخدم نموذجًا معيّنًا */
 function yx_page_by_template( $tpl ) {
     static $c = array();
@@ -188,6 +224,11 @@ function yx_pager( $total, $current ) {
     return $h . '</nav>';
 }
 
+/* صور بطاقات المقالات: الإطار بنسبة الصورة نفسها (370×246) فتظهر كاملة بلا قص */
+add_action( 'wp_head', function () {
+    echo '<style>.-GridItem-2 .-GridItem-2--ThumbBox{position:relative;height:auto;aspect-ratio:370/246}.-GridItem-2 .-GridItem-2--ThumbBox>a,.-GridItem-2 .-GridItem-2--ThumbBox>a img{position:absolute;inset:0;width:100%;height:100%}</style>';
+}, 99 );
+
 /* عدد المقالات في الأرشيفات يطابق إعداد القالب حتى لا تظهر 404 في الصفحات التالية */
 add_action( 'pre_get_posts', function ( $q ) {
     if ( is_admin() || ! $q->is_main_query() || ! ( $q->is_author() || $q->is_category() || $q->is_tag() || $q->is_tax( 'country' ) ) ) {
@@ -226,4 +267,5 @@ add_filter( 'rank_math/frontend/robots', function ( $r ) {
 
 require __DIR__ . '/header.php';
 require __DIR__ . '/policies.php';
+require __DIR__ . '/team.php';
 require __DIR__ . '/admin.php';

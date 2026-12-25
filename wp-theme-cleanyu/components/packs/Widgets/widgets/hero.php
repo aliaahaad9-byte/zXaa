@@ -21,8 +21,6 @@ class Theme__WidgetModel__yx_hero extends WP_Widget {
         }
         $d = wp_parse_args( array_filter( (array) $instance, 'strlen' ), self::defaults() );
         $phone = yx_phone();
-        $cr    = trim( (string) get_option( 'cr_number' ) );
-        $vat   = trim( (string) get_option( 'vat_number' ) );
         $calc  = yx_url_by_template( 'calculator' );
 
         // الخدمات من القائمة نفسها: كل تبويب وأعمدته
@@ -42,8 +40,8 @@ class Theme__WidgetModel__yx_hero extends WP_Widget {
         }
         $svc = array_slice( $svc, 0, 4 );
 
-        // واتساب الطلب حسب المدينة إن حُدد رقم للمنطقة
-        $wa = array( 'r' => yx_wa(), 'e' => yx_opt( 'wa_e' ) ? yx_wa( yx_opt( 'wa_e' ) ) : yx_wa(), 'w' => yx_opt( 'wa_w' ) ? yx_wa( yx_opt( 'wa_w' ) ) : yx_wa() );
+        // الطلب يصل إلى رقم فرع المدينة المختارة
+        $wa = array( 'r' => yx_zone_wa( 'r' ), 'e' => yx_zone_wa( 'e' ), 'w' => yx_zone_wa( 'w' ) );
 
         echo yx_css( 'base', 'hero' );
         echo '<section class="yx yx-hero">';
@@ -56,9 +54,6 @@ class Theme__WidgetModel__yx_hero extends WP_Widget {
             echo '<a class="yx-btn yx-btn--line" href="' . esc_url( $calc ) . '">احسب السعر</a>';
         }
         echo '</div>';
-        if ( $cr || $vat ) {
-            echo '<div class="yx-hero__l">' . ( $cr ? '<span>سجل تجاري <bdi>' . esc_html( $cr ) . '</bdi></span>' : '' ) . ( $vat ? '<span>رقم ضريبي <bdi>' . esc_html( $vat ) . '</bdi></span>' : '' ) . '</div>';
-        }
         echo '</div>';
 
         echo '<form class="yx-gl" id="yx-ask" novalidate><h2>' . esc_html( $d['form'] ) . '</h2>';

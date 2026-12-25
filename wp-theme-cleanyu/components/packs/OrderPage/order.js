@@ -13,6 +13,7 @@
     var help = root.querySelector('.yc-order__help');
     var loc = form.querySelector('[name=location]');
     var picked = { service: '', city: '' };
+    var cityWa = ''; // رقم فرع المدينة المختارة
 
     function q(name) { return form.querySelector('[name=' + name + ']'); }
     function val(name) { var el = q(name); return el ? el.value.trim() : ''; }
@@ -56,6 +57,7 @@
             c.tabIndex = on ? 0 : -1;
           });
           picked[key] = chip.getAttribute('data-value');
+          if (key === 'city') { cityWa = chip.getAttribute('data-wa') || ''; }
           err(key, '');
           build();
         });
@@ -107,7 +109,7 @@
       if (val('time')) { lines.push('الوقت المفضل: ' + val('time')); }
       if (val('notes')) { lines.push('ملاحظات: ' + val('notes')); }
       lines.push('', pageUrl);
-      if (btn) { btn.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(lines.join('\n')); }
+      if (btn) { btn.href = 'https://wa.me/' + (cityWa || wa) + '?text=' + encodeURIComponent(lines.join('\n')); }
     }
     form.addEventListener('input', function (e) {
       // يختفي الخطأ بمجرد تصحيح الحقل

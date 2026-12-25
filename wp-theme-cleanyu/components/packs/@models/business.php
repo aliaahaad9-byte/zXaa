@@ -88,7 +88,7 @@ echo '<section class="yb-hero"><div class="container">';
             echo '<div class="yb-f"><label for="yb-' . esc_attr( $name ) . '">' . $e( $label ) . ' <i aria-hidden="true">*</i></label>';
             echo '<select id="yb-' . esc_attr( $name ) . '" name="' . esc_attr( $name ) . '" required aria-required="true"><option value="">اختر</option>';
             foreach ( $opts as $o ) {
-                echo '<option>' . $e( $o ) . '</option>';
+                echo '<option' . ( 'city' === $name && function_exists( 'yx_city_attr' ) ? yx_city_attr( $o ) : '' ) . '>' . $e( $o ) . '</option>';
             }
             echo '</select><span class="yb-err" data-e="' . esc_attr( $name ) . '" role="alert" hidden></span></div>';
         };

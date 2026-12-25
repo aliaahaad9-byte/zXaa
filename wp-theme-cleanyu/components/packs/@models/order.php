@@ -109,7 +109,7 @@ echo '<section class="yc-order" id="' . esc_attr( $uid ) . '" data-wa="' . esc_a
           echo '<legend>' . $svg( 'pin' ) . 'المدينة</legend>';
           echo '<div class="yc-order__chips" role="radiogroup" aria-describedby="' . $uid . '-e-city">';
           foreach ( $cities as $c ) {
-            echo '<button type="button" class="yc-order__chip" role="radio" aria-checked="false" data-value="' . esc_attr( $c ) . '">' . esc_html( $c ) . '</button>';
+            echo '<button type="button" class="yc-order__chip" role="radio" aria-checked="false" data-value="' . esc_attr( $c ) . '"' . ( function_exists( 'yx_city_attr' ) ? yx_city_attr( $c ) : '' ) . '>' . esc_html( $c ) . '</button>';
           }
           echo '</div>';
           echo '<span class="yc-order__err" id="' . $uid . '-e-city" role="alert" hidden></span>';

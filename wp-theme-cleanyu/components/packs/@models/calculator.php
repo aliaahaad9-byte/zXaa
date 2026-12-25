@@ -104,7 +104,7 @@ echo '<div class="container">';
                 echo '<label class="yc-calc__city"><span>المدينة</span><select>';
                 echo '<option value="">اختر مدينتك</option>';
                 foreach ( $cities as $ct ) {
-                    echo '<option>' . esc_html( $ct->name ) . '</option>';
+                    echo '<option' . ( function_exists( 'yx_city_attr' ) ? yx_city_attr( $ct->name ) : '' ) . '>' . esc_html( $ct->name ) . '</option>';
                 }
                 echo '</select></label>';
             }
