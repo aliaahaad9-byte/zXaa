@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class ThemeStatic extends ThemeTree {
 	public function Locate() {
 		/*if( isset($_GET['openlink_']) ) {
@@ -15,7 +15,7 @@ class ThemeStatic extends ThemeTree {
 			$currentURL = $this->GetCurrentURL();
 			if( isset($_GET['page']) ) {
 				$currentURL = str_replace(array('/?page=', '?page='), '/page/', $currentURL);
-				wp_redirect($currentURL);
+				wp_safe_redirect($currentURL);
 				die();
 			}
 		}
@@ -48,7 +48,7 @@ class ThemeStatic extends ThemeTree {
 			if( get_post_type() == 'post' ) {
 				$category = get_the_terms($post->ID, 'category', '');
 				$catTerms = array();
-				foreach( $category as $term ) {
+				foreach( is_array($category) ? $category : array() as $term ) {
 					$termviws = (int)get_term_meta($term->term_id,'views',1);
 					update_term_meta($term->term_id,'views',$termviws+1);
 					$catTerms[] = $term->term_id;
@@ -215,14 +215,17 @@ class ThemeStatic extends ThemeTree {
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 		curl_setopt($ch, CURLOPT_FILETIME, true);
 		curl_setopt($ch, CURLOPT_USERAGENT,"Mozilla/5.0 (Windows NT 5.1; rv:32.0) Gecko/20100101 Firefox/32.0");
-		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 100);
-		curl_setopt($ch, CURLOPT_VERBOSE, true);
+		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+		curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+		curl_setopt($ch, CURLOPT_VERBOSE, false);
 		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
-		curl_setopt($ch, CURLOPT_TIMEOUT,100);
+		curl_setopt($ch, CURLOPT_TIMEOUT,20);
 		curl_setopt($ch, CURLOPT_FAILONERROR,true);
 		$data = curl_exec($ch);
 		if (curl_errno($ch)){
-		return $this->file_get_contents($url);
+		// كان يعيد المحاولة بلا نهاية عند الفشل
+		return false;
 		}
 		else {
 		$skip = intval(curl_getinfo($ch, CURLINFO_HEADER_SIZE)); 
@@ -278,13 +281,11 @@ class ThemeStatic extends ThemeTree {
 		return isset($icons[$key]) ? $icons[$key] : '';
 	}
 	public function GetCurrentURL() {
-		$pageURL = 'http';
-		if (isset($_SERVER["HTTPS"]) and $_SERVER["HTTPS"] == "on") {
-			$pageURL .= "s";
-		}
-		$pageURL .= "://";
-		$pageURL .= $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-		return $pageURL;
+		// النطاق من إعدادات الموقع لا من ترويسة الطلب (منع حقن Host)
+		$home = wp_parse_url(home_url());
+		$base = $home['scheme'].'://'.$home['host'].(isset($home['port']) ? ':'.$home['port'] : '');
+		$uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '/';
+		return esc_url_raw($base.'/'.ltrim($uri, '/'));
 	}
 	public function prepareFilename($str) {
 		$str = strip_tags($str); 
@@ -330,6 +331,9 @@ class ThemeStatic extends ThemeTree {
 		    if( $filename == false ) {
 		    	$filename = str_replace('.jpg', rand().'.jpg', basename($image_url));
 		    }
+		    $filename = sanitize_file_name(basename((string) $filename));
+		    $check = wp_check_filetype($filename, array('jpg|jpeg'=>'image/jpeg','png'=>'image/png','gif'=>'image/gif','webp'=>'image/webp'));
+		    if( empty($check['type']) || empty($image_data) ) return 0;
 		    if(wp_mkdir_p($upload_dir['path']))
 		        $file = $upload_dir['path'] . '/' . $filename;
 		    else

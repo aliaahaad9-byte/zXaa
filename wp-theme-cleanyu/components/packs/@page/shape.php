@@ -1,8 +1,8 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 global $post;
-$model = get_post_meta($post->ID, 'template', true);
+$model = preg_replace('/[^A-Za-z0-9_-]/', '', (string) get_post_meta($post->ID, 'template', true));
 $model = $this->packsPath.'@models/'.$model.'.php';
-if( file_exists($model) ) {
+if( basename($model) !== '.php' && file_exists($model) ) {
 	require($model);
 }else {
 	$path = $CurrentDir.'default.php';

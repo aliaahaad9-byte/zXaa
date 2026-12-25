@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 echo '<div class="social--footer">';
 	if (!empty(get_option('facebook'))){

@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
     function custom_page_mail() {
         add_menu_page(
@@ -14,14 +14,12 @@
     
     add_action( 'admin_menu', 'custom_page_mail' );
     
-    add_action('admin_enqueue_scripts',function(){
+    add_action('admin_enqueue_scripts',function($hook){
+        if( strpos((string) $hook, 'add_mail_fields') === false ) return;
         wp_enqueue_script('mail-page-js',get_template_directory_uri().'/components/packs/mail/page_order.js?v'.rand(),['jquery']);
     });
     function add_mail_fields(){
         $postID = array();
-        foreach( get_posts(['posts_per_page'=>-1,'post_type'=>'clint']) as $posts ){
-            $postID[] = $posts->ID;
-        }
         $currentURL = (new ThemeStatic)->GetCurrentURL();
         $per = 10;
         $args = array(
@@ -31,7 +29,7 @@
         );
 
         if( isset( $_GET['paged'] ) ) {
-            $args['paged']    = $_GET['paged'];
+            $args['paged']    = max(1, absint($_GET['paged']));
         }
         #
         $UniqId = uniqid();
@@ -44,12 +42,12 @@
             $CounterAll = $CounterAll + 1;
 
         }
-        $Paged = ((!isset($_GET['paged']))) ? 1 : $_GET['paged'];
+        $Paged = ((!isset($_GET['paged']))) ? 1 : max(1, absint($_GET['paged']));
         $BackPaged = $Paged - 1;
         $NextPaged = $Paged + 1;
         $PagenateURL = $currentURL;
         $PagenateURL = explode('page=add_mail_fields', $PagenateURL)[0];
-        $PagenateURL = $PagenateURL.'page=add_mail_fields';
+        $PagenateURL = esc_url(admin_url('admin.php?page=add_mail_fields'));
         echo '<div class="custom-page-mail-">';
             echo '<div class="container">';
                 echo '<div class="page-boxed-">';
@@ -72,7 +70,7 @@
                         echo '<table>';
                             echo '<thead  class ="mail-header">';
                                 echo '<tr>';
-                                    echo '<th class="checkbox"><input type="checkbox" id="select-all" name="name" value="'.array_values($postID).'"></th>';
+                                    echo '<th class="checkbox"><input type="checkbox" id="select-all" name="name" value=""></th>';
                                     echo '<th>الاسم </th>';
                                     echo '<th>البريد الاكلتروني</th>';
                                     echo '<th>رقم الهاتف</th>';
@@ -86,10 +84,10 @@
                                 if (!empty($argrment)){
                                     echo '<tbody class="client_order -ScrollerCenter" data-uniqid="'.$UniqId.'">';
                                         foreach ( $argrment as $post) {
-                                            $name = $post->post_title;
-                                            $phone = get_post_meta($post->ID,'phone',true);
-                                            $email = get_post_meta($post->ID,'email',true);
-                                            $message = get_post_meta($post->ID,'message',true);
+                                            $name = esc_html($post->post_title);
+                                            $phone = esc_attr(get_post_meta($post->ID,'phone',true));
+                                            $email = esc_attr(get_post_meta($post->ID,'email',true));
+                                            $message = nl2br(esc_html(get_post_meta($post->ID,'message',true)));
                                             $address = get_post_meta($post->ID,'address',true);
                                             
                                             echo '<tr data-client="'.$post->ID.'" class="-contain-MiniBox" data-post-id="'.$post->ID.'">';

@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 $logo_footer = get_option('logo_footer');
 if( empty($logo_footer) ) {
 	$logo_footer = get_option('logoFooter');
@@ -416,10 +416,10 @@ $TempDIR = $this->TempURL;
 		if( is_user_logged_in() ) {
 			global $current_user;
 			echo "var Currentuser_ID = '".$current_user->ID."';";
-			echo "var Currentuser_first_name = '".$current_user->first_name."';";
-			echo "var Currentuser_last_name = '".$current_user->last_name."';";
-			echo "var Currentuser_email = '".$current_user->user_email."';";
-			echo "var Currentuser_display_name = '".$current_user->display_name."';";
+			echo "var Currentuser_first_name = ".wp_json_encode($current_user->first_name, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).";";
+			echo "var Currentuser_last_name = ".wp_json_encode($current_user->last_name, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).";";
+			echo "var Currentuser_email = ".wp_json_encode($current_user->user_email, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).";";
+			echo "var Currentuser_display_name = ".wp_json_encode($current_user->display_name, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).";";
 			echo "var Currentuser_Logged = true;";
 		}else {
 			echo "var Currentuser_ID = 0;";

@@ -1,15 +1,17 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 header("Content-Type: application/json");
 $json = array();
 ob_start();
-$tabs = $_POST['tabs'];
-$cats = $_POST['cats'];
-$number = $_POST['number'];
-$type = $_POST['type'];
+$tabs = isset($_POST['tabs']) && is_string($_POST['tabs']) ? sanitize_key($_POST['tabs']) : '';
+$cats = isset($_POST['cats']) ? absint($_POST['cats']) : 0;
+$number = isset($_POST['number']) ? min(20, max(1, (int) $_POST['number'])) : 8;
+$type = isset($_POST['type']) ? absint($_POST['type']) : 1;
+$i = 0;
 $category = get_term_by('term_id', $cats, 'category');
 
 $arguments = array(
     "post_type"     => 'post',
+    "post_status"   => 'publish',
     "posts_per_page"=> $number,
     "cat"   =>$cats,
 );
@@ -62,7 +64,7 @@ if( $type == 1 ) {
     echo  '</div>';
 }else if( $type == 3 ) {
     echo '<div class="postmodel model-'.$type.'">';
-        foreach( get_posts($args) as $posts ) {$i++;
+        foreach( get_posts($arguments) as $posts ) {$i++;
             $this->ThemeStatic->Part("Griditem", array("post"=>$posts,'model'=>2));
         }
     echo'</div>';

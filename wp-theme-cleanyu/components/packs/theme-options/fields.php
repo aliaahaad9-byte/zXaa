@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 	$termTerms = array(
         "all"   => 'الكل'
     );

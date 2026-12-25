@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function WidgetInput($args=array()) {
 	if( isset($args['name']) ) {
 		$title = isset($args['title']) ? $args['title'] : '';

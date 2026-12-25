@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 ob_start();
 class ThemeTree {
   private $args;
@@ -77,7 +77,10 @@ class ThemeTree {
     if( file_exists($path) ) {
       require($path);
     }else {
-      echo '<p><strong>هذا المسار غير موجود :</strong>'.$path.'</p>';
+      // مسارات الخادم لا تُعرض للزوار
+      if( current_user_can('manage_options') ) {
+        echo '<p><strong>هذا المسار غير موجود :</strong>'.esc_html($path).'</p>';
+      }
     }
   }
   public function Initialize() {

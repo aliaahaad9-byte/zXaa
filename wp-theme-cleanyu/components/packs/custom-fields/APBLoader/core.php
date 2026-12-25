@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class APBFields extends APB {
 	# Explicit property declarations to fix PHP 8.2 dynamic property deprecation
 	public  $args = [];

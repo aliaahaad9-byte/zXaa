@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 $obj = get_queried_object();
 
 # صفحة هبوط الخدمة — تعمل فقط على التصنيفات المفعَّل فيها الخيار.

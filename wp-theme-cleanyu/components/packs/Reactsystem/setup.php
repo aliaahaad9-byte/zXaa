@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class ReactTrigger {
 	function __construct($tname='like') {
 		if( $tname == 'like' ) {
@@ -14,7 +14,7 @@ class ReactTrigger {
 		}else if( $tname == 'love' ) {
 			$tname = 'Love';
 		}
-		$this->table_name = $tname;
+		$this->table_name = in_array($tname, array('Likes','Sad','Wow','Angry','Haha','Love'), true) ? $tname : 'Likes';
 	}
 	public function NToTable($tname) {
 		if( $tname == 'like' ) {
@@ -32,7 +32,7 @@ class ReactTrigger {
 		}
 		return $tname;
 	}
-	public function count( $postID, $type='post', $total=false ) {
+	public function count( $postID, $type='post', $total=false ) { $postID = absint($postID); $type = sanitize_key($type);
 	 	global $wpdb;
 	 	$table_name = $this->table_name;
 	 	//
@@ -74,7 +74,7 @@ class ReactTrigger {
 		}
 		return $emotes;
 	}
-	public function get( $postID, $type='post', $react='all', $sorted=0, $offset=0 ) {
+	public function get( $postID, $type='post', $react='all', $sorted=0, $offset=0 ) { $postID = absint($postID); $type = sanitize_key($type); $offset = absint($offset);
 	 	global $wpdb;
 	 	//
 	 	if( $react == 'all' ) {
@@ -102,7 +102,7 @@ class ReactTrigger {
 		}
 		return $emotes;
 	}
-	public function activities( $userID, $offset=0, $per=20 ) {
+	public function activities( $userID, $offset=0, $per=20 ) { $userID = absint($userID); $offset = absint($offset); $per = absint($per);
 	 	global $wpdb;
 
 	 	//
@@ -122,7 +122,7 @@ class ReactTrigger {
 	 	//
 		return $reacts;
 	}
-	public function latest_activities( $offset=0, $per=20 ) {
+	public function latest_activities( $offset=0, $per=20 ) { $offset = absint($offset); $per = absint($per);
 	 	global $wpdb;
 	 	//
 	 	$Operator = "SELECT *, 'Likes' AS 'table' FROM `Likes` WHERE `type` = 'post' or `type` = 'series'
@@ -158,7 +158,7 @@ class ReactTrigger {
 		}
 		return $name;
 	}
-	public function exists_all( $postID, $userID, $type, $detail=0 ) {
+	public function exists_all( $postID, $userID, $type, $detail=0 ) { $postID = absint($postID); $userID = absint($userID); $type = sanitize_key($type);
 		$return = false;
 		if( $this->exists($postID, $userID, $type, 'Likes') ) {
 			$return = ($detail == 0) ? true : 'like';
@@ -175,7 +175,7 @@ class ReactTrigger {
 		}
 		return $return;
 	}
-	public function exists( $postID, $userID, $type, $table_name=false ) {
+	public function exists( $postID, $userID, $type, $table_name=false ) { $postID = absint($postID); $userID = absint($userID); $type = sanitize_key($type); if( $table_name && !in_array($table_name, array('Likes','Sad','Wow','Angry','Haha','Love'), true) ) return false;
 	 	global $wpdb;
 	 	if( $table_name == false ) {
 		 	$table_name = $this->table_name;
@@ -201,7 +201,7 @@ class ReactTrigger {
 		}
 		return true;
 	}
-	public function delete( $postID, $userID, $type ) {
+	public function delete( $postID, $userID, $type ) { $postID = absint($postID); $userID = absint($userID); $type = sanitize_key($type);
 	 	global $wpdb;
 	 	$table_name = $this->table_name;
 

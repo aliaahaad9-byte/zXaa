@@ -1,10 +1,10 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 header("Content-Type: application/json");
 $json = array();
-$term = $_POST['term'];
-$hometabsid = $_POST['hometabsid'];
-$hometab = $_POST['hometab'];
-$not_in = $_POST['not_in'];
+$term = isset($_POST['term']) ? absint($_POST['term']) : 0;
+$hometab = isset($_POST['hometab']) && is_string($_POST['hometab']) ? sanitize_key($_POST['hometab']) : '';
+$not_in = isset($_POST['not_in']) ? absint($_POST['not_in']) : 0;
+$JsonArguments = '';
 $UniqId = uniqid();
 ob_start();
 $arguments = array(
@@ -38,9 +38,9 @@ if( $hometab == 'trendingcat' ) {
 (new ThemeStatic)->Part('Posts',array('AutoLoadmore'=>false,'UniqId'=>$UniqId,'arguments'=>$arguments,'term'=>$term,'ajax'=>true));
 $html = ob_get_clean();
 
-$JsonArguments = json_decode($JsonArguments,true);
 
 
+$JsonArguments = isset(explode('<CutAjax>',$html)[1]) ? json_decode(explode('</CutAjax>', explode('<CutAjax>',$html)[1])[0], true) : array();
 $html = explode('<CutAjax>',$html)[0];
 if(empty($html)){
     $html = '<div class="NothingFoundFilter">';
@@ -50,6 +50,6 @@ if(empty($html)){
     $html .= '</div>';
 }
 $json['output'] = $html;
-$json['arguments'] = base64_encode(json_encode($JsonArguments['arguments']));
-$json['ScrollLoader'] = $JsonArguments['ScrollLoader'];
+$json['arguments'] = base64_encode(json_encode(isset($JsonArguments['arguments']) ? $JsonArguments['arguments'] : array()));
+$json['ScrollLoader'] = !empty($JsonArguments['ScrollLoader']);
 echo json_encode($json, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);

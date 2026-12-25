@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 global $current_user;
 $obj = get_queried_object();
 $path = $CurrentDir.$obj->taxonomy.'.php';

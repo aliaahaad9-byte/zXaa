@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function ReviewArticle($type, $id) {
 	global $current_user;
 	$post = $id;

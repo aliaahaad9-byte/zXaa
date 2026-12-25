@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 add_action( 'load-options-permalink.php', 'wpse30021_load_permalinks' );
 

@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 header("Content-Type: text/css");
 ##
 ob_start();

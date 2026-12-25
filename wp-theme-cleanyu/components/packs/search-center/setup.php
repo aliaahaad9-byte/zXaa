@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class SearchCenter {
 	public function QueryEndpoint() {
 		add_rewrite_endpoint( 'searchcenter', EP_ROOT );
@@ -6,7 +6,7 @@ class SearchCenter {
 	public function SearchCenterPage() {
 		if($SearchqQuery = get_query_var('searchcenter')){
 	    	global $wp_query, $wp_rewrite, $post, $wpdb, $ThemeStatic;
-			$SearchQuery = urldecode($SearchqQuery);
+			$SearchQuery = sanitize_text_field(urldecode($SearchqQuery));
 			//#############
 			// Movies
 			//#############
@@ -25,13 +25,13 @@ class SearchCenter {
 					echo '<em>جرّب البحث بطريقة أخري .. مشاهدة سعيدة :)</em>';
 				echo '</div>';
 			}else {
-				echo '<h2>نتائج البحث عن <strong>"'.$SearchQuery.'"</strong></h2>';
+				echo '<h2>نتائج البحث عن <strong>"'.esc_html($SearchQuery).'"</strong></h2>';
 				echo '<ul class="SearchingBlocks">';
 					foreach ($SearchMoviesIDs as $m) {
 						$ThemeStatic->Part('box', array('post'=>$post));
 					}
 				echo '</ul>';
-				echo '<a href="'.home_url('/search/'.$SearchQuery.'/').'" class="MoreResults Hoverable">مزيد من النتائج <i class="ion ion-md-arrow-back"></i></a>';
+				echo '<a href="'.esc_url(home_url('/search/'.rawurlencode($SearchQuery).'/')).'" class="MoreResults Hoverable">مزيد من النتائج <i class="ion ion-md-arrow-back"></i></a>';
 			}
 			die();
 	    }

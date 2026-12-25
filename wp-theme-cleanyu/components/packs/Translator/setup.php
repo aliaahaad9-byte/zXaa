@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function TranslateStrings($string, $target, $from='auto') {
     $string = urlencode($string);
 

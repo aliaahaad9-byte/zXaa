@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function UserPosts(){
 	if(isset($_COOKIE['userPosts'])){

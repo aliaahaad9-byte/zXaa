@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 $layouts['slider'/* ID HERE */] = array(
 	'name'   => 'سليدر',
 	'nameEN' => 'Slider',

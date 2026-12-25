@@ -1,10 +1,10 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 global $wpdb;
-$search_term = $_GET['s'];
+$search_term = (string) get_query_var('s');
 $results = $wpdb->get_results(
     $wpdb->prepare(
-        "SELECT ID FROM $wpdb->posts WHERE post_title LIKE '%%%s%%' AND post_type = 'post' AND post_status = 'publish'",
-        $search_term
+        "SELECT ID FROM $wpdb->posts WHERE post_title LIKE %s AND post_type = 'post' AND post_status = 'publish' ORDER BY post_date DESC LIMIT 100",
+        '%' . $wpdb->esc_like( $search_term ) . '%'
     )
 );
 

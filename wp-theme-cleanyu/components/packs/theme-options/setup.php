@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 define('YTS_Path', trailingslashit( dirname( __FILE__ ) ));
 $YTSURL = explode(get_template_directory(), trailingslashit( dirname( __FILE__ ) ))[1];
 $YTSURL = get_template_directory_uri().$YTSURL;
@@ -32,7 +32,7 @@ class YTS {
 	}
 	public function CanSave() {
 		$return = false;
-		if( current_user_can('edit_posts') and current_user_can('edit_published_posts') ) {
+		if( current_user_can('manage_options') ) {
 			$return = true;
 		}
 		return $return;
@@ -112,7 +112,7 @@ class YTS {
 								}
 							}
 							$JSON = json_encode($JSON);
-							echo '<textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onFocus="this.focus();this.select();" onClick="this.focus();this.select();" style="height:300px;direction:ltr;">'.$JSON.'</textarea>';
+							echo '<textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onFocus="this.focus();this.select();" onClick="this.focus();this.select();" style="height:300px;direction:ltr;">'.esc_textarea($JSON).'</textarea>';
 						echo '</div>';
 					echo '</div>';
 				echo '</div>';
@@ -125,10 +125,24 @@ class YTS {
 				echo '</div>';
 				echo '<div id="YTSTabInner">';
 					if( isset($this->Methods()['YTSSubmit']) ) {
-						$json = stripslashes($this->Methods()['ImportData']);
-						$json = json_decode($json, 1);
-						foreach ($json as $k => $v) {
-							$this->UpdateOption($k, $v);
+						check_admin_referer('yts_save');
+						// الاستيراد يقبل مفاتيح إعدادات القالب فقط، لا أي خيار آخر في ووردبريس
+						$allowed = array();
+						foreach ($this->boxes as $bk => $bv) {
+							if( $bv['type'] == 'layouts' ) {
+								$allowed[$bk] = true;
+							}else if( $bv['type'] == 'fields' ) {
+								foreach ($bv['fields'] as $bf) {
+									$allowed[$bf['id']] = true;
+									$allowed[$bf['id'].'_switch'] = true;
+								}
+							}
+						}
+						$raw = isset($_POST['ImportData']) ? wp_unslash($_POST['ImportData']) : '';
+						$json = json_decode($raw, true);
+						if( !is_array($json) ) $json = json_decode(stripslashes($raw), true);
+						foreach (is_array($json) ? $json : array() as $k => $v) {
+							if( isset($allowed[$k]) ) $this->UpdateOption($k, $v);
 						}
 						echo '<div class="alert alert-success">'.((is_rtl()) ? 'تم إستيراد الإعدادات !!' : 'Settings imported !!').'</div>';
 					}
@@ -140,7 +154,7 @@ class YTS {
 					echo '</div>';
 				echo '</div>';
 			echo '</div>';
-			echo '<input type="hidden" name="YTSSubmit" value="1" />';
+			wp_nonce_field('yts_save'); echo '<input type="hidden" name="YTSSubmit" value="1" />';
 			echo '<div class="YTSBottomBar">';
 				$text = (is_rtl()) ? 'إستيراد الإعدادات' : 'Import settings';
 				echo '<button type="submit"><i class="fa fa-check"></i> '.$text.'</button>';
@@ -215,6 +229,7 @@ class YTS {
 					echo '</div>';
 					echo '<div id="YTSTabInner">';
 						if( isset($this->Methods()['YTSSubmit']) ) {
+							check_admin_referer('yts_save');
 							#print_r($this->Methods());die;
 							$this->SaveOptions($fieldsID);
 							echo '<div class="alert alert-success">'.((is_rtl()) ? 'تم حفظ الإعدادات بنجاح !!' : 'Settings saved !!').'</div>';
@@ -222,7 +237,7 @@ class YTS {
 						(new YTSFields)->SetupFields($arg, $fieldsID, '0');
 					echo '</div>';
 				echo '</div>';
-				echo '<input type="hidden" name="YTSSubmit" value="1" />';
+				wp_nonce_field('yts_save'); echo '<input type="hidden" name="YTSSubmit" value="1" />';
 				echo '<div class="YTSBottomBar">';
 					$text = (is_rtl()) ? 'حفظ الإعدادات' : 'Save settings';
 					echo '<button type="submit"><i class="fa fa-check"></i> '.$text.'</button>';

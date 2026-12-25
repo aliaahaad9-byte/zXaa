@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class AjaxCenter {
      private $ThemeStatic;
 	function __construct() {
@@ -18,7 +18,16 @@ class AjaxCenter {
 			}
 			$AjaxCenterPath = get_template_directory().'/components/packs/AjaxCenter/';
 			$AjaxCenterURL = get_template_directory_uri().'/components/packs/AjaxCenter/';
-	    	require(get_template_directory().'/components/packs/AjaxCenter/'.$Action.'.php');
+			// قائمة بيضاء: لا يُضمَّن أي ملف خارج هذه الأسماء
+			$Allowed = array('AddComment', 'Loadmore', 'RateAjax', 'RelatedPosts', 'UserSubmissions', 'callupdate', 'removepost', 'sendinfo', 'singletabs');
+			if( !in_array($Action, $Allowed, true) ) {
+				status_header(404);
+				nocache_headers();
+				header('Content-Type: application/json; charset=utf-8');
+				echo '{}';
+				die();
+			}
+	    	require($AjaxCenterPath.$Action.'.php');
 	    	die();
 	    }
 	}

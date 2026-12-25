@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define('APB_Path', trailingslashit( dirname( __FILE__ ) ));
 
@@ -43,7 +43,7 @@ class APB {
 
 			$this->type = 'edit';
 
-			$this->post = $_GET['post'];
+			$this->post = absint($_GET['post']);
 
 		}else {
 
@@ -326,7 +326,7 @@ class APB {
 
 		if( $this->CanSave() ) {
 
-			update_post_meta($id, $key, $val);
+			update_post_meta($id, $key, yc_safe_meta($val));
 
 		}
 
@@ -346,7 +346,7 @@ class APB {
 
 		if( $this->CanSave() ) {
 
-			update_term_meta($id, $key, $val);
+			update_term_meta($id, $key, yc_safe_meta($val));
 
 		}
 
@@ -366,7 +366,7 @@ class APB {
 
 		global $post;
 
-		if( $this->CanSave() and isset($this->Methods()['apbupdate']) ) {
+		if( $this->CanSave() and current_user_can('edit_post', $postID) and isset($this->Methods()['apbupdate']) ) {
 
 			foreach ((is_array($this->boxes)) ? $this->boxes : array() as $k => $v) {
 
@@ -466,15 +466,15 @@ class APB {
 
 		}
 
-		if( isset($_POST['parent_page']) ) {
+		if( isset($_POST['parent_page']) && current_user_can('edit_post', $postID) ) {
 
-			update_post_meta($postID, 'parent_page', $_POST['parent_page']);
+			update_post_meta($postID, 'parent_page', sanitize_text_field(wp_unslash($_POST['parent_page'])));
 
 		}
 
-		if( isset($_POST['language']) ) {
+		if( isset($_POST['language']) && current_user_can('edit_post', $postID) ) {
 
-			update_post_meta($postID, 'language', $_POST['language']);
+			update_post_meta($postID, 'language', sanitize_text_field(wp_unslash($_POST['language'])));
 
 		}
 

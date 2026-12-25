@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * صفحة الكاتب — ملف خبير مبني على معايير E-E-A-T.
  *

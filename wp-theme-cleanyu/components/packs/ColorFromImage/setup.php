@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function detectColors($image, $num, $level = 5) {
   $level = (int)$level;
   $palette = array();

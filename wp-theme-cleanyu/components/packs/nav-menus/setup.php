@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function SetupMenus() {
 	register_nav_menus( array(
 		'home-menu'      => __( 'القائمة الثابتة', 'YourColor' ),

@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function CommonKeywords($title, $content) {
 	$words_leader = array();
 	$triplewords = array();

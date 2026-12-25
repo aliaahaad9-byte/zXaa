@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 $title = get_the_title($post->ID);
 $content = wp_trim_words(get_the_content($post->post_content), 20, '...');
 $image = get_the_post_thumbnail_url( $post->ID );

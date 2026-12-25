@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 function get_previous_post_id( $post_id ) {
     // Get a global post reference since get_adjacent_post() references it
     global $post;

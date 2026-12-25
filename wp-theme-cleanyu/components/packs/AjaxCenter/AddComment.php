@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * إضافة تعليق (AJAX).
  * يستقبل: postID, user_name (أو yourname), email, comment, parent (اختياري), rate (اختياري), website (حقل مخفي ضد السبام).

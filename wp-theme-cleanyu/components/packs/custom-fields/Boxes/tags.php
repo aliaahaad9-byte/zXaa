@@ -1,6 +1,6 @@
-<?php 
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } 
 if (isset($_GET['post'])) {
-	$post_id = $_GET['post'];
+	$post_id = absint($_GET['post']);
 	if(!empty(get_the_terms($post_id,'post_tag',1))){
 		$tags = get_post_meta($post_id,'tags_order',1);
 		$tags = explode(',',$tags);

@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class Theme__WidgetModel__works extends WP_Widget {
     function __construct() {
         $widget_ops = array( 

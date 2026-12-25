@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 /*function my_jquery_enqueue() {
     wp_deregister_script( 'jquery' );
 }

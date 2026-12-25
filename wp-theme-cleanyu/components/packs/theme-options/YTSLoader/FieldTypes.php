@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 class YTSFieldsTypes extends YTSFields {
 	private $field;
 	private $id;
@@ -139,17 +139,17 @@ class YTSFieldsTypes extends YTSFields {
 		}
 	}
 	public function Text($value, $field, $name, $id) {
-		echo '<input type="text" value="'.$value.'" name="'.$name.'" id="'.$id.'" />';
+		echo '<input type="text" value="'.yc_av($value).'" name="'.$name.'" id="'.$id.'" />';
 	}
 	public function Textarea($value, $field, $name, $id) {
 		$height = '';
 		if( isset($field['height']) ) {
 			$height = 'style="height:'.$field['height'].'px"';
 		}
-		echo '<textarea '.$height.' name="'.$name.'" id="'.$id.'">'.$value.'</textarea>';
+		echo '<textarea '.$height.' name="'.$name.'" id="'.$id.'">'.yc_tv($value).'</textarea>';
 	}
 	public function TextareaCode($value, $field, $name, $id) {
-		echo '<textarea class="CodePreview" name="'.$name.'" id="'.$id.'">'.$value.'</textarea>';
+		echo '<textarea class="CodePreview" name="'.$name.'" id="'.$id.'">'.yc_tv($value).'</textarea>';
 	}
 	public function Select($value, $field, $name, $id) {
 		echo '<select name="'.$name.'" id="'.$id.'">';
@@ -181,16 +181,16 @@ class YTSFieldsTypes extends YTSFields {
 		}
 	}
 	public function Date($value, $field, $name, $id) {
-		echo '<input type="text" value="'.$value.'" data-language="en" class="DatePreview" data-time="'.(($field['time'] == true) ? 'true' : 'false').'" data-format="'.((isset($field['format'])) ? $field['format'] : 'd-m-Y H:i:s').'" name="'.$name.'" id="'.$id.'" />';
+		echo '<input type="text" value="'.yc_av($value).'" data-language="en" class="DatePreview" data-time="'.(($field['time'] == true) ? 'true' : 'false').'" data-format="'.((isset($field['format'])) ? $field['format'] : 'd-m-Y H:i:s').'" name="'.$name.'" id="'.$id.'" />';
 	}
 	public function ColorPicker($value, $field, $name, $id) {
-		echo '<input type="text" value="'.$value.'" class="ColorViewer" name="'.$name.'" id="'.$id.'" />';
+		echo '<input type="text" value="'.yc_av($value).'" class="ColorViewer" name="'.$name.'" id="'.$id.'" />';
 	}
 	public function Radio($value, $field, $name, $id) {
 		$k=0;foreach ($field['options'] as $v => $opt) {$k++;
 			$idCheckbox = $id.$k;
 			echo '<label class="YTSCheckLabel" for="'.$idCheckbox.'">';
-			echo '<input'.(($v == $value) ? ' checked' : '').' type="radio" value="'.$v.'" name="'.$name.'" id="'.$idCheckbox.'" />';
+			echo '<input'.(($v == $value) ? ' checked' : '').' type="radio" value="'.yc_av($v).'" name="'.$name.'" id="'.$idCheckbox.'" />';
 			echo '<span></span>';
 			echo '<em>'.$opt.'</em>';
 			echo '</label>';
@@ -230,7 +230,7 @@ class YTSFieldsTypes extends YTSFields {
 		$k=0;foreach ($this->TaxonomyList($args) as $v => $opt) {$k++;
 			$idCheckbox = $id.$k;
 			echo '<label class="YTSCheckLabel" for="'.$idCheckbox.'">';
-			echo '<input'.(($v == $value) ? ' checked' : '').' type="radio" value="'.$v.'" name="'.$name.'" id="'.$idCheckbox.'" />';
+			echo '<input'.(($v == $value) ? ' checked' : '').' type="radio" value="'.yc_av($v).'" name="'.$name.'" id="'.$idCheckbox.'" />';
 			echo '<span></span>';
 			echo '<em>'.$opt.'</em>';
 			echo '</label>';
@@ -251,7 +251,7 @@ class YTSFieldsTypes extends YTSFields {
 		$k=0;foreach ($this->TaxonomyList($args) as $v => $opt) {$k++;
 			$idCheckbox = $id.$k;
 			echo '<label class="YTSCheckLabel" for="'.$idCheckbox.'">';
-			echo '<input'.((in_array($v, (is_array($value)) ? $value : array())) ? ' checked' : '').' type="checkbox" value="'.$v.'" name="'.$name.'[]" id="'.$idCheckbox.'" />';
+			echo '<input'.((in_array($v, (is_array($value)) ? $value : array())) ? ' checked' : '').' type="checkbox" value="'.yc_av($v).'" name="'.$name.'[]" id="'.$idCheckbox.'" />';
 			echo '<span></span>';
 			echo '<em>'.$opt.'</em>';
 			echo '</label>';
@@ -262,7 +262,7 @@ class YTSFieldsTypes extends YTSFields {
 			$k=0;foreach ($field['options'] as $v => $opt) {$k++;
 				$idCheckbox = $id.$k;
 				echo '<label class="YTSCheckLabel" for="'.$idCheckbox.'">';
-				echo '<input'.((in_array($v, (is_array($value)) ? $value : array())) ? ' checked' : '').' type="checkbox" value="'.$v.'" name="'.$name.'[]" id="'.$idCheckbox.'" />';
+				echo '<input'.((in_array($v, (is_array($value)) ? $value : array())) ? ' checked' : '').' type="checkbox" value="'.yc_av($v).'" name="'.$name.'[]" id="'.$idCheckbox.'" />';
 				echo '<span></span>';
 				echo '<em>'.$opt.'</em>';
 				echo '</label>';
@@ -280,8 +280,8 @@ class YTSFieldsTypes extends YTSFields {
 		$id = str_replace(array('[', ']'), '_', $id);
 		$id = str_replace('__', '_', $id);
 		$button = ((is_rtl()) ? 'رفع ملف' : 'Upload file');
-		echo '<input type="hidden" value="'.((isset($value['id'])) ? $value['id'] : '').'" name="'.$name.'[id]" id="'.$id.'_id" />';
-		echo '<input type="text" value="'.((isset($value['url'])) ? $value['url'] : '').'" name="'.$name.'[url]" id="'.$id.'" />';
+		echo '<input type="hidden" value="'.((isset($value['id'])) ? yc_av($value['id']) : '').'" name="'.$name.'[id]" id="'.$id.'_id" />';
+		echo '<input type="text" value="'.((isset($value['url'])) ? yc_av($value['url']) : '').'" name="'.$name.'[url]" id="'.$id.'" />';
 		echo '<a href="javascript:void(0);" data-multiple="false" data-type="'.((isset($field['mime'])) ? $field['mime'] : 'image').'" data-field="#'.$id.'" data-name="'.$name.'" data-rlname="'.$field['name'].'" class="YTSUploadButton">'.((isset($field['button'])) ? $field['button'] : $button).'</a>';
 		$style='';
 		if( empty($value) ) {$style='display:none;';}
@@ -295,7 +295,7 @@ class YTSFieldsTypes extends YTSFields {
 		echo '<a href="javascript:void(0);" data-multiple="true" data-type="'.((isset($field['mime'])) ? $field['mime'] : 'image').'" data-field="#'.$id.'" data-name="'.$name.'" data-rlname="'.$field['name'].'" class="YTSUploadButton">'.((isset($field['button'])) ? $field['button'] : $button).'</a>';
 		echo '<div class="previewList" id="'.$id.'_preview">';
 		foreach ((is_array($value)) ? $value : array() as $k => $url) {
-			echo '<span><input type="hidden" name="'.$name.'['.$k.']" value="'.$url.'" /><em onClick="this.parentNode.remove();"><span></span><span></span></em><img src="'.$url.'" /></span>';
+			echo '<span><input type="hidden" name="'.$name.'['.$k.']" value="'.yc_av($url).'" /><em onClick="this.parentNode.remove();"><span></span><span></span></em><img src="'.$url.'" /></span>';
 		}
 		echo '';
 		echo '</div>';

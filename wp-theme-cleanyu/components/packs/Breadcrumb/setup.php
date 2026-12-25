@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 wp_reset_query();
 wp_reset_postdata();
 function Breadcrumb() {
@@ -52,7 +52,7 @@ function Breadcrumb() {
 	    $SearchQuery = get_search_query();
 	    $position++;
 	    echo '<li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">';
-	      echo '<a class="unline" itemprop="item" href="'.home_url('/search/'.str_replace(' ', '+', $SearchQuery)).'">';
+	      echo '<a class="unline" itemprop="item" href="'.esc_url(home_url('/search/'.rawurlencode(get_search_query(false)).'/')).'">';
 	      echo '<span itemprop="name">نتائج البحث عن : '.$SearchQuery.'</span></a>';
 	      echo '<meta itemprop="position" content="'.$position.'" />';
 	    echo '</li>';
@@ -138,7 +138,7 @@ function Breadcrumb() {
 	    $position++;
 	    echo '<li class="none_after"><i class="fa-solid fa-arrow-left-long"></i></li>';
 	    echo '<li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">';
-	      echo '<a class="unline" itemprop="item" href="'.(new ThemeStatic)->GetCurrentURL().'">';
+	      echo '<a class="unline" itemprop="item" href="'.esc_url((new ThemeStatic)->GetCurrentURL()).'">';
 	      echo '<span itemprop="name">صفحة '.(new ThemeStatic)->Paged().'</span></a>';
 	      echo '<meta itemprop="position" content="'.$position.'" />';
 	    echo '</li>';
