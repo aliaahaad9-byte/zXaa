@@ -1,0 +1,14 @@
+/* من نحن */
+.yx-ab1 .yx-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:center;padding-block:26px 60px}.yx-ab1 img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:4px}
+.yx-ab1 h1{font-size:clamp(32px,4.4vw,56px)}.yx-ab1 p{font-size:18.5px;margin-top:16px}
+.yx-rule{background:var(--sun);color:var(--navy);padding:54px 0}.yx-rule p{font-size:clamp(23px,3vw,38px);font-weight:700;line-height:1.65;max-width:24em}
+.yx-ld4{padding:78px 0 20px}.yx-ld4 h2,.yx-off h2{font-size:36px;margin-bottom:26px}
+.yx-tm{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.yx-tm div{isolation:isolate}.yx-tm img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--sky)}.yx-tm b{display:block;font-size:19px;color:var(--navy);margin-top:12px}.yx-tm span{font-size:15.5px}
+.yx-off{padding:64px 0 88px}.yx-off dl{display:grid;grid-template-columns:240px 1fr;border-top:2px solid var(--navy)}.yx-off dt,.yx-off dd{padding:15px 0;border-bottom:1px solid var(--line);margin:0}.yx-off dt{color:var(--mut)}.yx-off dd{color:var(--navy);font-weight:600}
+.yx-abt__c{padding:64px 0 0}.yx-abt__c .yx-art{padding:0;max-width:52em}.yx-abt__c .yx-art h2:not(:first-child){margin-top:38px}.yx-abt__c .yx-art img{max-width:100%;height:auto;border-radius:12px}.yx-ab1 h1{text-wrap:balance}
+@media (max-width:1020px){
+.yx-abt__c{padding:40px 0 0}
+.yx-ab1 .yx-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:center;padding-block:26px 60px}.yx-ab1 img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:4px}
+.yx-ab1 h1{font-size:clamp(32px,4.4vw,56px)}.yx-ab1 p{font-size:18.5px;margin-top:16px}
+.yx-ab1 .yx-w{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:14px 36px}.yx-ab1 p{font-size:16.5px;margin-top:10px}.yx-rule{padding:36px 0}.yx-ld4{padding:48px 0 10px}.yx-ld4 h2,.yx-off h2{font-size:27px;margin-bottom:16px}.yx-tm{grid-template-columns:1fr 1fr;gap:22px 14px}.yx-tm b{font-size:17px}.yx-tm span{font-size:14.5px;line-height:1.6;display:block}.yx-off{padding:40px 0 56px}.yx-off dl{grid-template-columns:minmax(0,1fr)}.yx-off dt{border:0;padding:12px 0 0;font-size:14.5px}.yx-off dd{padding:0 0 12px}
+}

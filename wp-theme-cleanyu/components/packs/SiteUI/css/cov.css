@@ -1,0 +1,19 @@
+/* ودجت المدن */
+
+.yx-cov{padding:92px 0;background:#fff}.yx-cov__d[hidden]{display:none}
+.yx-cov .yx-w{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:56px;align-items:center}
+.yx-cov h2{font-size:40px}.yx-cov__i{margin:12px 0 22px;font-size:17px}
+.yx-cov__c{display:flex;flex-wrap:wrap;gap:8px}
+.yx-cov__c button{min-height:46px;padding:0 17px;border-radius:var(--r);font-weight:600;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .15s}
+.yx-cov__c button:hover{background:var(--paper)}.yx-cov__c button[aria-selected=true]{background:var(--navy);color:#fff;box-shadow:none}
+.yx-cov__d{margin-top:22px;border-radius:16px;background:var(--paper);padding:22px 24px}
+.yx-cov__d h3{font-size:24px}.yx-cov__d p{font-size:15.5px;margin:2px 0 12px}
+.yx-cov__l{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:16px}.yx-cov__l a{padding:8px 0;border-bottom:1px solid var(--line);font-weight:500;color:var(--navy);min-height:44px}.yx-cov__l a:hover{color:var(--blue)}
+.yx-cov__d .yx-btn{min-height:48px;padding:0 20px;font-size:16px}.yx-cov__a{display:flex;gap:8px;flex-wrap:wrap}
+.yx-map{width:100%;height:auto;overflow:visible}.yx-map .land{fill:var(--sky);stroke:#b9cfec;stroke-width:1.2}
+.yx-map g{cursor:pointer}.yx-map circle.d{fill:var(--blue)}.yx-map text{font:600 15px YourColor,sans-serif;fill:var(--navy)}.yx-map .ld{stroke:#8fb0dc;stroke-width:1;fill:none}
+.yx-map g.on circle.d{fill:var(--coral)}.yx-map g.on text{fill:#c43c08}.yx-map g .pan{fill:none;pointer-events:all}.yx-map .hq{fill:var(--sun)}
+@media (max-width:1020px){
+.yx-cov{padding:56px 0}.yx-cov .yx-w{grid-template-columns:minmax(0,1fr);gap:24px}.yx-cov h2{font-size:30px}.yx-cov__m{order:-1}.yx-map text{font-size:24px}.yx-map circle.d{r:8px}.yx-map .d+text{paint-order:stroke;stroke:#fff8;stroke-width:3px}.yx-cov__i{margin:8px 0 16px;font-size:16px}
+.yx-cov__c button{flex:1 0 auto;justify-content:center;text-align:center;padding:0 13px;font-size:15.5px}.yx-cov__d{padding:18px}.yx-cov__a .yx-btn{flex:1;padding:0 8px;white-space:nowrap}
+}

@@ -63,16 +63,23 @@ if($paged > 1){
 
 //print_r($arguments);
 
+if( !$ajax && !is_single() && !is_front_page() ) {
+	$arguments['posts_per_page'] = $posts_per; // يطابق الاستعلام الرئيسي للأرشيف حتى لا تظهر 404 في آخر صفحة
+}
+$arguments['post_status'] = 'publish';
+$arguments['ignore_sticky_posts'] = true;
 $Founder = new WP_Query($arguments);
 $CountQuery = $Founder->found_posts;
 //
 
-$ScrollLoader = (($ScrollLoader == true && $CountQuery < $per || $per == -1)) ? false : true;
+// في صفحات القوائم: ترقيم بروابط حقيقية بدل التحميل بالتمرير. وفي المقال: قائمة قصيرة بلا تحميل إضافي.
+$PagerOn = (!$ajax && !is_single() && !is_front_page() && function_exists('yx_pager'));
+$ScrollLoader = false;
 $LoaMoreAttr = (($ScrollLoader != false)) ? 'data-loadmore="'.base64_encode(json_encode($arguments)).'" data-finish="false"' : ' data-finish="true"';
 
 echo (($ajax != true)) ? '<div class="-Posts-grid -ScrollerCenter" '.$LoaMoreAttr.' data-autoloaded="'.$AutoLoadmore.'" data-uniqid="'.$UniqId.'">': '';
 	$i=0;
-	foreach( get_posts($arguments) as $post ) {
+	foreach( $Founder->posts as $post ) {
 		$i++;
 		$this->Part("Griditem", array("post"=>$post,"i"=>$i,"model"=>2));
 		
@@ -80,6 +87,11 @@ echo (($ajax != true)) ? '<div class="-Posts-grid -ScrollerCenter" '.$LoaMoreAtt
 		
 	}
 echo (($ajax != true)) ? '</div>': '';
+
+if( $PagerOn ) {
+	if( $i == 0 && $paged > 1 ) echo '<p>لا توجد مقالات في هذه الصفحة.</p>';
+	echo yx_pager( $Founder->max_num_pages, $paged );
+}
 
 	if($ScrollLoader == true){
 		echo (($ajax != true)) ? '<LoadMore--InpuArea><PostsScrollLoader data-more-click="'.$UniqId.'" class="PostsScrollLoader hoverable LoadMorePostsBTN" '.(($AutoLoadmore != false) ? 'style="display:none"' : '').'><span>تحميل المزيد</span></PostsScrollLoader></LoadMore--InpuArea>' : '';

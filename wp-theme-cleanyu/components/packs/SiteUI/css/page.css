@@ -1,0 +1,7 @@
+/* رأس الصفحات الداخلية */
+.yx-ph{background:var(--paper);border-bottom:1px solid var(--line);padding:26px 0 40px}
+.yx-bc{font-size:14px;color:var(--mut);margin-bottom:22px;display:flex;gap:8px;flex-wrap:wrap}.yx-bc a:hover{color:var(--blue)}
+.yx-ph h1{font-size:clamp(31px,4.4vw,54px)}.yx-ph .yx-ld{font-size:18px;max-width:44em;margin-top:10px}
+@media (max-width:1020px){
+.yx-ph{padding:16px 0 26px}.yx-bc{margin-bottom:12px}.yx-ph .yx-ld{font-size:16.5px}
+}

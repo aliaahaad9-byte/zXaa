@@ -1,0 +1,16 @@
+/* قطاع الأعمال */
+.yx-bz{margin-top:52px;background:var(--navy);color:#cfdcf0}
+.yx-bz .yx-w{padding-block:60px 64px}.yx-bd h3{margin:0;font-size:inherit;line-height:inherit}.yx-bd{position:relative;padding-inline-end:calc(48.8% + 28px)}.yx-bd .yx-bp{display:none}.yx-bd li.on .yx-bp{display:block}.yx-bd .yx-bp{position:absolute;top:0;left:0;width:calc(48.8% - 28px)}
+.yx-bp__a{display:flex;gap:18px;align-items:center;margin-top:22px}.yx-bp .yx-bp__a .yx-btn{margin:0}.yx-bp__m{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:6px}
+.yx-bz .yx-bc{grid-column:1/-1;color:#9db3d4}
+.yx-bz h2{color:#fff;font-size:clamp(31px,4.2vw,52px)}.yx-bz__h{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 56px;align-items:end;margin-bottom:34px}.yx-bz__h p{font-size:18px}
+.yx-bd li:first-child{border-top:1px solid #2a4a7d}
+.yx-bd>li{border-bottom:1px solid #2a4a7d}
+.yx-bd button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;font-size:21px;font-weight:600;color:#fff;transition:color .15s,padding .18s}
+.yx-bd button .yx-ic{color:#7f9bc6;transition:transform .2s}
+.yx-bd button[aria-expanded=true]{color:var(--sun)}.yx-bd button:hover{padding-inline-start:8px}
+.yx-bp img{object-position:50% 20%;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.yx-bp dl{margin-top:20px;display:grid;grid-template-columns:104px 1fr;gap:10px 16px;font-size:16px}.yx-bp dt{color:#9db3d4}.yx-bp dd{color:#fff;margin:0}.yx-bp .yx-btn{margin-top:22px;background:var(--sun);color:var(--navy)}.yx-bp .yx-btn:hover{background:#ffd069}
+@media (max-width:1020px){
+.yx-bz__h{grid-template-columns:minmax(0,1fr)}.yx-bz .yx-w{padding-block:44px 40px}.yx-bd{padding:0}.yx-bd .yx-bp{position:static;width:auto;padding-bottom:22px}.yx-bz__h{margin-bottom:22px;gap:8px}.yx-bz__h p{font-size:16.5px}.yx-bd button{font-size:19px;min-height:62px}.yx-bd button[aria-expanded=true] .yx-ic{transform:rotate(-90deg)}.yx-bp dl{grid-template-columns:86px 1fr;margin-top:16px}.yx-bp__a{flex-wrap:wrap}.yx-bp .yx-btn{flex:1}
+}

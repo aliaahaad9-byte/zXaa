@@ -136,18 +136,21 @@ echo '<section class="yb-sec"><div class="container">';
   echo '</div>';
 echo '</div></section>';
 
-/* ---------- القسم 3: القطاعات ---------- */
-echo '<section class="yb-sec"><div class="container">';
-  echo '<h2>كيف نخدم كل قطاع وما الذي يكسبه</h2>';
-  echo '<p class="yb-sub">لكل قطاع احتياجاته ومواعيده واشتراطاته. نعاين الموقع في البداية ثم نبني الخطة على طبيعة النشاط.</p>';
-  echo '<table class="yb-tbl yb-tbl--stack"><thead><tr><th>القطاع</th><th>ما نقدمه</th><th>كيف نخدمه</th><th>ما يكسبه</th></tr></thead><tbody>';
-  foreach ( $rows as $r ) {
-      $u    = $pg( $r[4] );
-      $name = $u ? '<a href="' . esc_url( $u ) . '">' . $e( $r[0] ) . '</a>' : $e( $r[0] );
-      echo '<tr><td>' . $name . '</td><td data-l="ما نقدمه">' . $e( $r[1] ) . '</td><td data-l="كيف نخدمه">' . $e( $r[2] ) . '</td><td data-l="ما يكسبه">' . $e( $r[3] ) . '</td></tr>';
-  }
-  echo '</tbody></table>';
-echo '</div></section>';
+/* ---------- القسم 3: القطاعات — دليل تفاعلي بصور من مواقع العمل ---------- */
+$pics  = array( 's-kitchen', 's-office', 's-hotel', 's-tank', 's-mosque', 's-roof', 's-warehouse', 's-villa' );
+$panel = function ( $r, $i ) use ( $e, $pg, $pics ) {
+    $u = $pg( $r[4] );
+    $h = '<img src="' . esc_url( yx_img( $pics[ $i ] ) ) . '" width="800" height="500" loading="lazy" alt="' . esc_attr( 'شركة التنفيذ في موقع عمل: ' . $r[0] ) . '">';
+    $h .= '<dl><dt>ما نقدمه</dt><dd>' . $e( $r[1] ) . '</dd><dt>كيف نخدمه</dt><dd>' . $e( $r[2] ) . '</dd><dt>ما يكسبه</dt><dd>' . $e( $r[3] ) . '</dd></dl>';
+    $h .= '<div class="yx-bp__a"><a class="yx-btn" href="#yb-quote" data-sector="' . array( 0, 1, 2, 3, 5, 6, 7, 8 )[ $i ] . '">اطلب عرض سعر</a>';
+    return $h . ( $u ? '<a class="yx-bp__m" href="' . esc_url( $u ) . '">تفاصيل الخدمة</a>' : '' ) . '</div>';
+};
+echo yx_css( 'base', 'biz' );
+echo '<section class="yx yx-bz" id="sectors"><div class="yx-w"><div class="yx-bz__h"><h2>القطاعات التي نخدمها</h2><p>اختر نوع منشأتك لترى ما نقدمه لها وكيف ننفذه دون أن يتعطل نشاطك.</p></div><ul class="yx-bd">';
+foreach ( $rows as $i => $r ) {
+    echo '<li><h3><button type="button" aria-expanded="' . ( 0 === $i ? 'true' : 'false' ) . '" aria-controls="yx-sec' . $i . '">' . $e( $r[0] ) . yx_ic( 'ar' ) . '</button></h3><div class="yx-bp" id="yx-sec' . $i . '">' . $panel( $r, $i ) . '</div></li>';
+}
+echo '</ul></div></section>' . yx_js( 'sectors' );
 
 /* ---------- القسم 4: طريقة العمل ---------- */
 echo '<section class="yb-sec"><div class="container">';
